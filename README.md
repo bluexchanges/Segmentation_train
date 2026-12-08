@@ -12,6 +12,8 @@ So sánh hai chế độ:
 
 | Thư mục | Nội dung |
 | --- | --- |
+| `01_raw_data` | Đúng 760 ảnh gốc + mask của các split thí nghiệm, không phải toàn bộ VOC |
+| `02_filtered_dataset_200` | Bộ 200 ảnh đã lọc cho demo ban đầu và ảnh preview |
 | `04_scripts` | Code demo ban đầu |
 | `06_fpn_experiment` | ResNet18 + FPN, baseline nhiều seed |
 | `07_fpn_expanded` | 700 ảnh train, giữ kích thước gốc |
@@ -24,11 +26,20 @@ README riêng ghi thay đổi so với baseline.
 
 ## Dữ liệu và trọng số
 
-Repo lưu code, split/manifest, tài liệu và báo cáo/ảnh kết quả. Không lưu venv,
-dataset gốc, checkpoint hoặc trạng thái train đang chạy.
+Repo lưu code, data được chọn cho thí nghiệm, split/manifest, tài liệu và báo cáo/ảnh
+kết quả. Không lưu venv, toàn bộ VOC gốc, checkpoint hoặc trạng thái train đang chạy.
 
-- Đặt VOC2012 ở `01_raw_data/VOCdevkit/VOC2012`, gồm `JPEGImages`,
-  `SegmentationClass` và `ImageSets` như bộ dữ liệu gốc.
+- Đã kèm đúng 700 ảnh train / 30 validation / 30 test của các thử nghiệm 07–09 ở
+  `01_raw_data/VOCdevkit/VOC2012/JPEGImages` và `SegmentationClass`, giữ nguyên
+  byte ảnh/mask. Bộ 200 ảnh của thử nghiệm 06 cũng nằm trong 760 ảnh này.
+- [`01_raw_data/subset_manifest.json`](01_raw_data/subset_manifest.json) ghi rõ
+  danh sách, nguồn và SHA-256 của từng ảnh/mask. Không cần tải lại toàn bộ VOC để
+  dùng các split đã chuẩn bị. Xem [phạm vi dữ liệu](01_raw_data/README.md).
+- `ImageSets/Segmentation` giữ các danh sách official gốc để đối chiếu hash; repo
+  chỉ có ảnh của subset. Nếu muốn quét toàn bộ VOC hoặc chia lại dữ liệu từ đầu,
+  cần chuẩn bị đầy đủ VOC trước.
+- Bộ demo cũ ở `02_filtered_dataset_200/train`, `val` và `preview` được đưa lên
+  riêng để code `04_scripts` có thể đọc đúng dữ liệu đã lọc.
 - Các thử nghiệm 06–08 dùng
   `03_pretrained_weights/checkpoints/resnet18-f37072fd.pth` từ
   [torchvision](https://download.pytorch.org/models/resnet18-f37072fd.pth).

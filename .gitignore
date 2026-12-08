@@ -14,9 +14,9 @@ __pycache__/
 *.pem
 *.key
 
-# Original/downloaded datasets and demo outputs
+# The selected experiment images/masks under 01_raw_data are explicitly tracked.
+# Keep all other original VOC files ignored to prevent uploading the full dataset.
 /01_raw_data/
-/02_filtered_dataset_200/
 /03_pretrained_weights/
 /05_results/
 
