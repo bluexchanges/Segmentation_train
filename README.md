@@ -1,5 +1,9 @@
 # Semantic Segmentation Experiments
 
+**Bàn giao công việc đến bản 08:** xem [README_BAN_GIAO.md](README_BAN_GIAO.md).
+Báo cáo phân biệt kết quả validation/test, các việc đã làm và còn lại; **08 chỉ
+hoàn tất full-finetune (B), head-only (A) chưa train**.
+
 Thí nghiệm semantic segmentation trên PASCAL VOC 2012 với 7 lớp: background,
 bottle, chair, dining table, potted plant, sofa và TV/monitor.
 
