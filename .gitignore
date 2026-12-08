@@ -1,0 +1,44 @@
+# Local environment and machine-specific files
+/venv/
+/.venv/
+/.codex/
+/.agents/
+/.aws/
+/.ssh/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Original/downloaded datasets and demo outputs
+/01_raw_data/
+/02_filtered_dataset_200/
+/03_pretrained_weights/
+/05_results/
+
+# Checkpoints are downloaded/recreated locally; do not upload them to Git.
+*.pt
+*.pth
+*.pkl
+*.onnx
+*.safetensors
+*.ckpt
+*.part
+*.tmp
+*.log
+
+# Mutable training state and per-image prediction dumps
+**/runs/
+**/predictions/
+**/checks/preflight.json
+**/checks/environment.json
+**/checks/progress.png
+**/checks/results/
+**/process.lock
+
+# Keep report figures, small result metadata, splits and the downloaded official
+# source/config snapshot. Binary model weights remain excluded by patterns above.

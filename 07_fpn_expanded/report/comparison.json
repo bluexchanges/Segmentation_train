@@ -1,0 +1,57 @@
+{
+  "comparison": [
+    {
+      "mode": "head_only",
+      "seed": 42,
+      "baseline_train_count": 140,
+      "expanded_train_count": 700,
+      "baseline_val_miou": 0.43267342813447235,
+      "expanded_val_miou": 0.5248180250945286,
+      "delta_val_miou": 0.09214459696005622,
+      "baseline_gap": 0.18131912704434922,
+      "expanded_gap": 0.1697368000122499,
+      "best_epoch": 14,
+      "epochs": 24,
+      "elapsed_seconds": 4467.129286375595,
+      "val_iou": [
+        0.8519784749444077,
+        0.5560083153819502,
+        0.20946534388150964,
+        0.5730948535349828,
+        0.5637702467791984,
+        0.23379572289654033,
+        0.6856132182431105
+      ]
+    },
+    {
+      "mode": "full_finetune",
+      "seed": 42,
+      "baseline_train_count": 140,
+      "expanded_train_count": 700,
+      "baseline_val_miou": 0.42434433136238364,
+      "expanded_val_miou": 0.5592252881961038,
+      "delta_val_miou": 0.1348809568337202,
+      "baseline_gap": 0.3697176160554488,
+      "expanded_gap": 0.3559382924215051,
+      "best_epoch": 15,
+      "epochs": 16,
+      "elapsed_seconds": 5005.70142930001,
+      "val_iou": [
+        0.8579778446546884,
+        0.6876692528783372,
+        0.21503633625087631,
+        0.6948434165134166,
+        0.6112777941012154,
+        0.20927507473346135,
+        0.6384972982407313
+      ]
+    }
+  ],
+  "source_hashes": {
+    "base_code": "07cf63a7723be007934d930f60596e3a5ba9f3b21de0f53cfd930da16651502e",
+    "expanded_code": "944b4a41cb25483b0e567b2c7d8902af3abbec82484f5e0d356db80159b239ea",
+    "pretrained": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "scope": "one seed; joint effect of more data, native geometry and flip-only augmentation; validation-first",
+  "test_evaluated": false
+}

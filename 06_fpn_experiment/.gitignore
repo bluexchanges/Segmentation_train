@@ -1,0 +1,6 @@
+__pycache__/
+checks/results/
+runs/
+checks/preflight.json
+checks/environment.json
+checks/progress.png

@@ -1,0 +1,68 @@
+{
+  "comparison": {
+    "mode": "full_finetune",
+    "seed": 42,
+    "baseline_val_miou": 0.5592252881961038,
+    "colorjitter_val_miou": 0.5852876887950759,
+    "delta_val_miou": 0.026062400598972024,
+    "baseline_gap": 0.3559382924215051,
+    "colorjitter_gap": 0.30163979901336346,
+    "baseline_best_epoch": 15,
+    "best_epoch": 14,
+    "epochs": 24,
+    "stop_reason": "early_stopping",
+    "baseline_elapsed_seconds": 5005.70142930001,
+    "elapsed_seconds": 6631.425695399987,
+    "baseline_val_iou": [
+      0.8579778446546884,
+      0.6876692528783372,
+      0.21503633625087631,
+      0.6948434165134166,
+      0.6112777941012154,
+      0.20927507473346135,
+      0.6384972982407313
+    ],
+    "val_iou": [
+      0.866708540559383,
+      0.7507184024677328,
+      0.3150586034708131,
+      0.6539679866979573,
+      0.6231540761477236,
+      0.24508934555540662,
+      0.6423168666665139
+    ]
+  },
+  "source_hashes": {
+    "base_code": "07cf63a7723be007934d930f60596e3a5ba9f3b21de0f53cfd930da16651502e",
+    "expanded_code": "944b4a41cb25483b0e567b2c7d8902af3abbec82484f5e0d356db80159b239ea",
+    "pretrained": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "color_code": "eca8b5cf47627f105fab4a1508e6018a785b9b238f49087f389e9734a8bfa420"
+  },
+  "checkpoint_hashes": {
+    "07 flip only": "974a0851ff5eed55b992f254b9a79d26669969aa6dc06abfa58e3d487274ecd9",
+    "08 ColorJitter": "ddb0431e180f1e14d13907392172ae91ebab8a2ed831fa039e4d82d100104207"
+  },
+  "split_hashes": {
+    "train": "5cc165eaf1bb2e88907d4124d3836d455b375317d45d9ed50f5750211af8f6bd",
+    "val": "803f06342bd5799701887b9ef7839831575369643ae5375009f760820579bc16",
+    "test": "029dac945eb5ee1a1546b454670d3bbc4df4b33caec81f47543de80b4f62a70a"
+  },
+  "qualitative_ids": [
+    "2007_000584",
+    "2007_003541",
+    "2007_004476",
+    "2007_004948",
+    "2007_006477",
+    "2007_007250",
+    "2008_000626",
+    "2008_002066"
+  ],
+  "scope": "one paired seed, fixed 700/30/30 native split; ColorJitter only",
+  "test_evaluated": false,
+  "recommendations": [
+    "ColorJitter improved validation mIoU for this seed. Confirm the result with paired seeds 43/44 before treating it as a general gain.",
+    "Train-validation gap changed by -5.43 percentage points; a smaller gap alone is insufficient if validation mIoU decreases.",
+    "Training stopped because significant validation gains did not exceed 0.001 for 10 epochs. Raising the epoch limit alone is not the next experiment.",
+    "Inspect chair/sofa IoU and the same validation overlays. Next, test capped class-weighted cross-entropy as a separate change; if unstable, restore the reference configuration before testing backbone LR 3e-5. Do not combine these changes in one trial."
+  ]
+}

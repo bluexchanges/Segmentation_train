@@ -1,0 +1,7 @@
+# Install torch + torchvision first using the official CPU/CUDA wheel selector.
+# These ranges bootstrap the environment; doctor records exact versions in
+# requirements.lock.txt before the experiment is locked.
+numpy>=1.26,<3
+Pillow>=10,<13
+matplotlib>=3.8,<4
+tqdm>=4.66,<5
