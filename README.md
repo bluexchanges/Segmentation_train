@@ -27,7 +27,8 @@ README riêng ghi thay đổi so với baseline.
 ## Dữ liệu và trọng số
 
 Repo lưu code, data được chọn cho thí nghiệm, split/manifest, tài liệu và báo cáo/ảnh
-kết quả. Không lưu venv, toàn bộ VOC gốc, checkpoint hoặc trạng thái train đang chạy.
+kết quả và trọng số pretrained ResNet18. Không lưu venv, toàn bộ VOC gốc,
+checkpoint của các lượt train hoặc trạng thái train đang chạy.
 
 - Đã kèm đúng 700 ảnh train / 30 validation / 30 test của các thử nghiệm 07–09 ở
   `01_raw_data/VOCdevkit/VOC2012/JPEGImages` và `SegmentationClass`, giữ nguyên
@@ -40,9 +41,10 @@ kết quả. Không lưu venv, toàn bộ VOC gốc, checkpoint hoặc trạng t
   cần chuẩn bị đầy đủ VOC trước.
 - Bộ demo cũ ở `02_filtered_dataset_200/train`, `val` và `preview` được đưa lên
   riêng để code `04_scripts` có thể đọc đúng dữ liệu đã lọc.
-- Các thử nghiệm 06–08 dùng
-  `03_pretrained_weights/checkpoints/resnet18-f37072fd.pth` từ
+- Đã kèm [trọng số pretrained ResNet18](03_pretrained_weights/checkpoints/resnet18-f37072fd.pth)
+  cho các thử nghiệm 06–08, khoảng 44.66 MiB, từ
   [torchvision](https://download.pytorch.org/models/resnet18-f37072fd.pth).
+  File giữ nguyên byte và khớp SHA-256 đã khóa trong các thí nghiệm.
 - Thử nghiệm 09 có script tải checkpoint COCO và snapshot source/config chính thức:
 
 ```powershell

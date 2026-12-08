@@ -17,10 +17,13 @@ __pycache__/
 # The selected experiment images/masks under 01_raw_data are explicitly tracked.
 # Keep all other original VOC files ignored to prevent uploading the full dataset.
 /01_raw_data/
-/03_pretrained_weights/
+/03_pretrained_weights/*
+!/03_pretrained_weights/checkpoints/
+/03_pretrained_weights/checkpoints/*
 /05_results/
 
-# Checkpoints are downloaded/recreated locally; do not upload them to Git.
+# Generated checkpoints stay local; the selected ResNet18 pretrained file is
+# explicitly included below.
 *.pt
 *.pth
 *.pkl
@@ -41,4 +44,5 @@ __pycache__/
 **/process.lock
 
 # Keep report figures, small result metadata, splits and the downloaded official
-# source/config snapshot. Binary model weights remain excluded by patterns above.
+# source/config snapshot. COCO and training checkpoints remain excluded.
+!/03_pretrained_weights/checkpoints/resnet18-f37072fd.pth
