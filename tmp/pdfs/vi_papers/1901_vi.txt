@@ -1,0 +1,202 @@
+@@ 1.0
+Mạng kim tự tháp đặc trưng cho phân đoạn toàn cảnh
+@@ 1.3
+Tóm tắt
+@@ 1.4
+Bài toán phân đoạn toàn cảnh mới được giới thiệu gần đây đã khơi lại sự quan tâm của cộng đồng tới việc hợp nhất phân đoạn thực thể (cho các lớp đối tượng đếm được, hay thing) và phân đoạn ngữ nghĩa (cho các lớp vùng chất liệu, hay stuff). Tuy nhiên, các phương pháp tốt nhất hiện nay cho bài toán kết hợp này sử dụng những mạng riêng biệt, khác nhau cho hai tác vụ và không chia sẻ tính toán. Trong nghiên cứu này, chúng tôi hướng tới hợp nhất chúng ở cấp kiến trúc, thiết kế một mạng duy nhất cho cả hai tác vụ. Cách tiếp cận là bổ sung cho Mask R-CNN, một phương pháp phân đoạn thực thể phổ biến, một nhánh phân đoạn ngữ nghĩa dùng chung mạng nền Feature Pyramid Network (FPN). Đáng ngạc nhiên, mô hình cơ sở đơn giản này không chỉ duy trì hiệu quả phân đoạn thực thể mà còn tạo ra một phương pháp phân đoạn ngữ nghĩa nhẹ, có chất lượng hàng đầu. Chúng tôi nghiên cứu chi tiết phiên bản chỉ mở rộng tối thiểu của Mask R-CNN với FPN này, gọi là Panoptic FPN, và chứng minh đây là mô hình cơ sở vững chắc, chính xác cho cả hai tác vụ. Với hiệu quả và sự đơn giản về ý tưởng, chúng tôi hy vọng phương pháp sẽ trở thành một mốc so sánh mạnh, hỗ trợ các nghiên cứu tiếp theo về phân đoạn toàn cảnh.
+@@ 1.5
+1. Giới thiệu
+@@ 1.6
+Cộng đồng đã chứng kiến tiến bộ nhanh chóng trong phân đoạn ngữ nghĩa, tức gán một nhãn lớp cho từng điểm ảnh (chẳng hạn các lớp stuff), và gần đây hơn là phân đoạn thực thể, tức phát hiện và phân đoạn từng đối tượng riêng lẻ (chẳng hạn các lớp thing). Những tiến bộ này được hỗ trợ bởi các mô hình cơ sở đơn giản nhưng mạnh, gồm mạng tích chập hoàn toàn (FCN) [41] và Mask R-CNN [24], tương ứng cho phân đoạn ngữ nghĩa và thực thể. Các phương pháp có ý tưởng đơn giản, nhanh và linh hoạt này là nền tảng cho nhiều tiến bộ tiếp theo trong hai lĩnh vực. Mục tiêu của chúng tôi là đề xuất một mô hình cơ sở một mạng cũng đơn giản như vậy cho bài toán phân đoạn toàn cảnh [30], bao hàm cả hai loại phân đoạn.
+
+Dù ý tưởng khá trực tiếp, việc thiết kế một mạng duy nhất đạt độ chính xác cao cho cả hai tác vụ vẫn là
+@@ 1.8
+(a) Mạng kim tự tháp đặc trưng
+@@ 1.9
+(b) Nhánh phân đoạn thực thể
+|||
+(c) Nhánh phân đoạn ngữ nghĩa
+@@ 1.10
+Hình 1: Panoptic FPN: (a) Chúng tôi bắt đầu với mạng nền FPN [36], được dùng rộng rãi trong phát hiện đối tượng, để trích xuất đặc trưng đa tỉ lệ phong phú. (b) Như Mask R-CNN [24], chúng tôi dùng một nhánh dựa trên vùng trên FPN để phân đoạn thực thể. (c) Song song, chúng tôi thêm một nhánh dự đoán dày đặc nhẹ trên cùng các đặc trưng FPN để phân đoạn ngữ nghĩa. Phần mở rộng đơn giản này của Mask R-CNN với FPN tạo nên mô hình cơ sở nhanh và chính xác cho cả hai tác vụ.
+@@ 1.11
+một thách thức vì các phương pháp hàng đầu cho hai tác vụ có nhiều khác biệt. Với phân đoạn ngữ nghĩa, FCN cùng mạng nền chuyên biệt được tăng cường bằng tích chập giãn [57, 10] chiếm ưu thế trên các bảng xếp hạng phổ biến [18, 14]. Với phân đoạn thực thể, Mask R-CNN dựa trên vùng [24] dùng mạng nền FPN [36] là nền tảng của mọi phương pháp hàng đầu trong các cuộc thi nhận dạng gần đây [37, 60, 43]. Dù đã có các nỗ lực hợp nhất hai tác vụ [46, 1, 9], sự chuyên biệt hóa cần thiết để đạt chất lượng cao ở từng tác vụ có lẽ là hệ quả khó tránh của quá trình phát triển song song và các bộ đánh giá tách biệt.
+
+Với những khác biệt kiến trúc đó, người ta có thể cho rằng khi thiết kế một mạng cho cả hai tác vụ, cần đánh đổi độ chính xác của ít nhất một tác vụ. Trái lại, chúng tôi trình bày một kiến trúc đơn giản, linh hoạt và hiệu quả, có thể duy trì độ chính xác cho cả hai bằng một mạng duy nhất, đồng thời tạo đầu ra dựa trên vùng cho phân đoạn thực thể và đầu ra dày đặc theo điểm ảnh cho phân đoạn ngữ nghĩa.
+@@ 2.7
+Hình 2: Kết quả Panoptic FPN trên COCO (trên) và Cityscapes (dưới), sử dụng một mạng ResNet-101-FPN duy nhất.
+@@ 2.8
+Cách tiếp cận bắt đầu từ mạng nền FPN [36], vốn phổ biến trong nhận dạng ở mức thực thể [24], rồi thêm một nhánh phân đoạn ngữ nghĩa chạy song song với nhánh phân đoạn thực thể dựa trên vùng hiện có; xem Hình 1. Khi thêm nhánh dự đoán dày đặc, chúng tôi không sửa đổi mạng nền FPN, nhờ đó vẫn tương thích với các phương pháp phân đoạn thực thể hiện có. Chúng tôi gọi phương pháp là Panoptic FPN vì nó tạo được cả phân đoạn thực thể và ngữ nghĩa thông qua FPN; phương pháp dễ triển khai từ khung Mask R-CNN [23].
+
+Dù Panoptic FPN là phần mở rộng trực quan của Mask R-CNN với FPN, huấn luyện đúng cách hai nhánh để đồng thời dự đoán theo vùng và dày đặc theo điểm ảnh rất quan trọng. Trong thiết lập kết hợp, chúng tôi nghiên cứu kỹ việc cân bằng các hàm mất mát, xây dựng minibatch hiệu quả, điều chỉnh lịch tốc độ học và tăng cường dữ liệu. Chúng tôi cũng khảo sát các thiết kế nhánh phân đoạn ngữ nghĩa; mọi thành phần khác đều theo Mask R-CNN. Nhìn chung, phương pháp ít nhạy với lựa chọn thiết kế cụ thể, nhưng xử lý đúng các vấn đề trên là chìa khóa để đạt kết quả tốt.
+
+Khi huấn luyện riêng cho từng tác vụ, phương pháp đạt kết quả xuất sắc cho cả phân đoạn thực thể lẫn ngữ nghĩa trên COCO [37] và Cityscapes [14]. Với phân đoạn thực thể, điều này được dự kiến vì khi đó phương pháp tương đương Mask R-CNN. Với phân đoạn ngữ nghĩa, nhánh dự đoán dày đặc đơn giản gắn vào FPN đạt độ chính xác ngang các phương pháp dùng tích chập giãn mới nhất, như DeepLabV3+ [12].
+
+Với phân đoạn toàn cảnh [30], chúng tôi chứng minh rằng nếu huấn luyện phù hợp, một FPN giải quyết đồng thời hai tác vụ đạt độ chính xác tương đương hai FPN huấn luyện riêng, nhưng chỉ cần khoảng một nửa tính toán. Với cùng chi phí tính toán, mạng kết hợp vượt hai mạng độc lập một khoảng đáng kể. Hình 2 trình bày các ví dụ kết quả phân đoạn toàn cảnh.
+@@ 2.9
+Panoptic FPN tiết kiệm bộ nhớ và tính toán, chỉ tăng nhẹ chi phí so với Mask R-CNN. Bằng cách tránh tích chập giãn vốn có chi phí cao, phương pháp có thể dùng bất kỳ mạng nền tiêu chuẩn chất lượng cao nào, chẳng hạn ResNeXt lớn [55]. Chúng tôi tin tính linh hoạt cùng tốc độ huấn luyện và suy luận nhanh sẽ có ích cho các nghiên cứu phân đoạn toàn cảnh tiếp theo.
+
+Chúng tôi đã dùng phiên bản sơ bộ của mô hình, chỉ gồm nhánh phân đoạn ngữ nghĩa, làm nền tảng cho bài dự thi đứng đầu hạng mục COCO Stuff Segmentation [6] năm 2017. Từ đó, mô hình một nhánh này đã được nhiều bài dự thi COCO và Mapillary năm 2018¹ tiếp nhận và khái quát hóa, cho thấy tính linh hoạt và hiệu quả. Chúng tôi hy vọng mô hình cơ sở kết hợp cho phân đoạn toàn cảnh cũng tạo được ảnh hưởng tương tự.
+@@ 2.10
+2. Nghiên cứu liên quan
+@@ 2.11
+Phân đoạn toàn cảnh: Bài toán kết hợp phân đoạn thing và stuff có lịch sử phong phú, gồm các nghiên cứu sớm về phân tích cảnh [51], phân tích ảnh [52] và hiểu cảnh toàn diện [56]. Việc gần đây giới thiệu bài toán phân đoạn toàn cảnh [30], với đặc tả đơn giản và thước đo được thiết kế cẩn thận, đã khơi lại sự quan tâm tới bài toán kết hợp này.
+
+Các cuộc thi nhận dạng COCO và Mapillary năm nay [37, 43] có hạng mục phân đoạn toàn cảnh được quan tâm rộng rãi. Tuy nhiên, mọi bài dự thi có sức cạnh tranh đều dùng mạng riêng cho phân đoạn thực thể và ngữ nghĩa, không chia sẻ tính toán.¹
+@@ 2.12
+Mục tiêu của chúng tôi là thiết kế một mạng hiệu quả cho cả hai tác vụ, làm mô hình cơ sở cho nghiên cứu tiếp theo.
+@@ 2.13
+¹ Chi tiết về các bài thắng cuộc chưa công bố tại COCO và Mapillary Recognition Challenge 2018: http://cocodataset.org/workshop/coco-mapillary-eccv-2018.html. TRI-ML dùng các mạng riêng trong cuộc thi, nhưng dùng mạng kết hợp trong báo cáo kỹ thuật cập nhật gần đây [33], có trích dẫn phiên bản sơ bộ của nghiên cứu này.
+@@ 3.0
+Phân đoạn thực thể: Các cách tiếp cận phát hiện đối tượng dựa trên vùng, gồm họ Slow/Fast/Faster/Mask R-CNN [22, 21, 48, 24], áp dụng mạng sâu lên những vùng đối tượng ứng viên và đã rất thành công. Mọi phương pháp thắng cuộc COCO gần đây đều xây dựng trên Mask R-CNN [24] với FPN [36], gồm năm 2017 [39, 45] và 2018.¹ Những cải tiến gần đây gồm Cascade R-CNN [7], tích chập biến dạng [15] và chuẩn hóa batch đồng bộ [45]. Trong nghiên cứu này, Mask R-CNN với FPN nguyên bản là điểm khởi đầu, đem lại chất lượng phân đoạn thực thể xuất sắc và khả năng tương thích đầy đủ với các cải tiến trên.
+
+Một hướng khác là bắt đầu bằng phân đoạn ngữ nghĩa từng điểm ảnh, sau đó gom nhóm để trích xuất các thực thể [31, 38, 1]. Hướng này sáng tạo và hứa hẹn. Tuy nhiên, các phương pháp thường dùng mạng riêng để dự đoán thông tin ở mức thực thể; chẳng hạn [31, 1, 38] lần lượt dùng mạng riêng dự đoán biên thực thể, hộp giới hạn và điểm phân tách đối tượng. Mục tiêu của chúng tôi là một mạng duy nhất cho tác vụ kết hợp. Một hướng đáng chú ý khác là gán nhãn điểm ảnh nhạy vị trí [35] để mã hóa thông tin thực thể hoàn toàn bằng tích chập; [46, 9] phát triển theo hướng này.
+
+Dù vậy, các phương pháp dựa trên vùng vẫn chiếm ưu thế trên bảng xếp hạng phát hiện [37, 60, 43]. Điều này thúc đẩy chúng tôi bắt đầu từ phân đoạn thực thể dựa trên vùng, nhưng phương pháp cũng hoàn toàn tương thích với một nhánh dự đoán dày đặc cho phân đoạn thực thể.
+@@ 3.1
+Phân đoạn ngữ nghĩa: FCN [41] là nền tảng của các phương pháp phân đoạn ngữ nghĩa hiện đại. Để tăng độ phân giải đặc trưng, cần thiết cho kết quả chất lượng cao, các phương pháp hàng đầu gần đây [12, 58, 5, 59] phụ thuộc nhiều vào tích chập giãn [57], còn gọi là atrous convolution [10]. Dù hiệu quả, cách này làm tăng đáng kể tính toán và bộ nhớ, hạn chế loại mạng nền có thể dùng. Để giữ tính linh hoạt và quan trọng hơn là tương thích với Mask R-CNN, chúng tôi chọn hướng khác.
+
+Thay cho tích chập giãn, có thể dùng kiến trúc mã hóa-giải mã [2] hoặc U-Net [49] để tăng độ phân giải đặc trưng [26, 44, 20, 47]. Bộ mã hóa-giải mã tăng mẫu dần và kết hợp đặc trưng mức cao của mạng truyền thẳng với đặc trưng mức thấp, cuối cùng tạo đặc trưng độ phân giải cao có ý nghĩa ngữ nghĩa; xem Hình 5. Dù mạng tích chập giãn hiện phổ biến hơn và chiếm ưu thế trên bảng xếp hạng, bộ mã hóa-giải mã cũng được dùng cho phân đoạn ngữ nghĩa [49, 2, 20].
+
+Chúng tôi sử dụng khung mã hóa-giải mã FPN [36]. Khác với bộ giải mã đối xứng [49], FPN có bộ giải mã nhẹ; xem Hình 5. FPN được thiết kế cho phân đoạn thực thể và là mạng nền mặc định của Mask R-CNN. Chúng tôi chứng minh rằng không cần sửa đổi, FPN cũng rất hiệu quả cho phân đoạn ngữ nghĩa.
+@@ 3.2
+Học đa tác vụ: Cách tiếp cận liên quan tới học đa tác vụ. Nhìn chung, dùng một mạng giải quyết nhiều tác vụ khác nhau làm giảm chất lượng [32], nhưng có nhiều chiến lược giảm tác động này [29, 42]. Với các tác vụ liên quan, học đa tác vụ có thể đem lại lợi ích; chẳng hạn nhánh hộp trong Mask R-CNN được lợi từ nhánh mặt nạ [24], và kết hợp phát hiện với phân đoạn ngữ nghĩa các lớp thing cũng cải thiện kết quả [3, 8, 17, 46]. Nghiên cứu này khảo sát lợi ích của huấn luyện đa tác vụ cho phân đoạn stuff và thing.
+@@ 3.3
+3. Mạng kim tự tháp đặc trưng toàn cảnh
+@@ 3.4
+Panoptic FPN là mô hình cơ sở đơn giản dùng một mạng, nhằm đạt chất lượng hàng đầu trong phân đoạn thực thể, phân đoạn ngữ nghĩa và tác vụ kết hợp: phân đoạn toàn cảnh [30]. Nguyên tắc thiết kế là bắt đầu từ Mask R-CNN với FPN, một mô hình cơ sở mạnh cho phân đoạn thực thể, rồi thay đổi tối thiểu để tạo thêm đầu ra phân đoạn ngữ nghĩa dày đặc theo điểm ảnh; xem Hình 1.
+@@ 3.5
+3.1. Kiến trúc mô hình
+@@ 3.6
+Mạng kim tự tháp đặc trưng: Trước hết, chúng tôi điểm lại FPN [36]. FPN lấy một mạng tiêu chuẩn có đặc trưng ở nhiều độ phân giải không gian, chẳng hạn ResNet [25], rồi thêm một đường truyền từ trên xuống nhẹ cùng các kết nối ngang; xem Hình 1a. Đường truyền từ trên xuống bắt đầu ở lớp sâu nhất, tăng mẫu dần và cộng các phiên bản đã biến đổi của đặc trưng độ phân giải cao hơn từ đường truyền từ dưới lên. FPN tạo một kim tự tháp, thường có tỉ lệ từ 1/32 đến 1/4 độ phân giải, trong đó mọi mức có cùng số kênh, mặc định là 256.
+@@ 3.7
+Nhánh phân đoạn thực thể: Thiết kế FPN, đặc biệt việc mọi mức kim tự tháp có cùng số kênh, giúp dễ gắn bộ phát hiện đối tượng dựa trên vùng như Faster R-CNN [48]. Faster R-CNN thực hiện gộp vùng quan tâm (RoI pooling) ở các mức khác nhau, rồi áp dụng một nhánh mạng dùng chung để dự đoán hộp được tinh chỉnh và nhãn lớp cho từng vùng. Để xuất phân đoạn thực thể, chúng tôi dùng Mask R-CNN [24], mở rộng Faster R-CNN bằng nhánh FCN dự đoán mặt nạ phân đoạn nhị phân cho mỗi vùng ứng viên; xem Hình 1b.
+@@ 3.8
+Panoptic FPN: Như đã nêu, chúng tôi sửa Mask R-CNN với FPN để dự đoán phân đoạn ngữ nghĩa từng điểm ảnh. Để chính xác, đặc trưng dùng cho tác vụ này cần: (1) có độ phân giải đủ cao để nắm bắt cấu trúc nhỏ; (2) mã hóa ngữ nghĩa đủ phong phú để dự đoán đúng lớp; (3) chứa thông tin đa tỉ lệ để dự đoán vùng stuff ở nhiều độ phân giải. Dù FPN được thiết kế cho phát hiện đối tượng, các yêu cầu về đặc trưng đa tỉ lệ, độ phân giải cao và giàu ngữ nghĩa này lại trùng với chính đặc tính của FPN. Vì vậy, chúng tôi đề xuất gắn vào FPN một nhánh phân đoạn ngữ nghĩa đơn giản, nhanh, được mô tả tiếp theo.
+@@ 4.14
+Hình 3: Nhánh phân đoạn ngữ nghĩa. Mỗi mức FPN ở bên trái được tăng mẫu bằng tích chập và nội suy song tuyến tính cho tới tỉ lệ 1/4 ở bên phải; các đầu ra được cộng lại rồi biến đổi thành dự đoán từng điểm ảnh.
+@@ 4.15
+Nhánh phân đoạn ngữ nghĩa: Để tạo đầu ra từ đặc trưng FPN, chúng tôi đề xuất thiết kế đơn giản gộp thông tin của mọi mức kim tự tháp thành một đầu ra, minh họa chi tiết trong Hình 3. Từ mức FPN sâu nhất, tỉ lệ 1/32, chúng tôi dùng ba bước tăng mẫu để thu bản đồ đặc trưng tỉ lệ 1/4. Mỗi bước gồm tích chập 3×3, chuẩn hóa nhóm [54], ReLU và tăng mẫu song tuyến tính 2×. Quy trình được lặp lại ở các mức 1/16, 1/8 và 1/4, với số bước giảm dần. Kết quả là tập bản đồ đặc trưng cùng tỉ lệ 1/4, được cộng theo từng phần tử. Cuối cùng, tích chập 1×1, tăng mẫu song tuyến tính 4× và softmax tạo nhãn lớp từng điểm ảnh ở độ phân giải ảnh gốc. Ngoài các lớp stuff, nhánh còn dự đoán lớp đặc biệt “khác” cho mọi điểm ảnh thuộc đối tượng, nhằm tránh gán lớp stuff cho chúng.
+@@ 4.16
+Chi tiết triển khai: Chúng tôi dùng cấu hình FPN tiêu chuẩn với 256 kênh đầu ra ở mỗi tỉ lệ; nhánh phân đoạn ngữ nghĩa giảm xuống 128 kênh. Mạng nền trước FPN là ResNet/ResNeXt [25, 55], huấn luyện trước trên ImageNet [50] với chuẩn hóa batch (BN) [28]. Khi tinh chỉnh, chúng tôi thay BN bằng phép biến đổi affine cố định theo kênh, như thông lệ [25].
+@@ 4.17
+3.2. Suy luận và huấn luyện
+@@ 4.18
+Suy luận toàn cảnh: Định dạng đầu ra toàn cảnh [30] yêu cầu mỗi điểm ảnh nhận một nhãn lớp (hoặc void) và mã thực thể; mã thực thể được bỏ qua với các lớp stuff. Vì đầu ra phân đoạn thực thể và ngữ nghĩa của Panoptic FPN có thể chồng lấn, chúng tôi dùng hậu xử lý đơn giản trong [30] để giải quyết mọi chồng lấn. Tương tự triệt tiêu phi cực đại, quy trình: (1) xử lý chồng lấn giữa các thực thể theo điểm tin cậy; (2) ưu tiên thực thể khi chồng lấn giữa đầu ra thực thể và ngữ nghĩa; (3) loại các vùng stuff mang nhãn “khác” hoặc nhỏ hơn ngưỡng diện tích.
+@@ 4.32
+Hình 4: Hiệu quả kiến trúc mạng nền. Chúng tôi so sánh mạng tích chập giãn, bộ giải mã đối xứng và FPN trong việc tăng độ phân giải đặc trưng cho phân đoạn ngữ nghĩa; xem Hình 5. Chúng tôi đếm phép nhân-cộng và bộ nhớ khi áp dụng ResNet-101 cho ảnh 2 megapixel. FPN có đầu ra tỉ lệ 1/4 cần tính toán tương đương dilation-16 (đầu ra 1/16), nhưng cho đầu ra có độ phân giải cao gấp 4. Tăng độ phân giải lên 1/8 bằng tích chập giãn cần thêm khoảng 3 lần tính toán và bộ nhớ.
+@@ 4.23
+Nhân-cộng ×10¹²
+@@ 4.30
+Kích hoạt ×10⁹
+@@ 4.33
+Huấn luyện kết hợp: Trong huấn luyện, nhánh phân đoạn thực thể có ba hàm mất mát [24]: Lc (phân loại), Lb (hộp giới hạn) và Lm (mặt nạ). Tổng mất mát thực thể là tổng ba thành phần; Lc và Lb được chuẩn hóa theo số RoI lấy mẫu, còn Lm theo số RoI tiền cảnh. Mất mát phân đoạn ngữ nghĩa Ls là entropy chéo từng điểm ảnh giữa nhãn dự đoán và nhãn chuẩn, chuẩn hóa theo số điểm ảnh có nhãn.
+
+Chúng tôi nhận thấy mất mát hai nhánh có thang độ và cách chuẩn hóa khác nhau. Cộng trực tiếp làm giảm chất lượng cuối cùng của một tác vụ. Có thể khắc phục bằng việc đặt lại trọng số giữa tổng mất mát thực thể và mất mát ngữ nghĩa. Hàm cuối cùng là: L = λi (Lc + Lb + Lm) + λsLs. Điều chỉnh λi và λs cho phép huấn luyện một mô hình có chất lượng ngang hai mô hình chuyên biệt, nhưng chỉ tốn khoảng một nửa tính toán.
+@@ 4.34
+3.3. Phân tích
+@@ 4.35
+Động cơ dùng FPN dự đoán phân đoạn ngữ nghĩa là tạo mô hình cơ sở đơn giản, một mạng, giải quyết được cả phân đoạn thực thể và ngữ nghĩa. Tuy nhiên, cũng đáng xem xét bộ nhớ và tính toán so với các kiến trúc phân đoạn ngữ nghĩa phổ biến. Những thiết kế thường dùng để tạo đầu ra độ phân giải cao là tích chập giãn (Hình 5b) và bộ mã hóa-giải mã đối xứng, có bộ giải mã phản chiếu mạng gốc cùng kết nối ngang (Hình 5c). Dù mục tiêu chính là tương thích với Mask R-CNN, chúng tôi lưu ý FPN nhẹ hơn nhiều so với mạng dilation-8 thường dùng,
+@@ 4.36
+hiệu quả hơn khoảng 2 lần so với bộ mã hóa-giải mã đối xứng và gần tương đương mạng dilation-16, trong khi tạo đầu ra độ phân giải cao gấp 4. Xem Hình 4.
+@@ 5.5
+(a) Nguyên bản
+|||
+(b) +Tích chập giãn
+@@ 5.7
+(c) +Bộ giải mã đối xứng
+@@ 5.9
+(d) +Bộ giải mã bất đối xứng (FPN)
+@@ 5.25
+Hình 5: Các kiến trúc mạng nền để tăng độ phân giải đặc trưng. (a) Mạng tích chập tiêu chuẩn; kích thước được ghi là số khối × số kênh × độ phân giải. (b) Cách phổ biến là giảm bước nhảy của một số tích chập rồi dùng tích chập giãn phía sau để bù lại. (c) Mạng kiểu U-Net [49] dùng bộ giải mã đối xứng, phản chiếu đường truyền từ dưới lên theo chiều ngược lại. (d) FPN có thể xem là bộ giải mã bất đối xứng nhẹ: đường truyền từ trên xuống chỉ có một khối ở mỗi giai đoạn và dùng chung số kênh. Xem Hình 4 để so sánh hiệu quả.
+@@ 5.26
+4. Thực nghiệm
+@@ 5.27
+Mục tiêu là chứng minh Panoptic FPN có thể làm mô hình cơ sở đơn giản, hiệu quả, một mạng cho phân đoạn thực thể, phân đoạn ngữ nghĩa và tác vụ kết hợp phân đoạn toàn cảnh [30]. Với phân đoạn thực thể, điều này được dự kiến vì phương pháp mở rộng Mask R-CNN với FPN. Với phân đoạn ngữ nghĩa, do chỉ gắn một nhánh dự đoán dày đặc nhẹ (Hình 3) vào FPN, chúng tôi cần chứng minh khả năng cạnh tranh với các phương pháp gần đây. Cuối cùng, cần cho thấy Panoptic FPN có thể huấn luyện đa tác vụ mà không giảm độ chính xác của từng tác vụ.
+
+Vì vậy, chúng tôi bắt đầu bằng việc kiểm tra phân đoạn ngữ nghĩa, gọi biến thể đơn tác vụ này là Semantic FPN. Đáng ngạc nhiên, mô hình đơn giản đạt kết quả cạnh tranh trên COCO [37] và Cityscapes [14]. Tiếp theo, chúng tôi phân tích việc tích hợp nhánh ngữ nghĩa vào Mask R-CNN và tác động của huấn luyện kết hợp. Cuối cùng là kết quả phân đoạn toàn cảnh, cũng trên hai bộ dữ liệu này. Các kết quả định tính nằm ở Hình 2 và 6. Thiết lập thực nghiệm được mô tả dưới đây.
+@@ 5.28
+4.1. Thiết lập thực nghiệm
+@@ 5.29
+COCO: Bộ dữ liệu COCO [37] ban đầu tập trung vào phân đoạn thực thể, nhưng gần đây đã có thêm nhãn stuff [6]. Với phân đoạn thực thể, chúng tôi dùng cách chia năm 2017: 118k/5k/20k ảnh huấn luyện/xác thực/kiểm tra, với 80 lớp thing. Với phân đoạn ngữ nghĩa, dữ liệu stuff 2017 có cách chia 40k/5k/5k và 92 lớp stuff. Phân đoạn toàn cảnh [30] dùng toàn bộ ảnh COCO 2017 với 80 lớp thing và 53 lớp stuff được gán nhãn.
+@@ 5.30
+Cityscapes: Cityscapes [14] là bộ dữ liệu cảnh đường phố theo góc nhìn từ xe. Có 5k ảnh độ phân giải cao, 1024×2048 điểm ảnh, được gán nhãn chi tiết chính xác từng điểm ảnh: 2975 ảnh huấn luyện, 500 xác thực và 1525 kiểm tra. Còn có 20k ảnh nhãn thô; chúng tôi không dùng chúng. Có 19 lớp, trong đó 8 lớp có mặt nạ ở mức thực thể.
+@@ 5.31
+Thước đo đơn tác vụ: Chúng tôi báo cáo các thước đo chuẩn cho phân đoạn ngữ nghĩa và thực thể bằng mã đánh giá của từng bộ dữ liệu. Với phân đoạn ngữ nghĩa, mIoU (trung bình tỉ lệ giao trên hợp) [18] là thước đo chính trên cả COCO và Cityscapes. Chúng tôi còn báo cáo fIoU (IoU có trọng số theo tần suất) trên COCO [6] và iIoU (IoU ở mức thực thể) trên Cityscapes [14]. Với phân đoạn thực thể, AP (độ chính xác trung bình, lấy trung bình qua các lớp và ngưỡng IoU) [37] là thước đo chính; AP50 và AP75 là các chỉ số bổ sung.
+@@ 5.32
+Thước đo phân đoạn toàn cảnh: Chúng tôi dùng PQ (chất lượng phân đoạn toàn cảnh) làm thước đo mặc định cho Panoptic FPN; chi tiết trong [30]. PQ phản ánh cả chất lượng nhận dạng lẫn phân đoạn, đối xử thống nhất với các lớp stuff và thing. Thước đo duy nhất này cho phép so sánh trực tiếp các phương pháp. Ngoài ra, PQSt và PQTh lần lượt báo cáo chất lượng trên stuff và thing. PQ được tính trên dự đoán Panoptic FPN sau khi áp dụng bước hậu xử lý hợp nhất đầu ra của hai nhánh ngữ nghĩa và thực thể.
+@@ 5.33
+Huấn luyện COCO: Chúng tôi dùng thiết lập Mask R-CNN 1× mặc định [23] với dao động tỉ lệ: cạnh ảnh ngắn hơn trong [640, 800]. Với phân đoạn ngữ nghĩa, chúng tôi dự đoán 53 lớp stuff và một lớp “khác” chung cho cả 80 lớp thing.
+@@ 5.34
+Huấn luyện Cityscapes: Mỗi minibatch gồm 32 vùng cắt ngẫu nhiên 512×1024, tức 4 vùng/GPU, sau khi co giãn ngẫu nhiên từng ảnh từ 0.5 đến 2.0×. Chúng tôi huấn luyện 65k vòng lặp, tốc độ học ban đầu 0.01, giảm 10 lần ở vòng 40k và 55k. Thiết lập khác Mask R-CNN nguyên bản [24] nhưng hiệu quả cho cả hai tác vụ. Với mạng nền lớn nhất cho phân đoạn ngữ nghĩa, chúng tôi dùng tăng cường màu [40] và crop bootstrapping [5]. Dự đoán mọi lớp thing thay vì gộp vào nhãn “khác” cho kết quả tốt hơn; khi suy luận toàn cảnh, các dự đoán này bị bỏ. Do mIoU biến thiên lớn, tới 0.4, chúng tôi báo cáo trung vị của 5 lần thử cho mỗi thực nghiệm Cityscapes.
+@@ 6.1
+(a) Semantic FPN trên Cityscapes. Báo cáo trên tập val; mọi phương pháp chỉ dùng nhãn chi tiết Cityscapes để huấn luyện. Ký hiệu mạng nền gồm độ phân giải giãn “D”; [12] dùng cả tích chập giãn lẫn mạng nền mã hóa-giải mã. Mọi phương pháp hàng đầu ngoài chúng tôi đều dùng tích chập giãn. FLOPs (nhân-cộng ×10¹²) và bộ nhớ (số kích hoạt ×10⁹) là ước lượng có tính tham khảo. Với FPN lớn, chúng tôi tăng cường màu và vùng cắt. Mô hình cơ sở có độ chính xác và hiệu quả ngang các phương pháp tốt nhất.
+@@ 6.3
+(b) Kết quả COCO-Stuff 2017 Challenge. Chúng tôi gửi phiên bản sớm của Semantic FPN tới COCO Stuff Segmentation Challenge 2017 tổ chức tại ECCV (http://cocodataset.org/#stuff-2017). Bài dự thi đứng đầu mà không tổ hợp mô hình, vượt các đối thủ ít nhất 2 điểm trên mọi chỉ số được báo cáo.
+@@ 6.5
+(c) Loại bỏ thành phần (mIoU): 128 kênh đặc trưng trong nhánh ngữ nghĩa cân bằng tốt giữa độ chính xác và hiệu quả.
+@@ 6.7
+(d) Loại bỏ thành phần (mIoU): Cộng các bản đồ đặc trưng trong nhánh ngữ nghĩa tốt hơn đôi chút và hiệu quả hơn.
+@@ 6.8
+Bảng 1: Phân đoạn ngữ nghĩa bằng FPN.
+@@ 6.9
+4.2. FPN cho phân đoạn ngữ nghĩa
+@@ 6.10
+Cityscapes: Chúng tôi bắt đầu bằng so sánh Semantic FPN với các phương pháp hiện có trên tập val Cityscapes ở Bảng 1a. Đối tượng so sánh là các phương pháp hàng đầu gần đây, không phải bài dự thi thường dùng tổ hợp mô hình, huấn luyện trước trên COCO, tăng cường khi kiểm tra, v.v. Chỉ mở rộng tối thiểu FPN, phương pháp vẫn đạt kết quả mạnh so với những hệ thống như DeepLabV3+ [12], vốn đã qua nhiều vòng thiết kế. Semantic FPN cần ít tính toán và bộ nhớ hơn các mô hình tích chập giãn thông thường, nhưng tạo đặc trưng độ phân giải cao hơn; xem Hình 4. Thêm tích chập giãn vào FPN có thể cải thiện tiếp, nhưng ngoài phạm vi nghiên cứu. Chúng tôi cũng chủ ý không dùng những cải tiến kiến trúc độc lập như Non-local [53] hoặc SE [27], vốn có thể mang lại lợi ích thêm. Tổng thể, kết quả chứng minh đây là mô hình cơ sở mạnh cho phân đoạn ngữ nghĩa.
+@@ 6.11
+COCO: Phiên bản trước của phương pháp đã thắng COCO-Stuff 2017; kết quả ở Bảng 1b. Do là thiết kế ban đầu, nhánh ngữ nghĩa hơi khác: mỗi mô-đun tăng mẫu có hai lớp tích chập 3×3 và ReLU trước khi nội suy song tuyến tính tới độ phân giải cuối; đặc trưng được nối thay vì cộng, đối chiếu Hình 3. Như các thử nghiệm loại bỏ thành phần dưới đây cho thấy, kết quả khá ít nhạy với thiết kế cụ thể. Bài dự thi dùng tăng cường màu [40] khi huấn luyện; lúc kiểm tra cân bằng phân bố lớp và suy luận đa tỉ lệ. Khi đó chúng tôi dùng lịch huấn luyện riêng cho phân đoạn ngữ nghĩa, tương tự Cityscapes, nhưng tốc độ học gấp đôi và batch bằng một nửa.
+@@ 6.12
+Loại bỏ thành phần: Chúng tôi thực hiện một số thử nghiệm để phân tích nhánh ngữ nghĩa đề xuất trong Hình 3. Để thống nhất với các thực nghiệm sau, chúng tôi dùng nhãn stuff của COCO Panoptic, khác bộ dùng cho cuộc thi COCO Stuff như đã nêu. Bảng 1c trình bày Semantic FPN với ResNet-50 khi thay đổi số kênh nhánh ngữ nghĩa; 128 cân bằng tốt độ chính xác và hiệu quả. Bảng 1d so sánh cộng từng phần tử với nối khi gộp đặc trưng các mức FPN. Độ chính xác tương đương nhưng phép cộng hiệu quả hơn. Nhìn chung, kiến trúc đơn giản của nhánh gán nhãn dày đặc mới ít nhạy với các lựa chọn thiết kế cụ thể.
+@@ 6.13
+4.3. Huấn luyện đa tác vụ
+@@ 6.14
+Phương pháp đạt chất lượng đơn tác vụ tốt: kết quả phần trước chứng minh điều đó với phân đoạn ngữ nghĩa; với phân đoạn thực thể, đây là điều đã biết do bắt đầu từ Mask R-CNN. Nhưng liệu có thể huấn luyện đồng thời cả hai trong thiết lập đa tác vụ?
+
+Để kết hợp nhánh ngữ nghĩa với nhánh thực thể của Mask R-CNN, cần xác định cách huấn luyện một mạng hợp nhất. Nghiên cứu trước cho thấy huấn luyện đa tác vụ thường khó và có thể làm giảm kết quả [32, 29]. Chúng tôi cũng nhận thấy thêm tác vụ phụ có thể làm giảm độ chính xác của tác vụ ngữ nghĩa hoặc thực thể so với mô hình cơ sở đơn tác vụ.
+
+Bảng 2 cho thấy với ResNet-50-FPN, chỉ cần trọng số đơn giản λs cho mất mát ngữ nghĩa hoặc λi cho mất mát thực thể là có thể cải thiện kết quả so với các mô hình đơn tác vụ. Cụ thể, thêm nhánh ngữ nghĩa với λs phù hợp cải thiện phân đoạn thực thể và ngược lại. Có thể khai thác điều này để nâng chất lượng đơn tác vụ. Tuy nhiên, mục tiêu chính là giải quyết đồng thời cả hai; chúng tôi khảo sát ở phần tiếp theo.
+@@ 7.2
+(a) Panoptic FPN trên COCO cho phân đoạn thực thể (λi = 1).
+@@ 7.5
+(b) Panoptic FPN trên Cityscapes cho phân đoạn thực thể (λi = 1).
+@@ 7.8
+(c) Panoptic FPN trên COCO cho phân đoạn ngữ nghĩa (λs = 1).
+@@ 7.11
+(d) Panoptic FPN trên Cityscapes cho phân đoạn ngữ nghĩa (λs = 1).
+@@ 7.12
+Bảng 2: Huấn luyện đa tác vụ. (a,b) Thêm nhánh phân đoạn ngữ nghĩa có thể cải thiện nhẹ phân đoạn thực thể so với mô hình đơn tác vụ nếu điều chỉnh λs phù hợp; kết quả được in đậm. λs là trọng số của mất mát ngữ nghĩa; λs = 0.0 là mô hình cơ sở đơn tác vụ. (c,d) Thêm nhánh phân đoạn thực thể có thể đem lại lợi ích lớn hơn cho phân đoạn ngữ nghĩa nếu điều chỉnh λi phù hợp; kết quả được in đậm. Tương tự, λi là trọng số mất mát thực thể; λi = 0.0 là mô hình đơn tác vụ. Dù hứa hẹn, chúng tôi quan tâm hơn tới tác vụ kết hợp, với kết quả trong Bảng 3.
+@@ 7.20
+(a) Phân đoạn toàn cảnh: Panoptic R50-FPN so với R50-FPN×2. Một FPN giải quyết đồng thời hai tác vụ đạt độ chính xác ngang hai FPN độc lập cho phân đoạn thực thể và ngữ nghĩa, nhưng chỉ cần khoảng một nửa tính toán.
+@@ 7.28
+(b) Phân đoạn toàn cảnh: Panoptic R101-FPN so với R50-FPN×2. Với ngân sách tính toán gần bằng nhau, một FPN cho tác vụ toàn cảnh vượt hai FPN độc lập cho phân đoạn thực thể và ngữ nghĩa một khoảng đáng kể.
+@@ 7.36
+(c) Huấn luyện Panoptic FPN. Mỗi minibatch có thể kết hợp mất mát ngữ nghĩa và thực thể, hoặc luân phiên loại mất mát được tính; trường hợp sau huấn luyện lâu gấp đôi. Kết hợp mất mát trong mỗi minibatch cho kết quả tốt hơn nhiều.
+@@ 7.44
+(d) FPN chia nhóm. Chúng tôi thử chia 256 kênh FPN thành hai nhóm, mỗi nhánh thực thể hoặc ngữ nghĩa dùng riêng 128 kênh. Kết quả cải thiện không nhất quán, nhưng chúng tôi kỳ vọng chiến lược đa tác vụ tốt hơn sẽ nâng chất lượng.
+@@ 7.45
+Bảng 3: Kết quả Panoptic FPN.
+@@ 8.9
+Hình 6: Thêm kết quả Panoptic FPN trên COCO (trên), Cityscapes (dưới), dùng một mạng ResNet-101-FPN.
+@@ 8.12
+(a) Phân đoạn toàn cảnh trên COCO test-dev. Chúng tôi gửi Panoptic FPN lên bảng xếp hạng COCO test-dev; chi tiết đối thủ tại http://cocodataset.org/#panoptic-leaderboard. Chỉ so sánh các phương pháp dùng một mạng cho tác vụ kết hợp, không so với bài dự thi dùng tổ hợp mô hình, kể cả tổ hợp các mạng ngữ nghĩa và thực thể riêng. Trong nhóm phương pháp một mạng cho phân đoạn toàn cảnh, phương pháp của chúng tôi cải thiện PQ khoảng 9 điểm.
+@@ 8.14
+(b) Phân đoạn toàn cảnh trên Cityscapes. Hiện chưa có bảng xếp hạng công khai cho tác vụ này trên Cityscapes. Chúng tôi so sánh trên tập val với DIN, cách tiếp cận mới của Arnab và Torr [1, 34]. DIN đại diện cho hướng thay thế phân đoạn thực thể dựa trên vùng: bắt đầu bằng phân đoạn ngữ nghĩa từng điểm ảnh rồi gom nhóm để trích xuất thực thể; xem phần nghiên cứu liên quan. Không dùng thêm nhãn thô hay kỹ thuật phụ, Panoptic FPN vượt DIN 4.3 điểm PQ.
+@@ 8.15
+Bảng 4: So sánh Panoptic FPN dùng ResNet-101 với các phương pháp tốt nhất.
+@@ 8.16
+4.4. Panoptic FPN
+@@ 8.17
+Chúng tôi chuyển sang kết quả chính: đánh giá Panoptic FPN cho bài toán phân đoạn toàn cảnh [30], trong đó mạng phải đồng thời tạo phân đoạn stuff và thing chính xác. Trong các thực nghiệm sau, với mỗi thiết lập, chúng tôi chọn λs và λi tối ưu từ {0.5, 0.75, 1.0}, bảo đảm kết quả không bị lệch do cố định các trọng số λ.
+@@ 8.18
+Kết quả chính: Bảng 3a so sánh hai mạng huấn luyện riêng với Panoptic FPN dùng một mạng nền. Panoptic FPN đạt độ chính xác tương đương nhưng chỉ tốn khoảng nửa tính toán; mạng nền chiếm phần lớn chi phí nên mức giảm gần 50%. Chúng tôi cũng cân bằng ngân sách bằng cách so hai mạng riêng, mỗi mạng dùng ResNet-50, với Panoptic FPN dùng ResNet-101; xem Bảng 3b. Với chi phí gần bằng nhau, Panoptic FPN vượt đáng kể hai mạng riêng. Tổng hợp lại, kết quả cho thấy cách kết hợp đem lại lợi ích rõ ràng và Panoptic FPN có thể làm mô hình cơ sở vững chắc cho tác vụ kết hợp.
+@@ 8.19
+Loại bỏ thành phần: Chúng tôi khảo sát thêm Panoptic FPN dùng ResNet-50. Mặc định, mỗi bước cập nhật gradient kết hợp mất mát thực thể và ngữ nghĩa. Chiến lược khác là luân phiên các mất mát ở từng vòng lặp; điều này có thể hữu ích vì các chiến lược tăng cường
+@@ 8.20
+dữ liệu khác nhau có thể dùng cho hai tác vụ. Bảng 3c so sánh hai cách; mất mát kết hợp cho kết quả tốt hơn. Tiếp theo, Bảng 3d xét kiến trúc chia các kênh FPN thành hai nhóm, mỗi tác vụ nhận một nhóm làm đầu vào. Dù kết quả không nhất quán, chúng tôi kỳ vọng các cách học đa tác vụ tinh vi hơn có thể đem lại cải thiện lớn hơn.
+@@ 8.21
+So sánh: Cuối cùng, chúng tôi so Panoptic FPN với các phương pháp hiện có. Các thực nghiệm dùng mạng nền ResNet-101, không thêm kỹ thuật phụ. Bảng 4a cho thấy Panoptic FPN vượt đáng kể mọi bài dự thi một mô hình trong COCO Panoptic Segmentation Challenge gần đây. Điều này xác lập một mô hình cơ sở mới cho tác vụ phân đoạn toàn cảnh. Trên Cityscapes, Bảng 4b so với phương pháp phân đoạn toàn cảnh mới đề xuất trong [1]. Panoptic FPN vượt [1] 4.3 điểm PQ.
+@@ 8.22
+5. Kết luận
+@@ 8.23
+Chúng tôi giới thiệu mô hình cơ sở có ý tưởng đơn giản nhưng hiệu quả cho phân đoạn toàn cảnh. Phương pháp bắt đầu với Mask R-CNN dùng FPN, rồi thêm nhánh phân đoạn ngữ nghĩa nhẹ để dự đoán dày đặc từng điểm ảnh. Chúng tôi hy vọng nó sẽ là nền tảng mạnh cho các nghiên cứu tiếp theo.
+@@ 9.0
+Tài liệu tham khảo

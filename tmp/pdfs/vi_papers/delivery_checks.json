@@ -1,0 +1,18 @@
+[
+  {
+    "file": "F:\\resnet18_voc_seg\\output\\pdf\\1901.02446v2 - Panoptic FPN - Tieng Viet.pdf",
+    "pages": 10,
+    "numeric_cells_checked": 446,
+    "untranslated_prose_blocks": [],
+    "sha256": "06b0997cce2fc67f8aef289980691e34a2cda8be1bf4db585e1086641828442e",
+    "bytes": 5496423
+  },
+  {
+    "file": "F:\\resnet18_voc_seg\\output\\pdf\\1612.03144v2 - FPN cho phat hien doi tuong - Tieng Viet.pdf",
+    "pages": 10,
+    "numeric_cells_checked": 178,
+    "untranslated_prose_blocks": [],
+    "sha256": "7d5d7081c786ad22e50de75b4aa1946f945a0897e143fc125ff9930c54862b3c",
+    "bytes": 2446240
+  }
+]

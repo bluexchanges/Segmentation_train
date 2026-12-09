@@ -1,0 +1,238 @@
+@@ 1.0
+Mạng kim tự tháp đặc trưng cho phát hiện đối tượng
+@@ 1.3
+Tóm tắt
+@@ 1.4
+Kim tự tháp đặc trưng là thành phần cơ bản của các hệ thống nhận dạng để phát hiện đối tượng ở nhiều tỉ lệ. Tuy nhiên, các bộ phát hiện dùng học sâu gần đây tránh biểu diễn kim tự tháp, một phần vì tốn tính toán và bộ nhớ. Trong bài này, chúng tôi khai thác cấu trúc phân cấp đa tỉ lệ dạng kim tự tháp vốn có của mạng tích chập sâu để xây dựng kim tự tháp đặc trưng với chi phí bổ sung rất nhỏ. Kiến trúc từ trên xuống kết hợp các kết nối ngang được phát triển để tạo bản đồ đặc trưng ngữ nghĩa mức cao ở mọi tỉ lệ. Kiến trúc này, gọi là Feature Pyramid Network (FPN), cải thiện đáng kể nhiều ứng dụng khi dùng làm bộ trích xuất đặc trưng tổng quát. Đưa FPN vào hệ thống Faster R-CNN cơ bản, không thêm các kỹ thuật phụ, phương pháp đạt kết quả một mô hình hàng đầu trên bộ đánh giá phát hiện COCO, vượt mọi bài dự thi một mô hình hiện có, kể cả của các đội thắng COCO 2016. Phương pháp còn chạy được 6 khung hình/giây trên GPU, tạo nên giải pháp thực tế và chính xác cho phát hiện đối tượng đa tỉ lệ. Mã nguồn sẽ được công bố.
+@@ 1.5
+1. Giới thiệu
+@@ 1.6
+Nhận dạng các đối tượng có tỉ lệ rất khác nhau là thách thức cơ bản của thị giác máy tính. Kim tự tháp đặc trưng xây trên kim tự tháp ảnh, gọi gọn là kim tự tháp ảnh đã trích đặc trưng, là nền tảng của một lời giải tiêu chuẩn [1]; xem Hình 1(a). Chúng bất biến theo tỉ lệ theo nghĩa: thay đổi tỉ lệ đối tượng được bù bằng việc dịch chuyển mức của nó trong kim tự tháp. Trực quan, thuộc tính này cho phép mô hình phát hiện đối tượng trong dải tỉ lệ rộng bằng cách quét cả vị trí lẫn mức kim tự tháp.
+
+Kim tự tháp ảnh đã trích đặc trưng được dùng rộng rãi trong thời kỳ đặc trưng thiết kế thủ công [5, 25]. Chúng quan trọng tới mức bộ phát hiện như DPM [7] cần lấy mẫu tỉ lệ dày để đạt kết quả tốt, chẳng hạn 10 tỉ lệ mỗi octave. Trong nhận dạng, đặc trưng thủ công đã
+@@ 1.11
+(a) Kim tự tháp đặc trưng ảnh
+@@ 1.17
+(b) Một bản đồ đặc trưng
+@@ 1.20
+(d) Mạng kim tự tháp đặc trưng
+@@ 1.25
+(c) Phân cấp đặc trưng dạng tháp
+@@ 1.29
+Hình 1. (a) Dùng kim tự tháp ảnh để xây kim tự tháp đặc trưng; trích đặc trưng độc lập ở từng tỉ lệ nên chậm. (b) Các hệ thống gần đây chọn đặc trưng một tỉ lệ để phát hiện nhanh hơn. (c) Có thể tái dùng phân cấp đặc trưng dạng kim tự tháp do ConvNet tính như một kim tự tháp ảnh đã trích đặc trưng. (d) FPN đề xuất nhanh như (b), (c), nhưng chính xác hơn. Đường viền xanh biểu diễn bản đồ đặc trưng; viền dày hơn chỉ ngữ nghĩa mạnh hơn.
+@@ 1.30
+phần lớn được thay thế bằng đặc trưng do mạng tích chập sâu (ConvNet) tính [19, 20]. Ngoài khả năng biểu diễn ngữ nghĩa mức cao, ConvNet ít nhạy hơn với biến thiên tỉ lệ, giúp nhận dạng từ đặc trưng tính trên một tỉ lệ ảnh đầu vào [15, 11, 29]; Hình 1(b). Dù vậy, vẫn cần kim tự tháp để có kết quả chính xác nhất. Mọi bài dẫn đầu gần đây trong các cuộc thi phát hiện ImageNet [33] và COCO [21] đều kiểm tra đa tỉ lệ trên kim tự tháp ảnh đã trích đặc trưng, chẳng hạn [16, 35]. Lợi ích chính của việc trích đặc trưng từng mức ảnh là tạo biểu diễn đa tỉ lệ mà mọi mức, kể cả mức độ phân giải cao, đều có ngữ nghĩa mạnh.
+
+Tuy nhiên, cách này có hạn chế rõ ràng. Thời gian suy luận tăng đáng kể, chẳng hạn gấp bốn [11], khiến nó khó dùng trong ứng dụng thực tế. Hơn nữa, việc huấn luyện mạng sâu
+@@ 2.0
+đầu-cuối trên kim tự tháp ảnh là không khả thi về bộ nhớ. Vì vậy, nếu được khai thác, kim tự tháp ảnh chỉ dùng khi kiểm tra [15, 11, 16, 35], gây thiếu nhất quán giữa suy luận lúc huấn luyện và kiểm tra. Do đó, Fast và Faster R-CNN [11, 29] mặc định không dùng kim tự tháp ảnh đã trích đặc trưng.
+
+Tuy nhiên, kim tự tháp ảnh không phải cách duy nhất để tính biểu diễn đặc trưng đa tỉ lệ. ConvNet sâu tính phân cấp đặc trưng qua từng lớp; các lớp giảm mẫu khiến phân cấp mang hình dạng đa tỉ lệ, kim tự tháp vốn có. Phân cấp trong mạng này tạo bản đồ ở các độ phân giải khác nhau, nhưng chênh lệch độ sâu gây khoảng cách ngữ nghĩa lớn. Các bản đồ độ phân giải cao chứa đặc trưng mức thấp, làm hạn chế khả năng biểu diễn để nhận dạng đối tượng.
+
+Single Shot Detector (SSD) [22] là một trong những nỗ lực đầu tiên dùng phân cấp đặc trưng dạng kim tự tháp của ConvNet như kim tự tháp ảnh đã trích đặc trưng; Hình 1(c). Lý tưởng là tái dùng các bản đồ đa tỉ lệ tính ở những lớp khác nhau trong lượt truyền xuôi mà không thêm chi phí. Nhưng để tránh đặc trưng mức thấp, SSD bỏ việc dùng lại các lớp đã tính, bắt đầu kim tự tháp từ vị trí cao trong mạng, chẳng hạn conv4_3 của VGG [36], rồi thêm nhiều lớp mới. Vì vậy, nó bỏ lỡ cơ hội tái dùng các bản đồ độ phân giải cao hơn của phân cấp. Chúng tôi chứng minh chúng quan trọng để phát hiện đối tượng nhỏ.
+
+Mục tiêu bài này là khai thác tự nhiên hình dạng kim tự tháp của phân cấp ConvNet, đồng thời tạo kim tự tháp có ngữ nghĩa mạnh ở mọi tỉ lệ. Chúng tôi kết hợp đặc trưng độ phân giải thấp, ngữ nghĩa mạnh với đặc trưng độ phân giải cao, ngữ nghĩa yếu thông qua đường truyền từ trên xuống và kết nối ngang; Hình 1(d). Kết quả là kim tự tháp giàu ngữ nghĩa ở mọi mức, xây nhanh từ ảnh đầu vào một tỉ lệ. Nói cách khác, chúng tôi tạo kim tự tháp đặc trưng ngay trong mạng để thay kim tự tháp ảnh đã trích đặc trưng mà không hy sinh sức biểu diễn, tốc độ hay bộ nhớ.
+
+Các kiến trúc tương tự dùng kết nối từ trên xuống và kết nối tắt khá phổ biến [28, 17, 8, 26]. Mục tiêu của chúng là tạo một bản đồ mức cao, độ phân giải mịn để dự đoán; Hình 2 trên. Trái lại, chúng tôi dùng kiến trúc như kim tự tháp, dự đoán độc lập ở từng mức, chẳng hạn phát hiện đối tượng; Hình 2 dưới. Mô hình tương ứng với kim tự tháp ảnh đã trích đặc trưng, một cách dùng chưa được các nghiên cứu đó khảo sát.
+
+Chúng tôi đánh giá Feature Pyramid Network (FPN) trong nhiều hệ thống phát hiện và phân đoạn [11, 29, 27]. Không thêm kỹ thuật phụ, chỉ dựa trên FPN và
+@@ 2.7
+Hình 2. Trên: kiến trúc từ trên xuống có kết nối tắt, dự đoán ở mức mịn nhất, chẳng hạn [28]. Dưới: mô hình có cấu trúc tương tự của chúng tôi nhưng được dùng làm kim tự tháp đặc trưng, với dự đoán độc lập ở mọi mức.
+@@ 2.8
+bộ phát hiện Faster R-CNN cơ bản [29], chúng tôi đạt kết quả một mô hình hàng đầu trên COCO [21], vượt mọi bài dự thi một mô hình được thiết kế công phu của các đội thắng cuộc. Các thử nghiệm loại bỏ thành phần cho thấy FPN tăng Average Recall (AR) của đề xuất hộp giới hạn 8.0 điểm; với phát hiện đối tượng, AP kiểu COCO tăng 2.3 điểm và AP kiểu PASCAL tăng 3.8 điểm so với mô hình cơ sở Faster R-CNN một tỉ lệ mạnh dùng ResNet [16]. Phương pháp còn dễ mở rộng sang đề xuất mặt nạ, cải thiện cả AR phân đoạn thực thể lẫn tốc độ so với các phương pháp hàng đầu phụ thuộc nhiều vào kim tự tháp ảnh.
+
+Hơn nữa, cấu trúc kim tự tháp có thể huấn luyện đầu-cuối với mọi tỉ lệ và dùng nhất quán khi huấn luyện/kiểm tra, điều không khả thi về bộ nhớ nếu dùng kim tự tháp ảnh. Nhờ đó, FPN đạt độ chính xác cao hơn mọi phương pháp tốt nhất hiện có, mà không tăng thời gian kiểm tra so với mô hình cơ sở một tỉ lệ. Chúng tôi tin các tiến bộ này sẽ hỗ trợ nghiên cứu và ứng dụng tiếp theo. Mã nguồn sẽ được công bố.
+@@ 2.9
+2. Nghiên cứu liên quan
+@@ 2.10
+Đặc trưng thủ công và mạng nơ-ron thời kỳ đầu. SIFT [25] ban đầu được trích ở cực trị không gian-tỉ lệ để ghép điểm đặc trưng. HOG [5], rồi SIFT, được tính dày đặc trên toàn bộ kim tự tháp ảnh. Các kim tự tháp này được dùng trong nhiều nghiên cứu phân loại ảnh, phát hiện đối tượng, ước lượng tư thế người, v.v. Việc tính nhanh kim tự tháp ảnh đã trích đặc trưng cũng được quan tâm. Dollár và cộng sự [6] tính nhanh bằng cách lấy mẫu thưa theo tỉ lệ rồi nội suy các mức thiếu. Trước HOG và SIFT, nghiên cứu phát hiện khuôn mặt bằng ConvNet [38, 32] đã chạy mạng nông trên kim tự tháp ảnh để phát hiện ở nhiều tỉ lệ.
+@@ 3.0
+Bộ phát hiện đối tượng dùng ConvNet sâu. Cùng sự phát triển của ConvNet sâu hiện đại [19], các bộ phát hiện như OverFeat [34] và R-CNN [12] cải thiện mạnh độ chính xác. OverFeat dùng chiến lược giống các bộ phát hiện mặt bằng mạng nơ-ron ban đầu: áp dụng ConvNet như bộ dò cửa sổ trượt trên kim tự tháp ảnh. R-CNN dựa trên đề xuất vùng [37], chuẩn hóa tỉ lệ từng vùng trước khi phân loại bằng ConvNet. SPPnet [15] cho thấy có thể chạy bộ dò theo vùng hiệu quả hơn nhiều trên bản đồ đặc trưng trích từ ảnh một tỉ lệ. Fast R-CNN [11] và Faster R-CNN [29] mới hơn, chính xác hơn, đề xuất đặc trưng một tỉ lệ vì cân bằng tốt tốc độ và độ chính xác. Dù vậy, phát hiện đa tỉ lệ vẫn tốt hơn, đặc biệt với đối tượng nhỏ.
+@@ 3.1
+Phương pháp sử dụng nhiều lớp. Nhiều hướng gần đây cải thiện phát hiện và phân đoạn bằng các lớp khác nhau trong ConvNet. FCN [24] cộng điểm từng lớp đối tượng ở nhiều tỉ lệ để phân đoạn ngữ nghĩa. Hypercolumns [13] dùng cách tương tự cho phân đoạn thực thể. HyperNet [18], ParseNet [23] và ION [2] nối đặc trưng nhiều lớp trước khi dự đoán, tương đương cộng đặc trưng đã biến đổi. SSD [22] và MS-CNN [3] dự đoán ở nhiều lớp của phân cấp mà không kết hợp đặc trưng hay điểm số.
+
+Một số phương pháp khai thác kết nối ngang/tắt liên kết bản đồ mức thấp giữa các độ phân giải và mức ngữ nghĩa: U-Net [31], SharpMask [28] cho phân đoạn; Recombinator [17] cho phát hiện mặt; Stacked Hourglass [26] cho ước lượng điểm mốc. Ghiasi và cộng sự [8] dùng biểu diễn kim tự tháp Laplace cho FCN để tinh chỉnh phân đoạn dần. Dù kiến trúc có dạng kim tự tháp, chúng khác kim tự tháp ảnh đã trích đặc trưng [5, 7, 34], vốn dự đoán độc lập ở mọi mức; xem Hình 2. Thực tế, kiến trúc Hình 2 trên vẫn cần kim tự tháp ảnh để nhận dạng nhiều tỉ lệ [28].
+@@ 3.2
+3. Mạng kim tự tháp đặc trưng
+@@ 3.3
+Chúng tôi muốn khai thác phân cấp đặc trưng dạng kim tự tháp của ConvNet, vốn có ngữ nghĩa từ thấp tới cao, để xây kim tự tháp có ngữ nghĩa mức cao xuyên suốt. FPN là kiến trúc tổng quát; bài này tập trung vào bộ đề xuất cửa sổ trượt (Region Proposal Network, viết tắt RPN) [29] và bộ phát hiện dựa trên vùng Fast R-CNN [11]. Chúng tôi còn mở rộng FPN sang đề xuất phân đoạn thực thể ở Mục 6.
+
+Đầu vào là ảnh một tỉ lệ có kích thước bất kỳ; đầu ra là các bản đồ đặc trưng có kích thước tương ứng
+@@ 3.10
+Hình 3. Khối cấu trúc minh họa kết nối ngang và đường truyền từ trên xuống, được hợp nhất bằng phép cộng.
+@@ 3.11
+ở nhiều mức, theo cách hoàn toàn tích chập. Quy trình độc lập với kiến trúc mạng nền tích chập, chẳng hạn [19, 36, 16]; bài này báo cáo kết quả dùng ResNet [16]. Việc xây kim tự tháp gồm đường truyền từ dưới lên, từ trên xuống và kết nối ngang, được giới thiệu sau đây.
+@@ 3.12
+Đường truyền từ dưới lên. Đây là quá trình truyền xuôi của ConvNet nền, tính phân cấp gồm các bản đồ ở nhiều tỉ lệ với bước co giãn bằng 2. Thường nhiều lớp tạo đầu ra cùng kích thước; chúng tôi gọi chúng thuộc cùng một giai đoạn mạng. Mỗi giai đoạn tương ứng một mức kim tự tháp. Chúng tôi chọn đầu ra lớp cuối của từng giai đoạn làm tập bản đồ tham chiếu, rồi làm giàu để tạo kim tự tháp. Lựa chọn này tự nhiên vì lớp sâu nhất mỗi giai đoạn nên có đặc trưng mạnh nhất.
+
+Cụ thể, với ResNet [16], chúng tôi dùng kích hoạt đầu ra của khối residual cuối mỗi giai đoạn. Ký hiệu {C2, C3, C4, C5} tương ứng đầu ra conv2, conv3, conv4, conv5; bước nhảy so với ảnh đầu vào lần lượt là {4, 8, 16, 32} điểm ảnh. Không đưa conv1 vào kim tự tháp vì chiếm bộ nhớ lớn.
+@@ 3.13
+Đường truyền từ trên xuống và kết nối ngang. Đường truyền từ trên xuống tạo đặc trưng độ phân giải cao bằng cách tăng mẫu các bản đồ thô về không gian nhưng mạnh về ngữ nghĩa ở mức cao. Sau đó, chúng được bổ sung đặc trưng từ đường truyền từ dưới lên qua kết nối ngang. Mỗi kết nối gộp hai bản đồ có cùng kích thước không gian từ hai đường truyền. Bản đồ từ dưới lên có ngữ nghĩa thấp hơn nhưng định vị kích hoạt chính xác hơn vì trải qua ít lần giảm mẫu hơn.
+
+Hình 3 minh họa khối xây bản đồ từ trên xuống. Với bản đồ thô, chúng tôi tăng độ phân giải không gian gấp 2, dùng nội suy láng giềng gần nhất cho đơn giản. Bản đồ đã tăng
+@@ 4.0
+mẫu sau đó được cộng từng phần tử với bản đồ từ dưới lên tương ứng, sau một lớp tích chập 1×1 để giảm số kênh. Quy trình lặp tới khi tạo bản đồ mịn nhất. Để bắt đầu, chúng tôi gắn tích chập 1×1 lên C5 tạo bản đồ thô nhất. Cuối cùng, thêm tích chập 3×3 vào mỗi bản đồ đã gộp để giảm hiện tượng răng cưa do tăng mẫu. Tập bản đồ cuối gọi là {P2, P3, P4, P5}, tương ứng và cùng kích thước không gian với {C2, C3, C4, C5}.
+
+Vì mọi mức dùng chung bộ phân loại/hồi quy như trong kim tự tháp ảnh đã trích đặc trưng truyền thống, chúng tôi cố định chiều đặc trưng, tức số kênh d, ở mọi bản đồ. Bài này đặt d = 256 nên mọi lớp tích chập thêm vào đều xuất 256 kênh. Các lớp bổ sung không có phi tuyến; thực nghiệm cho thấy tác động của phi tuyến là nhỏ.
+
+Sự đơn giản là trọng tâm thiết kế; mô hình ít nhạy với nhiều lựa chọn. Chúng tôi đã thử khối phức tạp hơn, chẳng hạn dùng khối residual nhiều lớp [16] làm kết nối, và chỉ cải thiện nhẹ. Thiết kế mô-đun kết nối tốt hơn không phải trọng tâm bài này, nên chúng tôi chọn phương án đơn giản trên.
+@@ 4.1
+4. Ứng dụng
+@@ 4.2
+Phương pháp là giải pháp tổng quát để xây kim tự tháp đặc trưng bên trong ConvNet sâu. Sau đây, chúng tôi áp dụng vào RPN [29] để đề xuất hộp giới hạn và Fast R-CNN [11] để phát hiện đối tượng. Để thể hiện tính đơn giản và hiệu quả, khi thích ứng các hệ thống gốc [29, 11] với kim tự tháp đặc trưng, chúng tôi chỉ sửa đổi tối thiểu.
+@@ 4.3
+4.1. Mạng kim tự tháp đặc trưng cho RPN
+@@ 4.4
+RPN [29] là bộ phát hiện đối tượng cửa sổ trượt không phân biệt lớp. Thiết kế gốc đánh giá một mạng con nhỏ trên các cửa sổ trượt 3×3 dày đặc của bản đồ tích chập một tỉ lệ, thực hiện phân loại nhị phân đối tượng/không đối tượng và hồi quy hộp. Một tích chập 3×3 được nối với hai tích chập 1×1 song song cho phân loại và hồi quy; chúng tôi gọi đây là đầu mạng. Tiêu chí phân loại và mục tiêu hồi quy được xác định theo các hộp tham chiếu gọi là anchor [29]. Các anchor có nhiều tỉ lệ và tỉ số khung hình định trước để bao phủ đối tượng nhiều hình dạng.
+
+Chúng tôi thay bản đồ một tỉ lệ bằng FPN, gắn đầu có cùng thiết kế, gồm tích chập 3×3 và hai tích chập 1×1, vào mỗi mức. Vì đầu quét dày mọi vị trí ở mọi mức, không cần nhiều tỉ lệ
+@@ 4.5
+anchor trên một mức riêng. Thay vào đó, mỗi mức nhận anchor một tỉ lệ. Cụ thể, diện tích anchor là {32², 64², 128², 256², 512²} điểm ảnh, lần lượt trên {P2, P3, P4, P5, P6}.¹ Như [29], mỗi mức còn dùng các tỉ số {1:2, 1:1, 2:1}. Tổng cộng có 15 kiểu anchor trên kim tự tháp.
+
+Nhãn huấn luyện được gán theo tỉ lệ giao trên hợp (IoU) với hộp chuẩn, như [29]. Anchor là dương nếu có IoU lớn nhất với một hộp chuẩn hoặc IoU trên 0.7 với bất kỳ hộp chuẩn nào; là âm nếu IoU dưới 0.3 với mọi hộp chuẩn. Không dùng trực tiếp tỉ lệ hộp chuẩn để gán mức kim tự tháp; hộp chuẩn được liên kết với anchor đã gán sẵn mức. Như vậy, không thêm quy tắc nào ngoài [29].
+
+Các đầu chia sẻ tham số ở mọi mức. Chúng tôi cũng thử không chia sẻ và thấy độ chính xác tương tự. Chất lượng tốt khi chia sẻ cho thấy các mức có mức ngữ nghĩa tương đồng. Lợi thế này giống kim tự tháp ảnh đã trích đặc trưng, nơi một đầu phân loại chung có thể áp dụng cho đặc trưng ở mọi tỉ lệ ảnh.
+
+Với các điều chỉnh trên, RPN có thể huấn luyện và kiểm tra tự nhiên với FPN theo cách của [29]. Chi tiết triển khai được trình bày trong phần thực nghiệm.
+@@ 4.6
+4.2. Mạng kim tự tháp đặc trưng cho Fast R-CNN
+@@ 4.7
+Fast R-CNN [11] là bộ phát hiện dựa trên vùng, dùng gộp vùng quan tâm (RoI pooling) để trích đặc trưng, thường trên bản đồ một tỉ lệ. Để dùng FPN, cần gán RoI ở các tỉ lệ khác nhau vào từng mức kim tự tháp.
+
+Chúng tôi coi kim tự tháp đặc trưng như được tạo từ kim tự tháp ảnh, nên có thể áp dụng chiến lược gán của các bộ phát hiện vùng [15, 11] khi chạy trên kim tự tháp ảnh. Cụ thể, RoI rộng w, cao h trên ảnh đầu vào được gán vào mức Pk theo:
+@@ 4.10
+Ở đây, 224 là kích thước chuẩn khi huấn luyện trước trên ImageNet; k0 là mức đích dành cho RoI có w × h = 224²,
+@@ 4.11
+tức mức mà RoI đó được ánh xạ tới. Tương tự Faster R-CNN dùng ResNet [16] lấy C4 làm bản đồ một tỉ lệ, chúng tôi đặt k0 = 4. Trực quan, công thức (1) nghĩa là khi tỉ lệ RoI nhỏ hơn, chẳng hạn bằng 1/2 của 224, nó được gán vào mức mịn hơn, chẳng hạn k = 3.
+@@ 4.12
+¹ P6 chỉ được thêm để bao phủ anchor lớn 512². P6 đơn giản là giảm mẫu P5 với bước 2, không được dùng bởi bộ phát hiện Fast R-CNN trong mục tiếp theo.
+@@ 5.0
+Chúng tôi gắn đầu dự đoán vào mọi RoI ở mọi mức. Trong Fast R-CNN, đó là bộ phân loại theo lớp và hồi quy hộp. Các đầu tiếp tục chia sẻ tham số bất kể mức. Trong [16], các lớp conv5 của ResNet, một mạng con sâu 9 lớp, được dùng làm đầu trên đặc trưng conv4; nhưng ở đây conv5 đã được dùng để xây kim tự tháp. Vì vậy, khác [16], chúng tôi chỉ dùng RoI pooling trích đặc trưng 7×7, rồi thêm hai lớp kết nối đầy đủ (fc) ẩn 1024 chiều, mỗi lớp theo sau bởi ReLU, trước lớp phân loại và hồi quy cuối. Các lớp này được khởi tạo ngẫu nhiên vì ResNet không có fc huấn luyện trước tương ứng. So với đầu conv5 tiêu chuẩn, đầu MLP hai fc của chúng tôi nhẹ và nhanh hơn.
+
+Với các điều chỉnh này, có thể huấn luyện và kiểm tra Fast R-CNN trên kim tự tháp đặc trưng. Chi tiết được trình bày ở phần thực nghiệm.
+@@ 5.1
+5. Thực nghiệm phát hiện đối tượng
+@@ 5.2
+Chúng tôi thực nghiệm trên bộ dữ liệu phát hiện COCO có 80 lớp [21]. Huấn luyện dùng hợp của 80k ảnh train và 35k ảnh val, gọi là trainval35k [2]; các thử nghiệm loại bỏ thành phần được báo cáo trên 5k ảnh val còn lại, gọi là minival. Kết quả cuối còn được báo cáo trên tập kiểm tra chuẩn test-std [21], không công khai nhãn.
+
+Theo thông lệ [12], mọi mạng nền được huấn luyện trước trên tập phân loại ImageNet1k [33], rồi tinh chỉnh trên dữ liệu phát hiện. Chúng tôi dùng các mô hình ResNet-50 và ResNet-101 huấn luyện trước được công bố công khai.² Mã là bản triển khai lại py-faster-rcnn³ bằng Caffe2.⁴
+@@ 5.3
+5.1. Đề xuất vùng bằng RPN
+@@ 5.4
+Chúng tôi đánh giá Average Recall (AR) kiểu COCO và AR trên đối tượng nhỏ, vừa, lớn (ARs, ARm, ARl), theo định nghĩa [21]. Báo cáo kết quả với 100 và 1000 đề xuất mỗi ảnh, tương ứng AR100 và AR1k.
+@@ 5.5
+Chi tiết triển khai. Mọi kiến trúc ở Bảng 1 được huấn luyện đầu-cuối. Ảnh được đổi cỡ để cạnh ngắn có 800 điểm ảnh. Chúng tôi dùng SGD đồng bộ trên 8 GPU; mỗi minibatch có 2 ảnh/GPU và 256 anchor/ảnh. Hệ số suy giảm trọng số là 0.0001, momentum 0.9. Tốc độ học 0.02 trong 30k minibatch đầu và 0.002 trong 10k tiếp theo. Với mọi thực nghiệm RPN, kể cả mô hình cơ sở, chúng tôi giữ anchor nằm ngoài ảnh khi huấn luyện, khác [29] vốn bỏ chúng. Các chi tiết khác theo [29]. Huấn luyện RPN dùng FPN trên 8 GPU mất khoảng 8 giờ với COCO.
+@@ 5.7
+5.1.1. Thử nghiệm loại bỏ thành phần
+@@ 5.8
+So sánh với mô hình cơ sở. Để công bằng với RPN gốc [29], chúng tôi chạy hai mô hình cơ sở (Bảng 1a,b) dùng bản đồ một tỉ lệ C4, như [16], hoặc C5. Cả hai có cùng siêu tham số với chúng tôi, kể cả 5 tỉ lệ anchor {32², 64², 128², 256², 512²}. Bảng 1b không tốt hơn 1a, cho thấy chỉ một bản đồ mức cao hơn chưa đủ, do phải đánh đổi giữa độ phân giải thô và ngữ nghĩa mạnh.
+
+Đưa FPN vào RPN tăng AR1k lên 56.3 (Bảng 1c), hơn mô hình RPN một tỉ lệ (1a) 8.0 điểm. Đặc biệt, AR1k trên đối tượng nhỏ tăng mạnh 12.9 điểm. Biểu diễn kim tự tháp làm RPN vững hơn nhiều trước biến thiên tỉ lệ đối tượng.
+@@ 5.9
+Làm giàu từ trên xuống quan trọng thế nào? Bảng 1d là kết quả kim tự tháp không có đường truyền từ trên xuống. Khi đó, kết nối ngang 1×1 theo sau bởi tích chập 3×3 được gắn vào kim tự tháp từ dưới lên. Kiến trúc mô phỏng việc tái dùng phân cấp đặc trưng dạng kim tự tháp (Hình 1b).
+
+Kết quả 1d chỉ ngang RPN cơ sở và kém xa phương pháp của chúng tôi. Chúng tôi cho rằng nguyên nhân là khoảng cách ngữ nghĩa lớn giữa các mức từ dưới lên, đặc biệt ở ResNet rất sâu. Chúng tôi cũng thử biến thể 1d không chia sẻ tham số đầu, nhưng chất lượng vẫn giảm tương tự. Chỉ dùng đầu riêng cho từng mức không giải quyết được vấn đề.
+@@ 5.10
+Kết nối ngang quan trọng thế nào? Bảng 1e loại các kết nối ngang 1×1 khỏi kim tự tháp từ trên xuống. Kim tự tháp này có ngữ nghĩa mạnh và độ phân giải mịn, nhưng vị trí đặc trưng thiếu chính xác do bản đồ đã nhiều lần giảm rồi tăng mẫu. Kết nối ngang truyền trực tiếp thông tin định vị chính xác hơn từ các mức mịn từ dưới lên sang bản đồ từ trên xuống. Nhờ đó, AR1k của FPN cao hơn Bảng 1e tới 10 điểm.
+@@ 5.11
+Biểu diễn kim tự tháp quan trọng thế nào? Thay vì dùng kim tự tháp, có thể gắn đầu vào P2, bản đồ ngữ nghĩa mạnh có độ phân giải cao nhất. Tương tự mô hình một tỉ lệ, mọi anchor được gán vào P2. Biến thể này (Bảng 1f) tốt hơn mô hình cơ sở nhưng kém phương pháp đầy đủ. RPN là bộ dò cửa sổ trượt có kích thước cửa sổ cố định; quét các mức kim tự tháp tăng độ vững với biến thiên tỉ lệ.
+
+Chỉ dùng P2 còn tạo nhiều anchor hơn, 750k ở Bảng 1f, vì độ phân giải không gian lớn. Kết quả cho thấy riêng số lượng anchor nhiều hơn chưa đủ để cải thiện độ chính xác.
+@@ 6.1
+Bảng 1. Kết quả đề xuất hộp bằng RPN [29] trên COCO minival; mọi mô hình huấn luyện trên trainval35k. “Ngang” và “trên xuống” chỉ sự hiện diện của các kết nối tương ứng. Cột “đặc trưng” là bản đồ được gắn đầu mạng. Mọi kết quả dùng ResNet-50 và cùng siêu tham số.
+@@ 6.3
+Bảng 2. Phát hiện đối tượng bằng Fast R-CNN [11] trên tập đề xuất cố định (RPN, {Pk}, Bảng 1c), đánh giá trên COCO minival. Huấn luyện trên trainval35k; mọi kết quả dùng ResNet-50 và cùng siêu tham số.
+@@ 6.5
+Bảng 3. Phát hiện đối tượng bằng Faster R-CNN [29] trên COCO minival. RPN và Fast R-CNN có mạng nền nhất quán. Mô hình huấn luyện trên trainval35k, dùng ResNet-50. † Do tác giả [16] cung cấp.
+@@ 6.6
+5.2. Phát hiện đối tượng bằng Fast/Faster R-CNN
+@@ 6.7
+Tiếp theo, chúng tôi khảo sát FPN cho bộ phát hiện dựa trên vùng, không dùng cửa sổ trượt. Đánh giá bằng AP kiểu COCO và AP kiểu PASCAL, tức tại một ngưỡng IoU 0.5. Chúng tôi còn báo cáo AP COCO trên đối tượng nhỏ, vừa, lớn, lần lượt APs, APm, APl, theo định nghĩa [21].
+@@ 6.8
+Chi tiết triển khai. Ảnh được đổi cỡ để cạnh ngắn có 800 điểm ảnh. Huấn luyện bằng SGD đồng bộ trên 8 GPU. Mỗi minibatch có 2 ảnh/GPU và 512 RoI/ảnh. Hệ số suy giảm trọng số 0.0001, momentum 0.9. Tốc độ học 0.02 trong 60k minibatch đầu, 0.002 trong 20k tiếp. Dùng 2000 RoI/ảnh khi huấn luyện và 1000 khi kiểm tra. Huấn luyện Fast R-CNN với FPN trên COCO mất khoảng 10 giờ.
+@@ 6.9
+5.2.1. Fast R-CNN với đề xuất cố định
+@@ 6.10
+Để nghiên cứu riêng tác động của FPN lên bộ phát hiện vùng, chúng tôi thử loại bỏ thành phần Fast R-CNN trên tập đề xuất cố định. Chọn cố định các đề xuất được
+@@ 6.11
+RPN tính trên FPN (Bảng 1c), vì chúng có chất lượng tốt trên đối tượng nhỏ mà bộ phát hiện phải nhận dạng. Cho đơn giản, Fast R-CNN và RPN không chia sẻ đặc trưng, trừ khi nêu rõ.
+
+Theo [16], mô hình Fast R-CNN cơ sở dùng ResNet có RoI pooling đầu ra 14×14, gắn toàn bộ lớp conv5 làm lớp ẩn của đầu. AP đạt 31.9 ở Bảng 2a. Bảng 2b dùng đầu MLP hai fc ẩn, giống đầu trong kiến trúc của chúng tôi, nhưng AP chỉ 28.8. Như vậy, đầu hai fc không đem lợi thế độc lập so với mô hình 2a.
+
+Bảng 2c trình bày FPN trong Fast R-CNN. So với 2a, AP tăng 2.0 điểm; AP đối tượng nhỏ tăng 2.1 điểm. So với mô hình cũng dùng đầu hai fc (2b), AP tăng 5.1 điểm.⁵ Những so sánh này cho thấy kim tự tháp đặc trưng tốt hơn đặc trưng một tỉ lệ đối với bộ phát hiện dựa trên vùng.
+
+Bảng 2d,e cho thấy bỏ kết nối từ trên
+@@ 6.12
+⁵ Chúng tôi kỳ vọng kiến trúc đầu mạnh hơn [30] sẽ cải thiện kết quả, nhưng điều này nằm ngoài trọng tâm bài viết.
+@@ 7.2
+Bảng 4. So sánh kết quả một mô hình trên bộ đánh giá phát hiện COCO. Một số phương pháp không có kết quả test-std nên chúng tôi thêm test-dev; Multipath [40] dùng minival. † http://image-net.org/challenges/talks/2016/GRMI-COCO-slidedeck.pdf. ‡ http://mscoco.org/dataset/#detections-leaderboard. § AttractioNet [10] dùng VGG-16 cho đề xuất và Wide ResNet [39] để phát hiện, nên không hoàn toàn là kết quả một mô hình.
+@@ 7.3
+xuống hoặc kết nối ngang làm giảm kết quả, tương tự quan sát với RPN ở trên. Đáng chú ý, bỏ kết nối từ trên xuống (Bảng 2d) làm giảm mạnh độ chính xác, cho thấy Fast R-CNN bị ảnh hưởng khi dùng đặc trưng mức thấp ở bản đồ độ phân giải cao.
+
+Bảng 2f dùng Fast R-CNN chỉ trên P2, mức mịn nhất, đạt 33.4 AP, hơi thấp hơn dùng mọi mức (33.9 AP, Bảng 2c). Chúng tôi cho rằng RoI pooling gần giống phép biến dạng vùng nên ít nhạy với tỉ lệ. Dù biến thể có độ chính xác tốt, nó dùng đề xuất RPN của {Pk}, nên đã được lợi từ biểu diễn kim tự tháp.
+@@ 7.4
+5.2.2. Faster R-CNN với đề xuất nhất quán
+@@ 7.5
+Ở trên, chúng tôi dùng đề xuất cố định để nghiên cứu bộ phát hiện. Nhưng trong Faster R-CNN [29], RPN và Fast R-CNN phải có cùng mạng nền để chia sẻ đặc trưng. Bảng 3 so phương pháp với hai mô hình cơ sở, đều có kiến trúc mạng nền nhất quán cho hai thành phần. Bảng 3a là bản tái lập Faster R-CNN cơ sở trong [16]. Với điều kiện kiểm soát, FPN (3c) hơn mô hình mạnh này 2.3 điểm AP và 3.8 điểm AP@0.5.
+
+Các mô hình 3a,b mạnh hơn nhiều mô hình cơ sở do He và cộng sự [16] cung cấp ở Bảng 3(*). Những khác biệt triển khai góp phần tạo chênh lệch gồm: (i) ảnh tỉ lệ 800 thay vì 600 điểm ảnh trong [11, 16]; (ii) 512 RoI/ảnh giúp hội tụ nhanh hơn, thay vì 64; (iii) 5 tỉ lệ anchor thay vì 4 ở [16], thêm 32²; (iv) 1000 đề xuất/ảnh khi kiểm tra thay vì 300. So với Faster R-CNN ResNet-50 của He và cộng sự ở 3(*), phương pháp tăng 7.6 điểm AP và 9.6 điểm AP@0.5.
+@@ 7.6
+Chia sẻ đặc trưng. Ở trên, để đơn giản, RPN và Fast R-CNN không chia sẻ đặc trưng. Trong Bảng
+@@ 7.8
+Bảng 5. Thêm kết quả phát hiện bằng Faster R-CNN với FPN trên minival. Chia sẻ đặc trưng tăng thời gian huấn luyện 1.5× do dùng 4 bước [29], nhưng giảm thời gian kiểm tra.
+@@ 7.9
+5, chúng tôi đánh giá chia sẻ đặc trưng theo cách huấn luyện 4 bước của [29]. Tương tự [29], chia sẻ cải thiện nhẹ độ chính xác và còn giảm thời gian kiểm tra.
+@@ 7.10
+Thời gian chạy. Khi chia sẻ đặc trưng, Faster R-CNN dùng FPN suy luận trong 0.148 giây/ảnh với ResNet-50 và 0.172 giây với ResNet-101 trên một GPU NVIDIA M40.⁶ Để so sánh, mô hình ResNet-50 một tỉ lệ ở Bảng 3a cần 0.32 giây. Các lớp FPN thêm chi phí nhỏ nhưng đầu mạng nhẹ hơn; tổng thể hệ thống nhanh hơn Faster R-CNN dùng ResNet tương ứng. Chúng tôi tin hiệu quả và sự đơn giản này sẽ có ích cho nghiên cứu và ứng dụng tiếp theo.
+@@ 7.11
+5.2.3. So sánh với các đội thắng COCO
+@@ 7.12
+Mô hình ResNet-101 ở Bảng 5 chưa được huấn luyện đủ với lịch tốc độ học mặc định. Vì vậy, chúng tôi tăng gấp đôi số minibatch tại mỗi tốc độ học khi huấn luyện bước Fast R-CNN. AP trên minival tăng lên 35.6 mà không chia sẻ đặc trưng. Đây là mô hình gửi lên bảng xếp hạng COCO, trình bày ở Bảng 4. Do hạn chế thời gian, chưa đánh giá phiên bản chia sẻ đặc trưng; theo Bảng 5, nó có thể tốt hơn một chút.
+
+Bảng 4 so với kết quả một mô hình của các đội thắng COCO, gồm G-RMI năm 2016 và Faster R-CNN+++ năm 2015. Không thêm các kỹ thuật phụ, bài dự thi một mô hình của chúng tôi vẫn vượt những đối thủ mạnh được thiết kế công phu này.
+@@ 7.13
+⁶ Các thời gian chạy được cập nhật so với phiên bản trước của bài viết.
+@@ 8.9+8.10
+Hình 4. FPN cho đề xuất phân đoạn đối tượng. Kim tự tháp có cùng cấu trúc như khi phát hiện đối tượng. MLP nhỏ trên cửa sổ 5×5 tạo các phân đoạn dày đặc, đầu ra 14×14. Màu cam chỉ kích thước vùng ảnh tương ứng với mặt nạ ở từng mức (hình vẽ P3-P5), gồm kích thước vùng ảnh liên quan (cam nhạt) và đối tượng chuẩn (cam đậm). Nửa octave được xử lý bằng MLP trên cửa sổ 7×7 (7 ≈ 5√2), không vẽ ở đây. Chi tiết trong phụ lục.
+@@ 8.11
+Trên test-dev, phương pháp hơn kết quả tốt nhất hiện có 0.5 điểm AP (36.2 so với 35.7) và 3.4 điểm AP@0.5 (59.1 so với 55.7). Đáng chú ý, phương pháp không dựa vào kim tự tháp ảnh, chỉ dùng ảnh đầu vào một tỉ lệ nhưng vẫn có AP nổi bật trên đối tượng nhỏ. Với các phương pháp trước, điều này chỉ đạt được nhờ ảnh đầu vào độ phân giải cao.
+
+Phương pháp cũng không dùng nhiều cải tiến phổ biến như hồi quy lặp [9], khai thác mẫu âm khó [35], mô hình hóa ngữ cảnh [16], tăng cường dữ liệu mạnh hơn [22], v.v. Những cải tiến đó bổ sung cho FPN và có thể nâng độ chính xác tiếp.
+
+Gần đây, FPN đã giúp đạt kết quả hàng đầu mới ở mọi hạng mục COCO, gồm phát hiện, phân đoạn thực thể và ước lượng điểm mốc. Chi tiết xem [14].
+@@ 8.12
+6. Mở rộng: Đề xuất phân đoạn
+@@ 8.13
+Phương pháp là biểu diễn kim tự tháp tổng quát, có thể dùng ngoài phát hiện đối tượng. Ở đây, chúng tôi dùng FPN tạo đề xuất phân đoạn theo khung DeepMask/SharpMask [27, 28]. DeepMask/SharpMask được huấn luyện trên ảnh cắt để dự đoán phân đoạn thực thể và điểm đối tượng/không đối tượng. Khi suy luận, chúng chạy theo cách tích chập để tạo đề xuất dày đặc. Cần kim tự tháp ảnh để tạo phân đoạn đa tỉ lệ [27, 28].
+
+Dễ thích ứng FPN để đề xuất mặt nạ. Chúng tôi dùng thiết lập hoàn toàn tích chập cho cả huấn luyện và suy luận; xây kim tự tháp như Mục 5.1, đặt d = 128. Trên mỗi mức, MLP nhỏ 5×5 dự đoán mặt nạ 14×14 và điểm đối tượng theo cách hoàn toàn tích chập; Hình 4. Lấy cảm hứng từ 2 tỉ lệ mỗi octave của [27, 28], chúng tôi thêm MLP đầu vào 7×7 để xử lý nửa octave. Hai MLP có vai trò giống anchor trong RPN. Kiến trúc huấn luyện đầu-cuối; toàn bộ chi tiết ở phụ lục.
+@@ 8.16
+Bảng 6. Đề xuất phân đoạn thực thể trên 5k ảnh COCO val đầu tiên; mọi mô hình huấn luyện trên train. DeepMask, SharpMask và FPN dùng ResNet-50, InstanceFCN dùng VGG-16. Kết quả DeepMask/SharpMask lấy từ mô hình tại https://github.com/facebookresearch/deepmask, đều là biến thể “zoom”. † Thời gian đo trên NVIDIA M40, trừ InstanceFCN dùng K40 chậm hơn.
+@@ 8.17
+6.1. Kết quả đề xuất phân đoạn
+@@ 8.18
+Kết quả ở Bảng 6. Chúng tôi báo cáo AR phân đoạn tổng thể và trên đối tượng nhỏ, vừa, lớn, luôn với 1000 đề xuất. FPN cơ sở dùng một MLP 5×5 đạt 43.4 AR; đổi sang MLP 7×7 lớn hơn một chút gần như không đổi độ chính xác. Dùng cả hai tăng lên 45.7 AR. Tăng mặt nạ đầu ra từ 14×14 lên 28×28 tăng thêm một điểm AR; kích thước lớn hơn bắt đầu làm giảm độ chính xác. Cuối cùng, gấp đôi số vòng huấn luyện tăng AR lên 48.1.
+
+Chúng tôi còn so với DeepMask [27], SharpMask [28] và InstanceFCN [4], các phương pháp tốt nhất trước đây về đề xuất mặt nạ. Phương pháp vượt chúng hơn 8.3 điểm AR; đặc biệt, độ chính xác trên đối tượng nhỏ gần gấp đôi. Các phương pháp cũ [27, 28, 4] dùng kim tự tháp ảnh lấy mẫu dày, chẳng hạn các hệ số 2^{−2:0.5:1}
+@@ 8.19
+trong [27, 28], nên tốn tính toán. Cách dùng FPN của chúng tôi nhanh hơn đáng kể, đạt 6-7 khung hình/giây. Kết quả chứng minh mô hình là bộ trích đặc trưng tổng quát, có thể thay kim tự tháp ảnh cho những bài toán phát hiện đa tỉ lệ khác.
+@@ 8.20
+7. Kết luận
+@@ 8.21
+Chúng tôi trình bày khung rõ ràng, đơn giản để xây kim tự tháp đặc trưng bên trong ConvNet. Phương pháp cải thiện đáng kể so với nhiều mô hình cơ sở mạnh và đội thắng cuộc, cung cấp giải pháp thực tế cho nghiên cứu và ứng dụng kim tự tháp đặc trưng mà không cần tính kim tự tháp ảnh. Nghiên cứu cho thấy dù ConvNet sâu có sức biểu diễn mạnh và khả năng ngầm chống chịu biến thiên tỉ lệ, vẫn rất cần xử lý tường minh bài toán đa tỉ lệ bằng biểu diễn kim tự tháp.
+@@ 9.0
+A. Triển khai đề xuất phân đoạn
+@@ 9.1+9.2+9.3+9.4
+Chúng tôi dùng FPN để tạo hiệu quả các đề xuất phân đoạn đối tượng, với chiến lược huấn luyện lấy ảnh làm trung tâm phổ biến trong phát hiện [11, 29]. Mô hình tạo mặt nạ kế thừa nhiều ý tưởng, động cơ từ DeepMask/SharpMask [27, 28]. Tuy nhiên, các mô hình đó huấn luyện trên ảnh cắt và suy luận trên kim tự tháp ảnh lấy mẫu dày; chúng tôi huấn luyện hoàn toàn tích chập để dự đoán mặt nạ trên kim tự tháp đặc trưng. Dù phải thay nhiều chi tiết, triển khai vẫn cùng tinh thần với DeepMask. Cụ thể, khi xác định nhãn mặt nạ tại một cửa sổ trượt, chúng tôi coi cửa sổ là một vùng cắt của ảnh đầu vào, nhờ đó kế thừa định nghĩa dương/âm của DeepMask. Chi tiết sau đây, cùng minh họa Hình 4.
+
+Chúng tôi xây kim tự tháp P2-P6 với kiến trúc như Mục 5.1, đặt d = 128. Mỗi mức dự đoán mặt nạ ở một tỉ lệ. Như DeepMask, tỉ lệ mặt nạ là giá trị lớn hơn giữa chiều rộng và cao. Mặt nạ tỉ lệ {32, 64, 128, 256, 512} điểm ảnh lần lượt ánh xạ vào {P2, P3, P4, P5, P6}, do MLP 5×5 xử lý. Vì DeepMask dùng kim tự tháp nửa octave, chúng tôi thêm MLP 7×7 lớn hơn một chút (7 ≈ 5√2); ví dụ mặt nạ tỉ lệ 128√2 được dự đoán bởi MLP 7×7 trên P4. Đối tượng có tỉ lệ trung gian được gán tới tỉ lệ gần nhất trong không gian log. Vì mỗi MLP phải dự đoán một dải tỉ lệ ở từng mức, cụ thể nửa octave, cần đệm quanh kích thước đối tượng chuẩn. Chúng tôi đệm 25%: mặt nạ đầu ra trên {P2, P3, P4, P5, P6} ánh xạ tới vùng ảnh kích thước {40, 80, 160, 320, 640} với MLP 5×5; kích thước tương ứng lớn hơn √2 lần với MLP 7×7.
+
+Mỗi vị trí không gian dự đoán mặt nạ tại một vị trí khác nhau. Ở mức Pk, một vị trí dự đoán mặt nạ có tâm nằm trong phạm vi 2^k điểm ảnh quanh nó, tương ứng lệch ±1 ô trên bản đồ. Nếu không có tâm đối tượng trong phạm vi này, vị trí là âm; như DeepMask, nó chỉ huấn luyện nhánh điểm số, không huấn luyện nhánh mặt nạ.
+
+MLP dự đoán mặt nạ và điểm số khá đơn giản: hạt nhân 5×5 với 512 đầu ra, tiếp theo là hai lớp fc song song dự đoán mặt nạ 14×14 (14² đầu ra) và điểm đối tượng (1 đầu ra). Triển khai hoàn toàn tích chập, thay fc bằng tích chập 1×1. MLP 7×7 cho đối tượng nửa octave giống MLP 5×5, chỉ khác vùng đầu vào lớn hơn.
+
+Khi huấn luyện, mỗi minibatch lấy ngẫu nhiên 2048 mẫu, tức 128 mẫu/ảnh từ 16 ảnh, với
+@@ 9.5
+tỉ lệ dương/âm 1:3. Mất mát mặt nạ có trọng số gấp 10 mất mát điểm số. Mô hình được huấn luyện đầu-cuối trên 8 GPU bằng SGD đồng bộ, 2 ảnh/GPU. Tốc độ học ban đầu 0.03; huấn luyện 80k minibatch, giảm tốc độ học 10 lần sau 60k. Tỉ lệ ảnh là 800 điểm ảnh khi huấn luyện và kiểm tra, không dao động tỉ lệ. Khi suy luận, mô hình hoàn toàn tích chập dự đoán điểm tại mọi vị trí, tỉ lệ và mặt nạ tại 1000 vị trí điểm cao nhất. Không dùng triệt tiêu phi cực đại hay hậu xử lý.
+@@ 9.6
+Tài liệu tham khảo

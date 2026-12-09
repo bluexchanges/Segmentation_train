@@ -1,0 +1,165 @@
+{
+  "split": "validation",
+  "seed": 42,
+  "test_evaluated": false,
+  "split_hashes": {
+    "train": "5cc165eaf1bb2e88907d4124d3836d455b375317d45d9ed50f5750211af8f6bd",
+    "val": "803f06342bd5799701887b9ef7839831575369643ae5375009f760820579bc16",
+    "test": "029dac945eb5ee1a1546b454670d3bbc4df4b33caec81f47543de80b4f62a70a"
+  },
+  "training_instance_statistics": {
+    "instance_counts": [
+      0,
+      323,
+      482,
+      151,
+      272,
+      194,
+      174
+    ],
+    "pixel_counts": [
+      0,
+      3201069,
+      4371566,
+      5659580,
+      2531041,
+      6534456,
+      3507260
+    ],
+    "average_area": [
+      0.0,
+      9910.430340557275,
+      9069.639004149378,
+      37480.66225165563,
+      9305.297794117647,
+      33682.762886597935,
+      20156.666666666668
+    ],
+    "instance_mask_digest": "4f67c2013ced3ff44f99c9439775d6e66e7dc0d1cd696d780fabd3b95d80915e"
+  },
+  "definitions": {
+    "fwiou": "sum_c GT_pixel_frequency[c] * IoU[c]; all 7 classes; ignore 255",
+    "iiou": "Cityscapes-style iTP/(iTP+FP+iFN), mean over 6 foreground classes; no background",
+    "instance_weight": "mean TRAIN instance area of class / GT instance area; TP and FN weighted, FP unweighted",
+    "scope": "Project-specific VOC adaptation; not mask AP or official benchmark iIoU"
+  },
+  "evaluator_sha256": "849084fb817a593346f8908d91188969498eab5fbeb9b46d71dbb9b4f1fbc597",
+  "runs": {
+    "09B": {
+      "best_epoch": 14,
+      "checkpoint_sha256": "4f3b47fbffbaf10e19ae2d3935659287a588d6b0b662c7eef8928a84247a29d9",
+      "miou": 0.6911339828968609,
+      "fwiou": 0.8549583623348191,
+      "class_iou": [
+        0.9112968635706378,
+        0.7618019756723127,
+        0.5099756151629351,
+        0.8086995190724027,
+        0.7980805733280247,
+        0.26165571652417735,
+        0.7864276169475359
+      ],
+      "validation_replay_matches_history": true,
+      "mean_instance_normalized_iou": 0.5479068593249922,
+      "class_iiou": {
+        "Bottle": 0.5743524967434214,
+        "Chair": 0.42498660369094027,
+        "Dining table": 0.7245318087338262,
+        "Potted plant": 0.5118747828861063,
+        "Sofa": 0.34137699833101026,
+        "TV/Monitor": 0.7103184655646481
+      },
+      "weighted_tp": [
+        68558.581555197,
+        154731.04833723832,
+        239205.1171053569,
+        128332.20209307909,
+        74702.01874341123,
+        132639.18771181785
+      ],
+      "weighted_fn": [
+        40456.15219093303,
+        108288.48278309363,
+        60640.18090788814,
+        94994.94496574443,
+        127394.5585761764,
+        48770.81228818214
+      ],
+      "unweighted_fp": [
+        10352.0,
+        101065.0,
+        30306.0,
+        27383.0,
+        16729.0,
+        5322.0
+      ],
+      "instance_counts": [
+        11,
+        29,
+        8,
+        24,
+        6,
+        9
+      ],
+      "validation_instance_mask_digest": "b05de239986aa6dadc35a8f5600126a3b194e86441ed0950d905d93097cac02f"
+    },
+    "10B": {
+      "best_epoch": 8,
+      "checkpoint_sha256": "36fcf8f11e7d377ec75e1c79021648968baa125bc8d6232a0f5b53097a227f45",
+      "miou": 0.6769780289657337,
+      "fwiou": 0.8579004658352846,
+      "class_iou": [
+        0.9156623619154827,
+        0.7196286004516568,
+        0.4583362496433129,
+        0.7753936180530859,
+        0.7735860706347246,
+        0.23198574856394968,
+        0.864253553497923
+      ],
+      "validation_replay_matches_history": true,
+      "mean_instance_normalized_iou": 0.5143249957318748,
+      "class_iiou": {
+        "Bottle": 0.48180173290363876,
+        "Chair": 0.4075152406248494,
+        "Dining table": 0.6805604283809442,
+        "Potted plant": 0.48143263105784545,
+        "Sofa": 0.26105419920945094,
+        "TV/Monitor": 0.7735857422145204
+      },
+      "weighted_tp": [
+        57983.26486817827,
+        163717.01926921937,
+        228587.5200610416,
+        118074.31216163927,
+        55042.64545241774,
+        145293.32693124682
+      ],
+      "weighted_fn": [
+        51031.46887795176,
+        99302.5118511126,
+        71257.7779522034,
+        105252.83489718425,
+        147053.9318671699,
+        36116.67306875321
+      ],
+      "unweighted_fp": [
+        11332.0,
+        138725.0,
+        36036.0,
+        21929.0,
+        8751.0,
+        6408.0
+      ],
+      "instance_counts": [
+        11,
+        29,
+        8,
+        24,
+        6,
+        9
+      ],
+      "validation_instance_mask_digest": "b05de239986aa6dadc35a8f5600126a3b194e86441ed0950d905d93097cac02f"
+    }
+  }
+}
