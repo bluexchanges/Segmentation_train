@@ -1,5 +1,9 @@
 # Trial 08: mild ColorJitter, same 700 native photos
 
+Follow-up requested for **experiment 08**: [one full-finetune model with capped
+class-weighted CE](weighted_ce/README.md). It retains the completed reference below
+and writes to its own subdirectory. Training is invoked by the user.
+
 This trial isolates the next optimization suggested after experiment 07: brightness,
 contrast and saturation augmentation. It starts from ImageNet again, not the previous
 segmentation checkpoint. Experiment 06/07 code, data and results are retained.
