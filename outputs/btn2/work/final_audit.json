@@ -1,0 +1,20 @@
+{
+  "changed_parts": [
+    "word/document.xml",
+    "word/footer1.xml",
+    "word/header1.xml",
+    "word/settings.xml"
+  ],
+  "assessment_tables": 7,
+  "ratings_per_member": 6,
+  "averages": [
+    "9.6",
+    "9.5",
+    "9.5",
+    "9.5",
+    "9.5",
+    "9.5",
+    "9.5"
+  ],
+  "sha256": "40e3beffde931f3a1baceddde836c55c7d54a89db3e93b4869130fdf86ca8690"
+}

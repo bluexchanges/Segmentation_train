@@ -1,0 +1,10 @@
+{
+  "output": "F:\\resnet18_voc_seg\\outputs\\btn2\\Bao cao BTN2 - Nhom 1 - 175102 - KNM.docx",
+  "changed_parts": [
+    "word/document.xml",
+    "word/header1.xml",
+    "word/settings.xml"
+  ],
+  "paragraphs": 271,
+  "source_sha256": "9568e07b298cedb7893dd926977983e9f332a071ee367ecdb2f4e8291a5d0dce"
+}

@@ -1,0 +1,749 @@
+{
+  "split": "validation",
+  "labels": [
+    "Background",
+    "Bottle",
+    "Chair",
+    "Dining table",
+    "Potted plant",
+    "Sofa",
+    "TV/Monitor"
+  ],
+  "confusion_rows": "ground truth",
+  "confusion_columns": "prediction",
+  "baseline_09": {
+    "metrics": {
+      "iou": [
+        0.9112968635706378,
+        0.7618019756723127,
+        0.5099756151629351,
+        0.8086995190724027,
+        0.7980805733280247,
+        0.26165571652417735,
+        0.7864276169475359
+      ],
+      "miou": 0.6911339828968609,
+      "pixel_accuracy": 0.9181292528837337,
+      "valid": true,
+      "loss": 0.3730140998228441,
+      "valid_pixels": 5232626
+    },
+    "confusion": [
+      [
+        3754924,
+        8732,
+        53281,
+        23341,
+        23865,
+        13824,
+        5209
+      ],
+      [
+        17668,
+        89997,
+        0,
+        0,
+        7,
+        0,
+        113
+      ],
+      [
+        51521,
+        0,
+        170237,
+        5271,
+        2815,
+        2905,
+        0
+      ],
+      [
+        20761,
+        0,
+        6884,
+        245505,
+        124,
+        0,
+        0
+      ],
+      [
+        14107,
+        1620,
+        444,
+        61,
+        172387,
+        0,
+        0
+      ],
+      [
+        49386,
+        0,
+        39687,
+        1633,
+        0,
+        38073,
+        0
+      ],
+      [
+        83799,
+        0,
+        769,
+        0,
+        572,
+        0,
+        333104
+      ]
+    ],
+    "sofa": {
+      "tp": 38073,
+      "fp": 16729,
+      "fn": 90706,
+      "precision": 0.6947374183423962,
+      "recall": 0.2956460292438985,
+      "iou": 0.26165571652417735
+    },
+    "sofa_per_image": [
+      {
+        "image_id": "2007_003541",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2007_006477",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2008_000626",
+        "tp": 0,
+        "fp": 1436,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "iou": 0.0
+      },
+      {
+        "image_id": "2008_007858",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_001922",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_003961",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_005069",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2010_003651",
+        "tp": 0,
+        "fp": 1841,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "iou": 0.0
+      },
+      {
+        "image_id": "2007_000584",
+        "tp": 15913,
+        "fp": 40,
+        "fn": 2590,
+        "precision": 0.9974926346141791,
+        "recall": 0.8600226990217803,
+        "iou": 0.8581675025616136
+      },
+      {
+        "image_id": "2007_004476",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2007_004948",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2007_007250",
+        "tp": 0,
+        "fp": 6314,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "iou": 0.0
+      },
+      {
+        "image_id": "2008_002066",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2008_004321",
+        "tp": 1602,
+        "fp": 21,
+        "fn": 5255,
+        "precision": 0.9870609981515711,
+        "recall": 0.23362986728890187,
+        "iou": 0.23291654550741495
+      },
+      {
+        "image_id": "2008_004416",
+        "tp": 0,
+        "fp": 0,
+        "fn": 40003,
+        "precision": null,
+        "recall": 0.0,
+        "iou": 0.0
+      },
+      {
+        "image_id": "2008_004776",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2008_005214",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_002060",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_002844",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_003317",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_004479",
+        "tp": 0,
+        "fp": 1469,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "iou": 0.0
+      },
+      {
+        "image_id": "2010_000131",
+        "tp": 0,
+        "fp": 858,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "iou": 0.0
+      },
+      {
+        "image_id": "2010_004109",
+        "tp": 11303,
+        "fp": 4661,
+        "fn": 16900,
+        "precision": 0.7080305687797545,
+        "recall": 0.40077296741481405,
+        "iou": 0.343932570593963
+      },
+      {
+        "image_id": "2010_005450",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2008_003200",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_001514",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2010_005678",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2011_000382",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2011_001412",
+        "tp": 9255,
+        "fp": 89,
+        "fn": 3539,
+        "precision": 0.9904751712328768,
+        "recall": 0.723385962169767,
+        "iou": 0.7183885740898859
+      },
+      {
+        "image_id": "2011_003038",
+        "tp": 0,
+        "fp": 0,
+        "fn": 22419,
+        "precision": null,
+        "recall": 0.0,
+        "iou": 0.0
+      }
+    ]
+  },
+  "low_lr_10": {
+    "metrics": {
+      "iou": [
+        0.9156623619154827,
+        0.7196286004516568,
+        0.4583362496433129,
+        0.7753936180530859,
+        0.7735860706347246,
+        0.23198574856394968,
+        0.864253553497923
+      ],
+      "miou": 0.6769780289657337,
+      "pixel_accuracy": 0.9178267279182575,
+      "valid": true,
+      "loss": 0.31370160252635937,
+      "valid_pixels": 5232626
+    },
+    "confusion": [
+      [
+        3745038,
+        9371,
+        76744,
+        25545,
+        18791,
+        1391,
+        6296
+      ],
+      [
+        21748,
+        85720,
+        0,
+        205,
+        0,
+        0,
+        112
+      ],
+      [
+        42059,
+        0,
+        170260,
+        9956,
+        3114,
+        7360,
+        0
+      ],
+      [
+        25791,
+        0,
+        7622,
+        239837,
+        24,
+        0,
+        0
+      ],
+      [
+        25450,
+        8,
+        94,
+        190,
+        162877,
+        0,
+        0
+      ],
+      [
+        42695,
+        0,
+        54039,
+        140,
+        0,
+        31905,
+        0
+      ],
+      [
+        49058,
+        1953,
+        226,
+        0,
+        0,
+        0,
+        367007
+      ]
+    ],
+    "sofa": {
+      "tp": 31905,
+      "fp": 8751,
+      "fn": 96874,
+      "precision": 0.7847550177095631,
+      "recall": 0.24775002135441337,
+      "iou": 0.23198574856394968
+    },
+    "sofa_per_image": [
+      {
+        "image_id": "2007_003541",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2007_006477",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2008_000626",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2008_007858",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_001922",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_003961",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_005069",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2010_003651",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2007_000584",
+        "tp": 3940,
+        "fp": 75,
+        "fn": 14563,
+        "precision": 0.9813200498132005,
+        "recall": 0.21293844241474355,
+        "iou": 0.21207880288513295
+      },
+      {
+        "image_id": "2007_004476",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2007_004948",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2007_007250",
+        "tp": 0,
+        "fp": 431,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "iou": 0.0
+      },
+      {
+        "image_id": "2008_002066",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2008_004321",
+        "tp": 0,
+        "fp": 0,
+        "fn": 6857,
+        "precision": null,
+        "recall": 0.0,
+        "iou": 0.0
+      },
+      {
+        "image_id": "2008_004416",
+        "tp": 0,
+        "fp": 0,
+        "fn": 40003,
+        "precision": null,
+        "recall": 0.0,
+        "iou": 0.0
+      },
+      {
+        "image_id": "2008_004776",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2008_005214",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_002060",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_002844",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_003317",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_004479",
+        "tp": 0,
+        "fp": 7598,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "iou": 0.0
+      },
+      {
+        "image_id": "2010_000131",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2010_004109",
+        "tp": 17904,
+        "fp": 398,
+        "fn": 10299,
+        "precision": 0.978253742760354,
+        "recall": 0.6348260823316668,
+        "iou": 0.6259920981783854
+      },
+      {
+        "image_id": "2010_005450",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2008_003200",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2009_001514",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2010_005678",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2011_000382",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "iou": null
+      },
+      {
+        "image_id": "2011_001412",
+        "tp": 10061,
+        "fp": 249,
+        "fn": 2733,
+        "precision": 0.9758486905916586,
+        "recall": 0.7863842426137252,
+        "iou": 0.7713716169592885
+      },
+      {
+        "image_id": "2011_003038",
+        "tp": 0,
+        "fp": 0,
+        "fn": 22419,
+        "precision": null,
+        "recall": 0.0,
+        "iou": 0.0
+      }
+    ]
+  },
+  "sofa_ids": [
+    "2007_000584",
+    "2008_004321",
+    "2008_004416",
+    "2010_004109",
+    "2011_001412",
+    "2011_003038"
+  ],
+  "test_evaluated": false
+}

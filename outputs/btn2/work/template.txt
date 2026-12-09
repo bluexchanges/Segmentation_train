@@ -1,0 +1,467 @@
+P0 [] ĐẠI HỌC BÁCH KHOA HÀ NỘI
+P1 [] KHOA KHOA HỌC VÀ CÔNG NGHỆ GIÁO DỤC
+P2 [] **********
+P3 [] 
+P4 [] 
+P5 [] BÁO CÁO CUỐI KỲ HỌC PHẦN
+P6 [] 
+P7 []  KỸ NĂNG MỀM
+P8 [] Chủ đề: “BỐN THẾ HỆ QUẢN TRỊ THỜI GIAN”
+P9 [] ED3220 – 175102 – NHÓM 2 
+P10 [] Giảng viên: Nguyễn Đắc Trung
+P11 [] 
+P12 [] 
+P13 [] 
+P14 [] 
+P15 [] 
+P16 [] 
+P17 [] 
+P18 [] 
+P19 [] 
+P20 [] Hà Nội, 12/2026
+P21 [] DANH SÁCH THÀNH VIÊN NHÓM
+TABLE22
+STT | Họ và tên | Mã số sv  | Vai trò trong nhóm 
+1 | Trần Thế Thành | 202418570 | Trưởng nhóm
+2 | Trần Hồng Ngọc | 202410729 | Thư ký
+3 | Nguyễn Trương Tùng Lâm | 202418498 | Thành viên
+4 | Lê Công Bằng | 202516527 | Thành viên
+5 | Hoàng Anh | 202516517 | Thành viên
+6 | Nguyễn Quang Minh | 202516600 | Thành viên
+7 | Hoàng Tuấn Minh  | 202511713  | Thành viên
+P23 [] 
+P24 [] 
+P25 [] 
+P26 [] 
+P27 [] 
+P28 [] 
+P29 [] 
+P30 [] 
+P31 [] 
+P32 [] 
+P33 [] 
+P34 [] 
+P35 [] 
+P36 [] 
+P37 [] 
+P38 [] 
+P39 [] 
+P40 [] 
+P41 [] 
+P43 [] LỜI MỞ ĐẦU
+P44 [ListParagraph] 
+P45 []     Nhóm chúng em gồm 7 thành viên, mỗi người đến từ những nền tảng khác nhau, sở hữu tính cách, quan điểm và thế mạnh riêng biệt. Tuy có sự khác biệt nhất định, nhưng tất cả các thành viên đều cùng chung một mục tiêu là phối hợp hiệu quả để hoàn thành tốt các bài thực hành của môn Kỹ năng mềm. Chính sự đa dạng này đã tạo điều kiện để nhóm có cơ hội trải nghiệm thực tế các tình huống làm việc nhóm, từ đó hiểu rõ hơn vai trò của sự phối hợp, lắng nghe và tôn trọng lẫn nhau trong quá trình hợp tác.
+P46 []      Trong suốt quá trình thực hiện các bài tập, các thành viên không chỉ cùng nhau trao đổi ý tưởng, phân công nhiệm vụ và hỗ trợ nhau hoàn thành công việc đúng tiến độ, mà còn từng bước rèn luyện và nâng cao nhiều kỹ năng mềm quan trọng. Có thể kể đến như kỹ năng giao tiếp, kỹ năng làm việc nhóm, quản lý thời gian, xử lý bất đồng quan điểm cũng như giải quyết mâu thuẫn một cách tích cực và xây dựng. Những buổi họp nhóm, tập dượt và thảo luận đã giúp các thành viên hiểu nhau hơn, đồng thời cải thiện khả năng phối hợp và tinh thần trách nhiệm chung của cả nhóm. 
+P47 []       Chủ đề mà nhóm lựa chọn hướng tới việc truyền tải một thông điệp tích cực, thiết thực và gần gũi với sinh viên, đồng thời gắn liền với các kiến thức và kỹ năng mềm đã được học trong suốt môn học. Thông qua hình thức trình bày và làm việc nhóm, nhóm mong muốn không chỉ thể hiện được nội dung học thuật mà còn phản ánh đúng tinh thần của môn Kỹ năng mềm trong thực tiễn. Qua bài tập lớn này, nhóm không chỉ tạo ra một sản phẩm học tập hoàn chỉnh mà còn tích lũy được nhiều kinh nghiệm thực tế quý báu, góp phần nâng cao ý thức làm việc nhóm và chuẩn bị tốt hơn cho môi trường học tập cũng như làm việc sau này.
+P48 [] 
+P49 [] 
+P50 [] 
+P51 [] 
+P52 [] 
+P53 [] 
+P54 [] PHẦN 1. NỘI DUNG CHÍNH CỦA CHỦ ĐỀ BÀI TẬP NHÓM 
+P55 [] 
+P56 []  Phần này trình bày chi tiết nội dung chủ đề mà nhóm đã lựa chọn. Nhóm phân tích bối cảnh, lý do chọn chủ đề, các vấn đề thực tiễn liên quan và thông điệp cốt lõi mà sản phẩm (video/slide) muốn truyền tải.
+P57 [] 
+P58 [ListParagraph] Nội dung chính của bài tập:
+P59 []     Trong bối cảnh học tập và làm việc hiện nay, khi khối lượng công việc ngày càng gia tăng và con người phải đảm nhận nhiều vai trò khác nhau trong cuộc sống, quản trị thời gian trở thành một kỹ năng quan trọng giúp mỗi cá nhân nâng cao hiệu quả học tập, làm việc và phát triển bản thân. Tuy nhiên, việc quản trị thời gian không chỉ đơn thuần là hoàn thành nhiều công việc trong một khoảng thời gian nhất định mà còn là khả năng xác định mục tiêu, lựa chọn thứ tự ưu tiên và sử dụng thời gian một cách hợp lý.
+P60 []     Theo Stephen R. Covey, trong cuốn sách Bảy thói quen để thành đạt, quản trị thời gian được phát triển qua bốn thế hệ. Mỗi thế hệ đều có những đặc trưng riêng, kế thừa và phát triển những ưu điểm của thế hệ trước, từng bước hướng con người đến việc quản trị bản thân hiệu quả hơn
+P61 [ListParagraph] Thế hệ quản trị thời gian thứ nhất: Ghi chú và lập danh sách công việc (Notes and Checklists)
+P62 [ListParagraph] Đặc trưng:
+P63 [ListParagraph] + Thế hệ quản trị thời gian thứ nhất tập trung vào việc ghi chép và lập danh sách những công việc cần thực hiện. Các cá nhân thường sử dụng sổ tay, giấy ghi chú hoặc danh sách công việc (To-do List) để theo dõi những nhiệm vụ của mình. Sau khi hoàn thành một công việc, cá nhân có thể đánh dấu hoặc loại bỏ công việc đó khỏi danh sách.
+P64 [] + Phương pháp này chủ yếu giúp con người nhận biết và ghi nhớ những nhiệm vụ cần thực hiện, chưa chú trọng nhiều đến việc phân bổ thời gian, xác định mức độ quan trọng hay xây dựng kế hoạch dài hạn.
+P65 [ListParagraph] Ưu điểm:
+P66 [ListParagraph] + Đơn giản, dễ hiểu, dễ thực hiện và phù hợp với nhiều đối tượng.
+P67 [ListParagraph] + Giúp ghi nhớ các công việc cần hoàn thành, hạn chế tình  trạng bỏ sót nhiệm vụ.
+P68 [ListParagraph] + Tạo cảm giác chủ động và có động lực khi hoàn thành từng công việc.
+P69 [ListParagraph] + Không đòi hỏi nhiều thời gian để lập kế hoạch.
+P70 [ListParagraph] Nhược điểm:
+P71 [ListParagraph] + Chưa xác định được mức độ quan trọng và thứ tự ưu tiên của các công việc.
+P72 [ListParagraph] + Không quy định thời gian bắt đầu và kết thúc của từng nhiệm vụ.
+P73 [ListParagraph] + Dễ tập trung vào những công việc đơn giản mà bỏ qua những nhiệm vụ quan trọng.
+P74 [ListParagraph] + Khó kiểm soát tiến độ khi khối lượng công việc ngày càng lớn.
+P75 [ListParagraph] Thế hệ quản trị thứ hai: Lập kế hoạch và chuẩn bị trước (Planning and Preparation)
+P76 [ListParagraph] Khái niệm: Thế hệ quản trị thời gian thứ hai là phương pháp quản lý thời gian dựa trên lập kế hoạch, chuẩn bị trước và sắp xếp lịch trình cho các công việc, sự kiện trong tương lai.
+P77 [ListParagraph] Mục tiêu chủ đạo: Thể hiện nỗ lực nhìn xa hơn vào tương lai bằng cách chủ động lập kế hoạch và ấn định lịch trình cho các sự kiện, cuộc hẹn cũng như các hoạt động sắp tới. 
+P78 [ListParagraph] Đặc trưng: 
+P79 [ListParagraph] + Thế hệ quản trị thời gian thứ hai đề cao việc lập kế hoạch, sử dụng lịch trình, đúng giờ và thực hiện công việc theo những gì đã được chuẩn bị. Tuy nhiên, phương pháp này vẫn chủ yếu chú trọng vào việc sắp xếp thời gian, chưa thực sự tập trung vào việc xác định mức độ quan trọng của từng công việc.
+P80 [ListParagraph] Ưu điểm:
+P81 [ListParagraph] + Giảm tình trạng quên việc: Việc ghi lại các cuộc hẹn, thời hạn và nhiệm vụ giúp giảm sự phụ thuộc vào trí nhớ. Ví dụ, sinh viên có thể ghi lịch thi của tất cả các môn ngay khi nhận được thông báo để tránh bỏ lỡ ngày thi.
+P82 [ListParagraph] + Chủ động hơn trong học tập và công việc: Khi biết trước những việc cần thực hiện, mỗi người có thể chuẩn bị tài liệu, kiến thức và các nguồn lực cần thiết
+P83 [ListParagraph] + Nâng cao hiệu quả làm việc: Kế hoạch rõ ràng giúp giảm thời gian suy nghĩ xem tiếp theo nên làm gì. Người thực hiện có thể chủ động bắt đầu công việc theo lịch đã xác định.
+P84 [ListParagraph] + Hạn chế việc hoàn thành nhiệm vụ vào phút cuối: Khi chia thời gian thực hiện thành các khoảng cụ thể, người học có thể bắt đầu sớm hơn thay vì chờ đến sát hạn nộp bài.
+P85 [ListParagraph] + Nâng cao tinh thần trách nhiệm: Việc theo dõi các cam kết giúp mỗi người ý thức rõ hơn về trách nhiệm đối với công việc của bản thân và những người liên quan. Các lợi ích trên phù hợp với mục tiêu cốt lõi của thế hệ thứ hai: lập kế hoạch, chuẩn bị và thực hiện những cam kết đã xác định.
+P86 [ListParagraph] Nhược điểm:
+P87 [ListParagraph] + Quá phụ thuộc vào lịch trình: Người sử dụng có thể cố gắng thực hiện mọi việc theo lịch đã lập mà chưa xem xét liệu kế hoạch đó có còn phù hợp hay không.
+P88 [ListParagraph] + Chưa phân biệt rõ công việc quan trọng và công việc ít quan trọng: Người áp dụng thế hệ thứ hai có thể lên lịch cho tất cả các công việc nhưng chưa đánh giá đầy đủ công việc nào thực sự quan trọng và cần ưu tiên.
+P89 [ListParagraph] + Thiếu linh hoạt trước những tình huống bất ngờ: Trong thực tế, những việc ngoài dự kiến có thể xuất hiện bất cứ lúc nào. Nếu không điều chỉnh kế hoạch, người thực hiện có thể cảm thấy áp lực hoặc không hoàn thành được những nhiệm vụ đã đặt ra.
+P90 [ListParagraph] + Có thể ảnh hưởng đến các mối quan hệ: Khi quá tập trung vào lịch trình, một số người có thể xem những cuộc trò chuyện, lời nhờ giúp đỡ hoặc hoạt động giao tiếp là sự gián đoạn.
+P91 [ListParagraph] + Chưa bảo đảm sự cân bằng trong cuộc sống: Một người có thể hoàn thành nhiều công việc nhưng vẫn cảm thấy mệt mỏi nếu dành quá nhiều thời gian cho học tập hoặc công việc mà bỏ qua giấc ngủ, sức khỏe và các mối quan hệ cá nhân.
+P92 [ListParagraph] Thế hệ quản trị thời gian thứ ba 
+P93 [ListParagraph]  Khái niệm chung
+P94 [ListParagraph] Khái niệm:
+P95 [ListParagraph] Thế hệ quản trị thời gian thứ ba là phương pháp quản lý thời gian tập trung vào việc xác định mục tiêu, sắp xếp thứ tự ưu tiên và lập kế hoạch cụ thể nhằm nâng cao hiệu quả công việc.
+P96 [ListParagraph] Phương pháp này không chỉ quan tâm đến việc hoàn thành công việc mà còn chú trọng đến việc xác định công việc nào thực sự quan trọng và có ý nghĩa đối với mục tiêu dài hạn của mỗi cá nhân.
+P97 [ListParagraph] Mỗi người cần chủ động kiểm soát cách sử dụng thời gian thay vì chỉ phản ứng với những công việc phát sinh trong ngày.
+P98 [ListParagraph] Tư tưởng cốt lõi:
+P99 [ListParagraph] Xác định những giá trị và mục tiêu quan trọng đối với bản thân.
+P100 [ListParagraph] Thiết lập mục tiêu dài hạn, trung hạn và ngắn hạn.
+P101 [ListParagraph] Phân loại công việc theo mức độ quan trọng và tính cấp thiết.
+P102 [ListParagraph] Lập kế hoạch cụ thể để sử dụng thời gian hiệu quả.
+P103 [ListParagraph] Theo dõi tiến độ, đánh giá kết quả và điều chỉnh kế hoạch khi cần thiết.
+P104 [ListParagraph] Ý nghĩa:
+P105 [ListParagraph] Chuyển từ cách làm việc thiếu kế hoạch sang cách làm việc có mục tiêu và định hướng rõ ràng.
+P106 [ListParagraph] Hạn chế lãng phí thời gian vào những hoạt động không cần thiết.
+P107 [ListParagraph] Nâng cao tính chủ động, khả năng tự quản lý và tinh thần trách nhiệm.
+P108 [ListParagraph] Đặc trưng
+P109 [ListParagraph] Đặc trưng 1: Xác định mục tiêu rõ ràng
+P110 [ListParagraph] Xác định những điều muốn đạt được trong học tập, công việc và cuộc sống.
+P111 [ListParagraph] Chia mục tiêu thành các giai đoạn dài hạn, trung hạn và ngắn hạn.
+P112 [ListParagraph] Xác định nhiệm vụ cụ thể cần thực hiện để đạt được mục tiêu.
+P113 [ListParagraph] Ưu tiên mục tiêu phù hợp với năng lực, điều kiện và định hướng phát triển của bản thân.
+P114 [ListParagraph] Đặc trưng 2: Sắp xếp công việc theo thứ tự ưu tiên
+P115 [ListParagraph] Đánh giá mức độ quan trọng và tính cấp thiết của từng nhiệm vụ.
+P116 [ListParagraph] Ưu tiên những công việc có ảnh hưởng lớn đến mục tiêu cá nhân.
+P117 [ListParagraph] Phân biệt công việc quan trọng với công việc chỉ mang tính cấp thiết trước mắt.
+P118 [ListParagraph] Đặc trưng 3: Lập kế hoạch và xây dựng lịch trình
+P119 [ListParagraph] Xây dựng kế hoạch theo ngày, tuần hoặc tháng.
+P120 [ListParagraph] Phân bổ thời gian cụ thể cho từng nhiệm vụ.
+P121 [ListParagraph] Sử dụng sổ tay, lịch giấy hoặc các ứng dụng như Google Calendar và Notion.
+P122 [ListParagraph] Cân đối thời gian cho học tập, công việc, nghỉ ngơi và các hoạt động cá nhân.
+P123 [ListParagraph] Dự kiến thời gian dự phòng để xử lý những tình huống phát sinh.
+P124 [ListParagraph] Đặc trưng 4: Theo dõi, đánh giá và điều chỉnh kế hoạch
+P125 [ListParagraph] Kiểm tra tiến độ thực hiện công việc so với kế hoạch ban đầu.
+P126 [ListParagraph] Xác định nhiệm vụ đã hoàn thành, chưa hoàn thành và nguyên nhân chậm trễ.
+P127 [ListParagraph] Đánh giá hiệu quả sử dụng thời gian để nhận biết điểm cần cải thiện.
+P128 [ListParagraph] Điều chỉnh lịch trình khi điều kiện thực tế thay đổi nhưng vẫn tập trung vào mục tiêu quan trọng.
+P129 [ListParagraph] Đặc trưng 5: Đề cao tính kỷ luật và trách nhiệm cá nhân
+P130 [ListParagraph] Chủ động thực hiện công việc theo kế hoạch.
+P131 [ListParagraph] Hạn chế trì hoãn và những yếu tố gây mất tập trung.
+P132 [ListParagraph] Có trách nhiệm với mục tiêu, thời hạn và kết quả công việc.
+P133 [ListParagraph] Tự đánh giá, rút kinh nghiệm và cải thiện phương pháp làm việc.
+P134 [] 
+P135 [ListParagraph] Ưu điểm
+P136 [ListParagraph] Nâng cao hiệu quả sử dụng thời gian
+P137 [ListParagraph] Giúp xác định mục tiêu và định hướng tương lai
+P138 [ListParagraph] Hình thành tính kỷ luật và tinh thần trách nhiệm
+P139 [ListParagraph] Giảm áp lực trong học tập và công việc
+P140 [ListParagraph] Hỗ trợ việc ra quyết định
+P141 [ListParagraph] Nâng cao khả năng phát triển bản thân
+P142 [ListParagraph] Nhược điểm
+P143 [ListParagraph] Dễ phụ thuộc quá nhiều vào lịch trình
+P144 [ListParagraph] Có thể quá chú trọng công việc cấp thiết
+P145 [ListParagraph] Tốn thời gian cho việc lập kế hoạch
+P146 [ListParagraph] Không tự động khắc phục được thói quen trì hoãn
+P147 [ListParagraph] Chưa tối ưu trong mọi tình huống
+P148 [ListParagraph] Ví dụ áp dụng thực tế
+P149 [ListParagraph] Giả sử trong một tuần, bản thân có bài tập Hóa học cần nộp vào thứ Tư, bài kiểm tra Đại số vào thứ Sáu và vẫn cần học tiếng Anh. Đầu tuần, bản thân lập kế hoạch hoàn thành bài tập Hóa học trước thời hạn. Sau đó, bản thân dành thời gian ôn Đại số, tập trung vào những phần kiến thức còn yếu. Đồng thời, bản thân duy trì khoảng 30 phút học tiếng Anh mỗi ngày. Mỗi tối, bản thân kiểm tra tiến độ và điều chỉnh lịch học nếu cần. Cách làm này giúp hoàn thành nhiệm vụ trước mắt mà vẫn duy trì những hoạt động phục vụ mục tiêu dài hạn.
+P150 [ListParagraph] Bài học rút ra cho bản thân
+P151 [ListParagraph] Quản trị thời gian không chỉ là làm được nhiều việc hơn mà còn là biết lựa chọn đúng việc cần làm.
+P152 [ListParagraph] Cần xác định mục tiêu rõ ràng, sắp xếp thứ tự ưu tiên và lập kế hoạch phù hợp.
+P153 [ListParagraph] Duy trì tính kỷ luật, hạn chế trì hoãn và thường xuyên đánh giá kết quả.
+P154 [ListParagraph] Không nên quá cứng nhắc mà cần điều chỉnh khi có tình huống phát sinh.
+P155 [ListParagraph] Cân bằng giữa học tập, nghỉ ngơi, rèn luyện sức khỏe và phát triển các mối quan hệ.
+P156 [ListParagraph] 
+P157 [ListParagraph] Thế hệ quản trị thời gian thứ tư: Quản trị bản thân theo giá trị, vai trò và sự cân bằng (Self-Management and Prioritization)
+P158 [ListParagraph] Khái niệm: Thế hệ quản trị thời gian thứ tư là phương pháp tiếp cận do Stephen R. Covey đề xuất trong tác phẩm Bảy thói quen để thành đạt (gắn với Thói quen thứ ba: “Ưu tiên cho điều quan trọng nhất”). Khác với các thế hệ trước vốn tập trung vào việc ghi chép, lập lịch trình hay xếp hạng công việc, thế hệ thứ tư chuyển trọng tâm từ quản lý thời gian sang quản trị bản thân dựa trên hệ giá trị sống, các vai trò, mối quan hệ và mục tiêu dài hạn.
+P159 [ListParagraph] Mục tiêu chủ đạo: Hướng con người đến việc làm chủ bản thân trong cách lựa chọn công việc, phân bổ năng lượng và ứng phó trước áp lực; qua đó đạt được những kết quả thực sự quan trọng đồng thời bảo đảm sự cân bằng bền vững giữa công việc, sức khỏe và các mối quan hệ.
+P160 [ListParagraph] Triết lý cốt lõi:
+P161 [] + Quản trị bản thân thay vì quản lý thời gian: Thời gian là hằng số khách quan nên con người chỉ có thể quản lý chính mình. Thay vì đặt câu hỏi “Hôm nay cần làm việc gì?”, người áp dụng tập trung vào câu hỏi “Điều gì quan trọng nhất đối với giá trị và mục tiêu dài hạn?”, giúp tránh tình trạng bận rộn hình thức nhưng thiếu hiệu quả.
+P162 [] + Sự kết hợp giữa “Đồng hồ” và “Kim nam đẩu”: Đồng hồ đại diện cho lịch trình, thời hạn và cam kết cụ thể (làm khi nào); kim nam đẩu đại diện cho giá trị sống, sứ mệnh và định hướng dài hạn (việc đó có ý nghĩa gì, dẫn đi về đâu). Thế hệ thứ tư đòi hỏi sự thống nhất giữa hai yếu tố này: dùng kim nam đẩu để chọn đúng hướng đi và dùng đồng hồ để tổ chức thực hiện.
+P163 [] 
+P164 [ListParagraph] Đặc trưng:
+P165 [] + Phân loại công việc theo Ma trận Covey và tập trung vào Ô II: Công việc được chia thành bốn khu vực theo mức độ khẩn cấp và quan trọng: Ô I (Quan trọng và khẩn cấp – khủng hoảng, việc sát hạn), Ô II (Quan trọng nhưng không khẩn cấp – lập kế hoạch, chuẩn bị sớm, rèn luyện kỹ năng, chăm sóc sức khỏe và xây dựng quan hệ), Ô III (Khẩn cấp nhưng không quan trọng – sự gián đoạn, việc gấp nhưng ít giá trị) và Ô IV (Không quan trọng và không khẩn cấp – tiêu khiển lãng phí). Trọng tâm của thế hệ thứ tư là giảm thiểu Ô III, loại bỏ Ô IV để đầu tư thời gian cho Ô II nhằm phòng ngừa khủng hoảng và tạo hiệu quả bền vững.
+P166 [] + Nguyên tắc “Ưu tiên điều quan trọng nhất” (Đặt viên đá lớn vào trước): Thay vì sắp xếp ưu tiên theo những việc phát sinh trong lịch trình, cá nhân cần chủ động đưa các mục tiêu cốt lõi thuộc Ô II (“viên đá lớn”) vào lịch trước, sau đó mới xếp các công việc thứ yếu và vụn vặt vào khoảng thời gian còn lại.
+P167 [] + Lập kế hoạch theo tuần dựa trên sứ mệnh và vai trò: Xuất phát từ tuyên ngôn sứ mệnh cá nhân, việc lập kế hoạch được thực hiện theo chu kỳ tuần thông qua bốn bước: kết nối với giá trị cốt lõi, xác định các vai trò trong cuộc sống, chọn từ một đến hai mục tiêu quan trọng cho từng vai trò và ấn định thời gian thực hiện cụ thể.
+P168 [] + Cân bằng bốn khía cạnh tái tạo năng lượng (“Mài rìu” – Sharpen the Saw) và ủy quyền hiệu quả: Duy trì hiệu suất lâu dài thông qua việc rèn luyện đồng bộ bốn phương diện (thể chất, trí tuệ, tinh thần, xã hội – cảm xúc); đồng thời áp dụng ủy quyền theo kết quả (Stewardship delegation) thay vì chỉ định từng bước để phát huy tính chủ động và trách nhiệm của người nhận việc.
+P169 [] 
+P170 [ListParagraph] Ưu điểm:
+P171 [] + Giúp cá nhân tập trung vào những mục tiêu thực sự quan trọng và có giá trị lâu dài thay vì chỉ chạy theo các công việc khẩn cấp trước mắt.
+P172 [] + Giảm thiểu tình trạng khủng hoảng, căng thẳng và áp lực hoàn thành nhiệm vụ sát hạn nhờ chú trọng các hoạt động chuẩn bị và phòng ngừa ở Ô II.
+P173 [] + Duy trì sự cân bằng hài hòa giữa hiệu quả học tập, công việc với việc chăm sóc sức khỏe, phát triển bản thân và gìn giữ các mối quan hệ.
+P174 [] + Nâng cao tính chủ động, khả năng định hướng dài hạn cùng các kỹ năng lập kế hoạch tuần, từ chối hợp lý và ủy quyền hiệu quả.
+P175 [ListParagraph] Nhược điểm:
+P176 [] + Đòi hỏi khả năng tự nhận thức cao để xác định rõ giá trị và sứ mệnh cá nhân; nếu thiếu định hướng, việc lập kế hoạch dễ trở nên mơ hồ.
+P177 [] + Các hoạt động ở Ô II không mang lại kết quả tức thì và không tự tạo áp lực thời hạn, nên dễ bị trì hoãn hoặc bị các việc khẩn cấp lấn át.
+P178 [] + Đòi hỏi tính kỷ luật tự giác, sự kiên trì duy trì thói quen lập kế hoạch tuần và bản lĩnh từ chối các yêu cầu gấp gáp nhưng ít giá trị từ bên ngoài.
+P179 [] + Nếu áp dụng thiếu linh hoạt khi có sự cố phát sinh hoặc thay đổi ưu tiên, kế hoạch có thể tạo ra áp lực tâm lý cho người thực hiện.
+P180 [] PHẦN 2. MÔ TẢ NHÓM (MÔ HÌNH 5P KẾT HỢP DISC)
+P181 [] 2.1. Cơ sở lý thuyết
+P182 [] 2.1.1. Tổng quan mô hình 5P
+P183 [] Mô hình 5P giúp mô tả cách một nhóm hình thành, làm việc và đánh giá kết quả. Năm yếu tố của mô hình gồm:
+P184 [] - Purpose (Mục tiêu) xác định lý do thành lập nhóm và kết quả nhóm muốn đạt được.
+P185 [] - People (Con người) xem xét năng lực, sở trường và vai trò của các thành viên.
+P186 [] - Principles (Nguyên tắc) là những quy tắc chung về trách nhiệm, giao tiếp và cách xử lý bất đồng.
+P187 [] - Process (Quy trình) xác định cách giao việc, theo dõi tiến độ, tổng hợp và kiểm tra sản phẩm.
+P188 [] - Performance (Hiệu suất) cho biết nhóm đạt mục tiêu đến đâu dựa trên tiến độ, chất lượng và mức độ đóng góp.
+P189 [] Khi tiến độ chậm, nhóm có thể dùng 5P để xem lại mục tiêu, cách phân công hoặc bước phối hợp đang vướng. Cuối bài tập, nhóm đối chiếu kết quả với mục tiêu ban đầu để rút kinh nghiệm.
+P190 [] 2.1.2. Tổng quan mô hình DISC
+P191 [] DISC mô tả xu hướng hành vi qua bốn nhóm D, I, S và C. Có thể phân biệt các nhóm theo nhịp độ hành động và mức độ chú trọng vào công việc hoặc con người.
+P192 [] - Nhóm D (Dominance, Sự thống trị) thường đi thẳng vào vấn đề, quyết định nhanh và chú trọng kết quả. Khi cần chốt việc gấp, nhóm D có thể bỏ qua chi tiết hoặc ý kiến chưa được nêu.
+P193 [] - Nhóm I (Influence, Sự ảnh hưởng) thường cởi mở, thích trao đổi và dễ kết nối mọi người. Nhóm I có thể cần ghi lại các đầu việc đã thống nhất để tiện theo dõi sau buổi họp.
+P194 [] - Nhóm S (Steadiness, Sự ổn định) thường kiên nhẫn, biết lắng nghe và làm việc đều đặn. Khi kế hoạch thay đổi, nhóm S có thể cần thêm thời gian để chuẩn bị.
+P195 [] - Nhóm C (Conscientiousness, Sự tận tâm) thường coi trọng dữ liệu, độ chính xác và tiêu chí rõ ràng. Việc rà soát quá kỹ đôi khi làm chậm tiến độ.
+P196 [] Bảng so sánh bốn nhóm DISC
+TABLE197
+Tiêu chí | Nhóm D | Nhóm I | Nhóm S | Nhóm C
+Ưu tiên | Kết quả | Kết nối | Ổn định | Chính xác
+Giao tiếp | Trực tiếp, ngắn gọn | Cởi mở, sôi nổi | Điềm đạm, biết lắng nghe | Cụ thể, dựa trên dữ liệu
+Đóng góp | Chốt hướng xử lý | Gợi ý và trình bày | Hỗ trợ, theo dõi công việc | Kiểm tra nội dung
+P198 [] Trong làm việc nhóm, DISC giúp chọn cách giao tiếp và phân công phù hợp hơn. Ví dụ, khi một thành viên muốn chốt nhanh còn người khác cần kiểm tra thêm, nhóm có thể thống nhất tiêu chí cần kiểm tra và thời điểm ra quyết định.
+P199 [] 2.2. Phân tích nhóm theo mô hình 5P
+P200 [] 2.2.1. Purpose (Mục tiêu của nhóm)
+P201 [] - Tầm nhìn. Xây dựng một nhóm mà cả bảy thành viên đều có thể đóng góp và học hỏi qua bài tập chung.
+P202 [] - Sứ mệnh. Hoàn thành bài tập học phần Kỹ năng mềm về chủ đề “Bốn thế hệ quản trị thời gian” theo yêu cầu và đúng tiến độ.
+P203 [] - Mục tiêu chung. Trình bày rõ đặc điểm của từng thế hệ và dùng ví dụ gần với việc học của sinh viên. Mỗi thành viên phụ trách một phần việc và góp ý khi nhóm ghép bài.
+P204 [] 2.2.2. People (Con người và kết quả DISC)
+P205 [] Kết quả DISC của từng thành viên
+P206 [] - Trần Thế Thành, Counselor (nhóm I)
+P207 [] 
+P208 [] - Nguyễn Trương Tùng Lâm, Perfectionist (nhóm C)
+P209 [] 
+P210 [] - Lê Công Bằng, Investigator
+P211 [] 
+P212 [] - Hoàng Anh, Investigator
+P213 [] 
+P214 [] - Trần Hồng Ngọc, Perfectionist (nhóm C)
+P215 [] 
+P216 [] - Hoàng Tuấn Minh, Investigator
+P217 [] 
+P218 [] 
+P219 [] 
+P220 [] 
+P221 [] 
+P222 [] 
+P223 [] - Nguyễn Quang Minh, Perfectionist
+P224 [] 
+P225 [] 2.2.3. Principles (Nguyên tắc và văn hóa nhóm)
+P226 [] - Phân công rõ người phụ trách, nội dung cần làm và thời hạn. Thành viên báo sớm nếu gặp khó khăn hoặc cần đổi phần việc.
+P227 [] - Khi góp ý, nêu rõ đoạn cần sửa và lý do. Nếu có bất đồng, nhóm đối chiếu các phương án với yêu cầu đề bài và mục tiêu chung.
+P228 [] - Kết quả DISC gợi ý cách phối hợp. Chẳng hạn, nhóm có thể dành thời gian bàn cách trình bày ví dụ, sau đó rà lại thuật ngữ và tính nhất quán giữa bốn phần. Việc giao nhiệm vụ căn cứ vào khả năng và thời gian của từng thành viên.
+P229 [] 2.2.4. Process (Quy trình làm việc)
+P230 [] Nhóm chia nội dung theo bốn thế hệ quản trị thời gian và viết các phần trên tài liệu Word chung. Mỗi phần có thể dùng cùng một cách trình bày gồm khái niệm, đặc điểm và ví dụ để người đọc dễ so sánh.
+P231 [] Khi ghép bài, nhóm rà soát thứ tự các ý, thuật ngữ và ví dụ giữa các phần. Các thành viên cần hoàn thành phần của mình trước hạn nộp chung để còn thời gian góp ý và chỉnh định dạng.
+P232 [] 
+P233 [] 
+P234 [] 
+P235 [] 2.2.5. Performance (Hiệu suất làm việc)
+P236 [] Nhóm đánh giá hiệu quả làm việc theo các tiêu chí sau:
+P237 [] - Tiến độ. Các phần được hoàn thành theo thời hạn đã thống nhất, có thời gian ghép và rà soát trước khi nộp.
+P238 [] - Chất lượng. Báo cáo nêu đúng đặc điểm của bốn thế hệ, dùng ví dụ phù hợp và trình bày thống nhất.
+P239 [] - Đóng góp và phối hợp. Thành viên hoàn thành phần việc, phản hồi góp ý và hỗ trợ khi nhóm cần chỉnh sửa bài chung.
+P240 [] 
+P241 [] 
+P242 [] 
+P243 [] PHẦN 3. LẬP KẾ HOẠCH NHÓM ( MÔ HÌNH 5A)
+P244 [] 3.1. Giới thiệu mô hình 5A
+P245 [ListParagraph] Khái quát mô hình 5A: 
+P246 [ListParagraph] Mô hình 5A là một hệ thống quản trị hiệu suất khoa học, giúp chuyển hóa tư duy chiến lược thành kết quả thực thi cụ thể thông qua năm giai đoạn tịnh tiến: Khởi đầu bằng Nhận biết (Aware) để xác lập mục tiêu và bối cảnh tổng thể; tiếp nối với Phân tích (Analyse) nhằm bóc tách dữ liệu và nhận diện các biến số thách thức. Từ đó, giai đoạn Phân định (Assign) đóng vai trò tối ưu hóa nguồn lực thông qua việc phân công trách nhiệm và lập trật tự ưu tiên trọng điểm. Để đảm bảo tiến độ, bước Tấn công (Attack) được triển khai nhằm quyết liệt loại bỏ các "kẻ cắp thời gian" và tác nhân gây xao nhãng, trước khi kết thúc bằng việc Lập kế hoạch (Arrange) để hệ thống hóa quy trình và duy trì tính bền vững cho toàn bộ dự án. Tổng hòa lại, 5A không chỉ là công cụ điều hành mà còn là lộ trình giúp tổ chức tối ưu hóa mật độ thời gian hữu ích và đạt được các mục tiêu đột phá.
+P247 [ListParagraph] Ý nghĩa của từng giai đoạn:
+P248 [] Nhận biết (Aware):Tạo ra sự thấu hiểu chung về "Tại sao" và "Cái gì", đảm bảo mọi thành viên đều nhìn về một hướng.
+P249 [] Phân tích (Analyse):Chuyển từ cảm tính sang định lượng, giúp đưa ra quyết định dựa trên dữ liệu thực chứng.
+P250 [] Lập trật tự ưu tiên (Assign):Xác lập "Ai" và "Mức độ ưu tiên", triệt tiêu sự chồng chéo và mập mờ trong trách nhiệm.
+P251 [] Kẻ cắp thời gian (Attack):Tạo ra sự tập trung tuyệt đối vào hành động, giải quyết dứt điểm các rào cản gây trì trệ.
+P252 [] Lập kế hoạch (Arrange):Thiết lập tính trật tự và kỷ luật, biến những nỗ lực ngắn hạn thành một quy trình vận hành ổn định.
+P253 [] 3.2. Áp dụng mô hình 5A
+P254 []   3.2.1. Nhận biết (Aware)
+P255 [] Thực trạng ban đầu: Ban đầu lập team, nhóm toàn người chưa quen biết từ trước, cùng với background cũng như tính cách khác nhau nên khó mở lời ngay từ đầu. Sau khi thầy cô cho một buổi để làm quen thì nhóm có những đặc điểm như sau
+P256 [] Sự đa dạng chuyên môn: 10/10 thành viên đến từ các ngành học khác nhau, dẫn đến sự khác biệt trong tư duy hệ thống và phương pháp tiếp cận vấn đề.
+P257 [] Sự khác biệt về văn hóa: 8/10 thành viên đến từ các tỉnh thành khác nhau. Việc thiếu sự quen biết từ trước cùng sự khác biệt trong tính cách vùng miền đã tạo ra những rào cản tâm lý nhất định, khiến việc mở lời và tương tác trong giai đoạn đầu gặp nhiều e dè. Điều này gây một số lo ngại và khó khăn khi bắt đầu làm việc nhóm.
+P258 [] Sau một tháng làm việc nhóm cùng nhau, thuở ban đầu, nhóm có những khó khăn như sau
+P259 []  Sự hiện diện của các thành viên có xu hướng hướng nội khiến luồng thông tin trao đổi chưa được thông suốt và cởi mở.
+P260 [] Do tính chất đề bài có biên độ rộng và bao quát, việc phân công nhân sự thời gian đầu còn mơ hồ. Việc thiếu các mốc thời gian (deadline) nghiêm ngặt và mô tả công việc cụ thể đã dẫn đến tình trạng trì trệ, chất lượng sản phẩm chưa đạt kỳ vọng.
+P261 [] Một số công việc chưa được hoàn thành đúng kì hạn.
+P262 [] Do chưa có sự thấu hiểu sâu sắc về thế mạnh của từng thành viên, nhóm chưa thể "đặt đúng người vào đúng việc", dẫn đến sự lãng phí năng lực nội tại và kết quả đầu ra còn phân tán.
+P263 [] Sau khi cả team cùng ngồi thẳng thắn và bàn bạc, team nhận ra có những yếu tố cần khắc phục như sau:
+P264 [] Lịch trình cá nhân chồng chéo gây khó khăn trong việc tổ chức các buổi họp tập trung (Offline). Việc phụ thuộc vào họp trực tuyến (Online) trong điều kiện bất khả kháng (chỉ có thể tương tác qua tin nhắn) đã làm giảm đáng kể hiệu quả thảo luận và ra quyết định.
+P265 [] Tồn tại khoảng cách về năng lực tin học văn phòng và kỹ năng trình bày (thiết kế slide, thuyết trình). Đây là điểm yếu cần khắc phục để đồng bộ hóa tiêu chuẩn chất lượng công việc của cả nhóm.
+P266 [] Nhóm cần một cơ chế để khai thác triệt để những tiềm năng còn ẩn giấu của mỗi cá nhân, biến sự đa dạng về background thành lợi thế cạnh tranh thay vì là rào cản.
+P267 []    3.2.2. Phân tích (Analyse)
+P268 [ListParagraph] Qua quá trình xem xét và đánh giá, có thể nhận thấy các vấn đề đã nêu xuất phát từ nhiều nguyên nhân khác nhau. Việc phân tích được thực hiện theo các khía cạnh chính sau:
+P269 [] Phân tích nguyên nhân gốc rễ của các vấn đề đã nhận biết, nhằm xác định đúng bản chất của vấn đề thay vì chỉ dừng lại ở biểu hiện bên ngoài.
+P270 [] Phân tích theo các khía cạnh cụ thể, bao gồm:
+P271 [] Con người: Kỹ năng giao tiếp giữa các thành viên trong nhóm còn hạn chế, chưa trao đổi thông tin một cách rõ ràng và đầy đủ. Bên cạnh đó, tinh thần trách nhiệm của một số thành viên chưa cao, dẫn đến việc chậm trễ trong thực hiện nhiệm vụ được giao.
+P272 [] Quy trình: Quy trình làm việc chung chưa được xây dựng rõ ràng, thiếu sự phân công cụ thể và thống nhất, dẫn đến tình trạng chồng chéo công việc hoặc bỏ sót nhiệm vụ.
+P273 [] Công cụ: Các công cụ hỗ trợ làm việc nhóm như Zalo, Google Drive, Trello… chưa được sử dụng hiệu quả hoặc chưa áp dụng đồng bộ, gây khó khăn trong việc theo dõi tiến độ và quản lý tài liệu.
+P274 [] Thời gian: Việc quản lý thời gian chưa hợp lý, chưa có kế hoạch cụ thể cho từng giai đoạn công việc, dẫn đến lãng phí thời gian làm việc và ảnh hưởng đến tiến độ chung của nhóm.
+P275 [] Ví dụ phân tích:
+P276 [] Trễ tiến độ → do chưa có deadline cụ thể cho từng nhiệm vụ, dẫn đến việc các thành viên không chủ động sắp xếp thời gian hoàn thành công việc.
+P277 [] Hiểu sai nhiệm vụ → do việc trao đổi chủ yếu thông qua tin nhắn ngắn, thiếu sự trao đổi trực tiếp hoặc giải thích chi tiết, dẫn đến hiểu nhầm yêu cầu công việc.
+P278 [] 3.2.3. Lập trật tự ưu tiên (Assign)
+P279 [] Thiết lập Thứ tự Ưu tiên 
+P280 [] Trong hoạt động tranh biện, các đầu việc có tính "phụ thuộc" chặt chẽ lẫn nhau. nhóm cần Assign theo trình tự thời gian ngược từ ngày thuyết trình trở về trước:
+P281 [] Ưu tiên P1: Xây dựng Hệ thống Luận điểm)
+P282 [] Lý do: Đây là "nguyên liệu" đầu vào. Nếu Đội A chưa viết xong luận điểm A1, Đội B không thể soạn câu hỏi phản biện, và team Slide cũng không có nội dung để thiết kế.
+P283 [] Deadline: Phải hoàn thành sớm nhất (ví dụ: xong trước buổi thuyết trình 5-7 ngày).
+P284 [] Yêu cầu: Các bạn phụ trách nội dung (Người nói 1, 2) phải chốt kịch bản chi tiết dạng văn bản (Script) trước khi tập nói.
+P285 [] Ưu tiên P2): Soạn thảo Câu hỏi/Phản biện & Thiết kế Slide
+P286 [] Phản biện: Ngay sau khi P1 có bản nháp, nhóm "Phản biện" (Team B soi Team A và ngược lại) mới bắt đầu làm việc để tìm lỗ hổng logic.
+P287 [] Visual: Team thiết kế Slide chỉ bắt đầu khi nội dung đã "đóng băng" (finalized) để tránh sửa đi sửa lại nhiều lần lãng phí nguồn lực (tránh bẫy Time Thieves).
+P288 [] Ưu tiên P3 ( Giai đoạn cuối): Tập luyện 
+P289 [] Nhóm dành 2-3 ngày cuối chỉ để khớp lời nói với slide và quản lý thời gian, không sửa nội dung nữa.
+P290 []  Lựa chọn Người phù hợp 
+P291 [] Nhóm cần sử dụng Assign để lựa chọn vai trò của các thành viên phù hợp với mỗi người.
+P292 [] Vai trò MC (Người dẫn dắt & Điều phối):
+P293 [] Tiêu chí Assign: Chọn người có tư duy tổ chức tốt , giọng nói bình tĩnh, có khả năng ứng biến.
+P294 [] Nhiệm vụ: Không cần tranh luận gay gắt, nhưng phải nắm chắc kịch bản để ngắt lời đúng lúc, giữ nhịp độ cho buổi tranh biện.
+P295 [] Vai trò Debaters (Người tranh biện chính - Đội A & B):
+P296 [] Tiêu chí Assign: Chọn thành viên thuộc nhóm "Có khả năng - Muốn thực hiện". Đây là những bạn có tư duy phản biện sắc bén, ngôn từ linh hoạt và chịu được áp lực thời gian (2 phút/lượt).
+P297 [] Phân nhánh nhỏ:
+P298 [] Đội A (Ủng hộ Đa dạng): Assign cho các bạn có tư duy mở, sáng tạo, thích nhìn bức tranh tổng thể.
+P299 [] Đội B (Ủng hộ Đồng nhất): Assign cho các bạn có tư duy logic chặt chẽ, thực tế, thích sự quy củ và hiệu quả.
+P300 [] Vai trò Hậu cần & Slide:
+P301 [] Cả nhóm đồng thuận tạo ra 1 slide mẫu, từ đó mỗi thành viên tự hoàn thiện slide liên kết với nội dung bản thân trình bày.
+P302 [] Việc tự làm slide giúp người nói nắm chắc nhất thời điểm nào cần bấm chuyển slide, tăng sự chủ động khi thuyết trình.
+P303 [] Nguyên tắc phân công:
+P304 [] Rõ người – Rõ việc: Sử dụng danh sách tổng để chỉ định đích danh: Người tranh biện A chịu trách nhiệm slide 4-6, Người B chịu trách nhiệm slide 10-12. Trách nhiệm gắn liền với cá nhân, tránh chồng chéo.
+P305 [] Rõ Deadline: Áp dụng tư duy ưu tiên hóa để chia nhỏ tiến độ: Xong Slide mẫu -> Xong nội dung cá nhân -> Ghép file tổng.
+P306 []  Mỗi thành viên đều có vai trò cụ thể
+P307 [] Người thực thi : Được ủy thác quyền hạn (Delegation) để tự chủ quyết định nội dung và cách trình bày trong phạm vi slide mình phụ trách.
+P308 [] Người kiểm soát: Một thành viên đóng vai trò "Người giám sát". Người này không can thiệp nội dung nhưng chịu trách nhiệm ghép nối file và kiểm duyệt sự tuân thủ quy chuẩn chung (font, màu sắc).
+P309 [] 3.2.4. Kẻ cắp thời gian (Attack)Từ những khó khăn thực tế, nhóm đã bóc tách các nguyên nhân cốt lõi gây ảnh hưởng trực tiếp đến tiến độ công việc:
+P310 [] Tâm lý trì hoãn và hệ lụy dây chuyền: Tình trạng chậm trễ trong việc hoàn thành các hạng mục (tasks) cá nhân không chỉ khiến chất lượng sản phẩm không đảm bảo mà còn tạo ra "điểm nghẽn" trong quy trình phối hợp. Việc phản hồi và chỉnh sửa qua lại liên tục gây lãng phí thời gian và làm gián đoạn dòng chảy công việc của toàn đội.
+P311 [] Sự thiếu hụt quy trình chuẩn bị trước họp: Do các thành viên chưa hình thành thói quen nghiên cứu tài liệu và chuẩn bị nội dung trước buổi họp, các phiên thảo luận thường rơi vào tình trạng lan man, thiếu trọng tâm. Việc không xác định được mục tiêu cụ thể cho từng cá nhân trước khi bắt đầu khiến các buổi họp mất đi tính định hướng và hiệu quả thực thi.
+P312 [] Hạn chế của hình thức tương tác trực tuyến: Môi trường làm việc từ xa (Online) dễ tạo ra sự xao nhãng. Việc một số cá nhân thiếu tập trung hoặc làm việc riêng trong giờ họp dẫn đến tình trạng mất kết nối với tiến độ chung, không nắm bắt rõ vai trò và nhiệm vụ cụ thể được giao, gây ra sự đứt gãy thông tin trong nội bộ.
+P313 [] 
+P314 [] Hiểu rõ những khó khăn đó, nhóm đưa ra một số biện pháp khắc phục như sau:
+P315 [] 
+P316 [] Xây dựng hệ thống bảng biểu phân công nhiệm vụ chi tiết qua Excel. Công cụ này sẽ giúp trực quan hóa khối lượng công việc, cho phép mỗi thành viên tự theo dõi tiến độ cá nhân và giúp trưởng nhóm có cái nhìn tổng quát để điều phối nguồn lực kịp thời.
+P317 [] Thiết lập các cột mốc thời gian (Deadline) nghiêm ngặt cho từng hạng mục công việc. Nhóm áp dụng quy tắc "Xác nhận nhiệm vụ": sau khi phân công, mỗi thành viên phải phản hồi xác nhận hiểu rõ yêu cầu và cam kết hoàn thành, nhằm tăng tính trách nhiệm và minh bạch trong phối hợp.
+P318 [] Tổ chức các buổi chia sẻ để làm rõ tầm nhìn và đích đến cuối cùng của nhóm, giúp mỗi thành viên tìm thấy sự gắn kết giữa mục tiêu cá nhân và lợi ích tập thể. Chủ động trao đổi riêng để thấu hiểu năng lực cốt lõi, sở trường cũng như những khó khăn đặc thù của từng cá nhân. Từ đó, nhóm sẽ tái cấu trúc lại sơ đồ tổ chức, đảm bảo mỗi vị trí đều được đảm nhiệm bởi thành viên có kỹ năng phù hợp nhất, nhằm khai phóng tối đa tiềm năng sáng tạo của cả đội.
+P319 [] 
+P320 [] 
+P321 [] 
+P322 [] 3.2.5. Lập kế hoạch (Arrange)
+P323 [] Kế hoạch tổng thể
+P324 [] Sau khi có chủ đề bài tập lớn, nhóm đã lập kế hoạch tổng thể như sau:
+P325 [] Nhóm đã có 5 tuần cho việc chuẩn bị và hoàn thành nhiệm vụ trước khi có buổi tổng kết (thuyết trình trước lớp) và để thực hiện điều này nhóm đã thực hiện theo 5 giai đoạn:
+P326 [] Giai đoạn 1. Phân tích đề bài và phân công nhiệm vụ (1 tuần): Các cá nhân thực hiện tìm hiểu và họp để xác định mục tiêu, phạm vị nội dung và phân chia công việc cho từng thành viên. 
+P327 [] Giai đoạn 2. Thu thập tài liệu và nghiên cứu lý thuyết: Các thành viên tìm kiếm tài liệu tham khảo, chuẩn hóa cơ sở lý luận và thống nhất cách tiếp cận
+P328 [] Giai đoạn 3. Thực hiện nội dung bài tập lớn: mỗi thành viên thực hiện phần nhiệm vụ được giao theo kế hoạch đã thống nhất.
+P329 [] Giai đoạn 4. Tổng hợp, chỉnh sửa và hoàn thiện: thực hiện công việc rà soát nội dung, đảm bảo tính logic, đồng nhất về hình thức và học thuật.
+P330 [] Giai đoạn 5. Chuẩn bị cho buổi thuyết trình cuối khóa: hoàn thiện kịch bản, slide trình chiếu và tập dượt cho buổi thuyết trình.
+P331 [] 
+P332 [] Để thực hiện bài tập lớn một cách hiệu quả và nhanh chóng, nhóm đã thiết lập quy tắc thời gian, đặt ra các mốc hoàn thành cho từng nhiệm vụ và giai đoạn:
+P333 [] Thiết lập timeline chi tiết theo tuần, trong đó mỗi giai đoạn đều có mốc hoàn thành cụ thể.
+P334 [] Mỗi phần nội dung đều có deadline sớm hơn thời hạn nộp chính thức, tạo khoảng đệm cho việc chỉnh sửa và xử lý sự cố.
+P335 [] Trưởng nhóm có trách nhiệm theo dõi tiến độ và nhắc nhở khi có nguy cơ chậm trễ.
+P336 [] 
+P337 [] Trong quá trình làm việc không thể tránh khỏi những quan điểm, ý kiến bất đồng cũng như việc chậm trễ tiến độ làm việc hay những vấn đề khẩn cấp mà chỉ có sự trao đổi bằng lời nói mới có thể giải quyết thì nhóm đã thống nhất họp theo lịch đã được thiết lập từ trước
+P338 [] Nhóm đã thống nhất họp định kỳ 1 lần/tuần vào những tuần quyết định (trực tuyến hoặc trực tiếp).
+P339 [] Các cuộc họp tập trung vào: Cập nhật tiến độ từng thành viên; giải quyết khó khăn, vướng mắc; điều chỉnh kế hoạch nếu cần thiết
+P340 [] Khi phát sinh vấn đề khẩn cấp, nhóm trao đổi nhanh qua kênh trực tuyến.
+P341 [] 
+P342 [] Công cụ hỗ trợ
+P343 [] Trong thời đại của mạng xã hội và Internet, hầu hết công việc và học tập đều sử dụng các công cụ hỗ trợ, nhóm One4All không phải là ngoại lệ, nhóm đã hướng đến việc khai thác triệt để những lợi ích mà các công cụ có thể đem lại.
+P344 [] Để thực hiện đúng tinh thần của Arrange, nhóm sử dụng các công cụ hỗ trợ phù hợp và thông dụng:
+P345 [] Google Drive: Lưu trữ và chia sẻ tài liệu chung, đảm bảo mọi thành viên đều truy cập được phiên bản mới nhất.
+P346 [] Zalo: trao đổi nhanh, thảo luận ý tưởng và xử lý các vấn đề phát sinh trong quá trình làm việc, lưu trữ các tài liệu phục vụ cho bài tập lớn.
+P347 [] Google meet: thực hiện các cuộc họp bàn luận và thống nhất ý kiến, ý tưởng và cách tiếp cận bài tập lớn, giúp nhóm tập dượt chuẩn bị tốt cho buổi thuyết trình
+P348 [] Chat GPT và các công cụ AI khác: nguồn tìm kiếm quan trọng khi các từ khóa search trên google không thể tiếp cận các thông tin cần thiết.
+P349 [] 
+P350 [] Phương án dự phòng
+P351 [] Nhằm tăng tính linh hoạt và giảm rủi ro, nhóm xây dựng các phương án dự phòng:
+P352 [] Trường hợp thành viên bận hoặc ốm: Các phần quan trọng đều có ít nhất một thành viên nắm được nội dung để có thể hỗ trợ hoặc thay thế tạm thời.
+P353 [] Trường hợp chậm tiến độ: Điều chỉnh lại timeline, ưu tiên các nội dung cốt lõi và tăng cường thời gian làm việc nhóm để bù tiến độ.
+P354 [] 
+P355 [] Kết luận
+P356 [] Trong quá trình thực hiện bài tập lớn, nhóm One4All đã thực hiện linh hoạt theo đúng kế hoạch đã lập ra và đã nhận lại những kết quả tích cực. Từ đó, nhóm cho thấy việc lập kế hoạch chi tiết, phân bổ thời gian hợp lý, sử dụng công cụ hỗ trợ và chuẩn bị phương án dự phòng thể hiện rõ thành phần Arrange của mô hình 5A. Nhờ đó, nhóm không chỉ có định hướng rõ ràng mà còn chủ động kiểm soát tiến độ và nguồn lực, góp phần nâng cao chất lượng và hiệu quả của bài tập lớn.
+P357 [] 
+P358 [] PHẦN 4. THỰC HIỆN, HỌP NHÓM VÀ THẢO LUẬN
+P359 [] Trong quá trình thực hiện Bài tập lớn, nhóm One4All đã sử dụng nền tảng Zalo do nhóm trưởng tạo để trao đổi thông tin, thông báo kế hoạch, phân công nhiệm vụ và cập nhật tiến độ công việc. Bên cạnh đó, nhóm tổ chức các buổi họp trực tuyến trên Google Meet nhằm duyệt nội dung, thống nhất kịch bản và tập dượt trước buổi báo cáo trên lớp.
+P360 [] Các buổi họp đều có sự tham gia đầy đủ của các thành viên. Mọi người thể hiện tinh thần trách nhiệm, chủ động đóng góp ý kiến và sẵn sàng điều chỉnh nội dung để hoàn thiện sản phẩm chung.
+P361 [] 
+P362 [] Biên bản họp nhóm – Bản 1: Chốt nội dung
+P363 [] 
+TABLE364
+Nội dung | Chi tiết
+Thời gian | 21h30 – 23h00
+Hình thức | Họp trực tuyến qua Google Meet
+Nội dung chính | - Thống nhất đề tài tranh biện: Nhóm đồng nhất và nhóm đa dạng – bên nào hiệu quả hơn - Xác định hình thức trình bày: tranh biện hai phe - Thảo luận các luận điểm chính của mỗi bên - Thống nhất thông điệp chung của bài trình bày - Phân công nhiệm vụ cho từng thành viên
+Kết quả đạt được | - Chốt đề tài và hướng tranh biện rõ ràng - Phân công công việc cụ thể cho từng thành viên - Thống nhất deadline hoàn thành nội dung và slide
+P365 [] 
+P366 [] 
+P367 [] 
+P368 [] 
+P369 [] 
+P370 [] 
+P371 [] Biên bản họp nhóm – Bản 2: Tập dượt lần 1 (có chỉnh sửa)
+P372 [] 
+TABLE373
+Nội dung | Chi tiết
+Thời gian | 21h00 – 23h30
+Hình thức | Họp trực tuyến qua Google Meet
+Nội dung chính | - Trình bày thử slide và nội dung tranh biện của từng phe - Tập thuyết trình lần 1 theo kịch bản tranh biện - Góp ý về nội dung, thời lượng, cách trình bày và tương tác - Thảo luận các điểm còn trùng lặp hoặc chưa hợp lý
+Kết quả đạt được | - Ghi nhận các điểm cần chỉnh sửa về nội dung và slide - Điều chỉnh lại cách phản biện giữa hai bên - Thống nhất chỉnh sửa và chuẩn bị cho lần tập dượt tiếp theo
+P374 [] 
+P375 [] Biên bản họp nhóm – Bản 3: Tập dượt lần 2 (hoàn thiện)
+P376 [] 
+TABLE377
+Nội dung | Chi tiết
+Thời gian | 20hh30 – 23h20
+Hình thức | Họp trực tuyến qua Google Meet
+Nội dung chính | - Tập dượt hoàn chỉnh toàn bộ bài tranh biện - Kiểm tra lần cuối nội dung slide và trình tự tranh biện - Rà soát thời gian trình bày của từng phần - Chuẩn bị phương án trả lời câu hỏi phản biện
+Kết quả đạt được | - Hoàn thiện sản phẩm trình bày - Các thành viên nắm rõ vai trò và nội dung phụ trách - Thống nhất phương án báo cáo chính thức trên lớp
+P378 [] PHẦN 5. ĐÁNH GIÁ HIỆU QUẢ
+P379 [] 5.1. Kết quả đạt được
+P380 [] Sản phẩm: Nhóm 2.pptx
+P381 [] Thông điệp nhóm truyền tải:
+P382 [] Không có mô hình nhóm nào là hoàn hảo cho mọi hoàn cảnh. Nhóm đồng nhất mang lại sự nhanh chóng, thống nhất và hiệu quả trong những công việc quen thuộc, yêu cầu sự phối hợp chặt chẽ và ít biến động. Ngược lại, nhóm đa dạng mở ra nhiều góc nhìn mới, khuyến khích sáng tạo và giúp giải quyết tốt hơn các vấn đề phức tạp, đòi hỏi tư duy linh hoạt. Điều quan trọng không nằm ở việc lựa chọn nhóm đồng nhất hay nhóm đa dạng, mà ở khả năng của mỗi cá nhân và người lãnh đạo trong việc hiểu rõ mục tiêu, bối cảnh hoạt động và biết cách khai thác tối đa thế mạnh của từng mô hình nhóm. Khi các thành viên được tôn trọng, lắng nghe và phối hợp hiệu quả, bất kỳ nhóm nào cũng có thể tạo ra giá trị và đạt được thành công.
+P383 [] 5.2. Ý nghĩa đối với phát triển kỹ năng cá nhân
+P384 [] Thông qua BTL, mỗi thành viên đã cải thiện kỹ năng giao tiếp, làm việc nhóm, quản lý thời gian và tinh thần trách nhiệm.
+P385 [] 5.3. BẢNG 4.1 – ĐÁNH GIÁ NHÓM
+TABLE386
+MSSV | Họ tên | Thái độ / Trách nhiệm đối với BTL | Vai trò trong nhóm | Điểm (base 8)
+202418570 | Trần Thế Thành | Thể hiện tinh thần trách nhiệm cao, chủ động trong việc lập kế hoạch, điều phối công việc và theo dõi tiến độ chung của nhóm. Hoàn thành tốt phần việc cá nhân và hỗ trợ các thành viên khác trong quá trình làm bài. | Nhóm trưởng – Lên kế hoạch làm việc, phân chia công việc, điều hành hoạt động nhóm, rà soát và chốt nội dung cuối cùng; đồng thời tham gia xây dựng nội dung và chuẩn bị slide phần mình phụ trách. | 8
+202418498  | Nguyễn Trương Tùng Lâm | Tham gia đầy đủ các buổi họp nhóm, có thái độ nghiêm túc và hoàn thành phần việc được giao trước deadline; đóng góp tích cực vào quá trình thảo luận và hoàn thiện nội dung chung. | Thực hiện nội dung cá nhân, tham gia chốt nội dung và thiết kế slide tương ứng. | 8
+202410729 | Trần Hồng Ngọc | Có trách nhiệm với bài tập lớn, chủ động hoàn thành nhiệm vụ được phân công trước thời hạn và tham gia tích cực các hoạt động chung của nhóm. | Tham gia xây dựng nội dung, trình bày và làm slide cho phần được phân công. | 8
+202516527  | Lê Công Bằng | Tham gia nghiêm túc trong suốt quá trình làm việc nhóm, hoàn thành phần việc đúng yêu cầu và trước deadline, phối hợp tốt với các thành viên khác. | Đóng góp nội dung, tham gia họp nhóm chốt bài và chuẩn bị slide cho phần nội dung phụ trách. | 8
+202516517 | Hoàng Anh | Tham gia đầy đủ các buổi họp, có ý thức trách nhiệm cao và hoàn thành phần việc được giao đúng tiến độ; tích cực trao đổi trong quá trình làm việc nhóm. | Thực hiện nội dung cá nhân, tham gia thống nhất nội dung chung và làm slide tương ứng. | 8
+202516600  | Nguyễn Quang Minh | Có thái độ hợp tác tốt, chủ động trao đổi và hoàn thành nhiệm vụ đúng thời hạn; đóng góp tích cực trong quá trình hoàn thiện bài tập lớn. | Tham gia xây dựng nội dung, đóng góp ý kiến khi chốt nội dung và làm slide phần mình đảm nhận. | 8
+202511713 | Hoàng Tuấn Minh | Tham gia đầy đủ các hoạt động của nhóm, có trách nhiệm với công việc được giao và hoàn thành trước deadline. | Thực hiện nội dung cá nhân, tham gia họp nhóm và chuẩn bị slide cho phần trình bày của mình. | 8
+P387 [] 
+P388 [] 
+P389 [] 
+P390 [] 
+P391 [] 
+P392 [] 
+P393 [] 
+P394 [] 
+P395 [] 
+P396 [] KẾT LUẬN
+P397 [] Qua quá trình thực hiện Bài tập lớn, nhóm đã có cơ hội vận dụng những kiến thức lý thuyết về kỹ năng mềm vào thực tiễn làm việc nhóm. Thông qua các buổi họp, phân công nhiệm vụ, thảo luận và trình bày, các thành viên không chỉ hoàn thành được yêu cầu của bài tập mà còn tích lũy thêm nhiều kinh nghiệm thực tế quý báu. Nhóm đã rèn luyện được các kỹ năng quan trọng như giao tiếp hiệu quả, phối hợp nhóm, quản lý thời gian, giải quyết mâu thuẫn và thích nghi với sự khác biệt giữa các cá nhân trong tập thể.
+P398 [] Bên cạnh những kết quả đạt được, nhóm cũng thẳng thắn nhìn nhận một số hạn chế còn tồn tại trong quá trình làm việc. Ở một số thời điểm, sự khác biệt về quan điểm và cách tiếp cận vấn đề đã khiến tiến độ công việc bị ảnh hưởng, việc phối hợp giữa các thành viên đôi lúc chưa thật sự nhịp nhàng. Tuy nhiên, chính những khó khăn này đã giúp nhóm học cách lắng nghe, điều chỉnh bản thân và tìm ra phương án dung hòa phù hợp để hướng tới mục tiêu chung.
+P399 [] Từ chủ đề lựa chọn về nhóm đồng nhất và nhóm đa dạng, nhóm nhận thấy rằng không có mô hình nhóm nào là tối ưu trong mọi hoàn cảnh. Hiệu quả của hoạt động nhóm phụ thuộc lớn vào mục tiêu công việc, cách tổ chức, vai trò điều phối của nhóm trưởng cũng như tinh thần hợp tác của từng thành viên. Việc hiểu rõ thế mạnh và hạn chế của mỗi mô hình nhóm giúp nhóm linh hoạt hơn trong cách làm việc và ra quyết định.
+P400 [] Kết thúc Bài tập lớn, nhóm không chỉ đạt được một sản phẩm học tập hoàn chỉnh mà còn nâng cao nhận thức về tầm quan trọng của kỹ năng mềm trong học tập và công việc sau này. Những bài học rút ra từ quá trình làm việc nhóm sẽ là nền tảng giúp các thành viên cải thiện bản thân, làm việc hiệu quả hơn trong những hoạt động học tập và môi trường nghề nghiệp trong tương lai.
+P401 [] TÀI LIỆU THAM KHẢO
+P402 [ListParagraph] Mô hình 5P được xây dựng dựa trên tổng hợp các lý thuyết quản lý nhóm và quản trị dự án hiện đại như Management by Objectives (Drucker), Team Roles (Belbin), Action-Centred Leadership (Adair) và PMBOK của PMI.
+P403 [ListParagraph] https://www.scribd.com/document/784841934/TOPICA-mo-hinh-5A
+P404 [ListParagraph] Stephen R. Covey, A. Roger Merrill, & Rebecca R. Merrill (1994), First Things First (Bản dịch tiếng Việt: Ưu tiên cho điều quan trọng nhất): Nguồn tài liệu gốc phân tích sâu sự tiến hóa từ Thế hệ thứ 1 (ghi chú/danh sách) đến Thế hệ thứ 4 (quản trị bản thân theo nguyên tắc, tập trung vào Góc phần tư II và 6 tiêu chí tổ chức).
+P405 [ListParagraph] Stephen R. Covey (1989), The 7 Habits of Highly Effective People (Bản dịch tiếng Việt: 7 Thói quen hiệu quả): Chương Thói quen 3: Ưu tiên cho điều quan trọng trình bày khái quát 4 thế hệ quản lý thời gian cùng Ma trận quản lý thời gian (Quan trọng – Khẩn cấp).
+P406 [] 
+P407 [] 
+P408 [] 
+P409 [] 
+P410 [] 
+P411 [] 
+P412 [] 
+P413 [] 
+P414 [] 
+P415 [] 
+P416 [] 
+P417 [] 
+P418 [] 
+P419 [] 
+P420 [] 
+P421 [] 
+P422 [] 
+P423 [] 
+P424 [] 
+P425 [] 
+P426 [] 
+P427 [] 
+P428 [] 
+P429 [] 
+P430 [] 
+word/footer1.xml 24
+word/header1.xml Tên nhóm      Chủ đề

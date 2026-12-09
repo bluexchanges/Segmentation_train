@@ -1,0 +1,244 @@
+P0 [] ĐẠI HỌC BÁCH KHOA HÀ NỘI
+P1 [] KHOA KHOA HỌC VÀ CÔNG NGHỆ GIÁO DỤC
+P2 [] **********
+P3 [] 
+P4 [] BÁO CÁO CUỐI KỲ 
+P5 [] HỌC PHẦN: KỸ NĂNG MỀM
+P6 [] Chủ đề: Suy nghĩ là hạt giống của cảm xúc, lời nói và hành động
+P7 [] Nhóm sinh viên thực hiện: Nhóm 1_175102_2026.1
+P8 [] Giảng viên: Nguyễn Đắc Trung 
+TABLE9
+STT | Họ và Tên |     MSSV |       Vị trí  | Điểm     BTN2
+1 | Đỗ Đức Hoàng | 202514814 | Nhóm trưởng | 
+2 | Nguyễn Công Tuyền  | 202514433 |     Thư ký | 
+3 | Trương Việt Hùng | 202514165 | Thành viên | 
+4 | Nguyễn Thành Công | 202514010 | Thành viên | 
+5 | Phạm Thanh Lâm | 202418502 | Thành viên | 
+6 | Vũ Huy Hoàng | 202418466 | Thành viên | 
+7 | Đoàn Quang Huy | 202516659 | Thành viên | 
+P10 [] 
+P11 [] Hà Nội, 10/2026
+P12 [] Mục lục
+P13 [] LỜI MỞ ĐẦU ............................................................................................................................. 3 
+P14 [] PHẦN I: MÔ TẢ NHÓM .......................................................................................................... 4 
+P15 [] 1. Khái niệm nhóm: ........................................................................................................ 4 
+P16 [] 2. Vai trò và hiệu quả của nhóm ................................................................................... 4 
+P17 [] 3. Thuyết DISC phân tích tính cách các thành viên trong nhóm ...............................4
+P18 [] 4. Mô hình 5P quản trị nguồn nhân lực trong nhóm ...................................................6
+P19 [] PHẦN II: LẬP KẾ HOẠCH NHÓM.........................................................................................8
+P20 [] 1.Mục tiêu của nhóm: .....................................................................................................8
+P21 [] 2.Kế hoạch cụ thể: ...........................................................................................................8
+P22 [] PHẦN III:  KẾT QUẢ LÀM VIỆC...........................................................................................10
+P23 [] 1.Quá trình đầu làm việc nhóm: ...................................................................................10
+P24 [] 2.Nội dung kịch bản và thông điệp truyền tải của nhóm.............................................11
+P25 [] 3.Kết quả làm việc: .........................................................................................................11
+P26 [] PHẦN IV: ĐÁNH GIÁ HIỆU QUẢ ..........................................................................................12
+P27 [] 1.Kết quả sản phẩm.........................................................................................................12
+P28 [] 2.Đánh giá các cá nhân....................................................................................................12
+P29 [] PHẦN V: KẾT LUẬN.................................................................................................................13
+P30 [] Tài liệu tham khảo.......................................................................................................................14
+P31 [ListParagraph] 
+P32 [] 
+P33 [] 
+P34 [] 
+P35 [] 
+P36 [] 
+P37 [] 
+P38 [] LỜI MỞ ĐẦU
+P39 [] Trong đời sống thường ngày cũng như trong môi trường học tập và làm việc, mỗi quyết định, lời nói hay hành động của chúng ta đều xuất phát từ những suy nghĩ nội tại. Nhận thức được tầm quan trọng của tư duy đối với sự phát triển bản thân, nên nhóm 1 chúng em gồm 7 thành viên đã lựa chọn chủ đề “Suy nghĩ là hạt giống của cảm xúc, lời nói và hành động” dưới sự hướng dẫn của giảng viên Nguyễn Đắc Trung.
+P40 [] Bài báo cáo của chúng em là kết quả của sự hợp tác, đoàn kết và nỗ lực của 7 thành viên trong nhóm. Đầu tiên là bạn Đỗ Đức Hoàng – 202514814  – Nhóm trưởng, đây là người đã giúp các thành viên trong nhóm làm quen và gắn kết với nhau bằng việc trao đổi và giao tiếp trên lớp cũng như những lúc làm online. Bên cạnh đó, Đức Hoàng còn là người định hướng và phân công chia việc cho cả nhóm để năng suất làm việc và chất lượng của kết quả làm việc của nhóm đạt mức cao nhất. Thành viên thứ 2 là bạn thư ký Nguyễn Công Tuyền – 202514433, những thông tin, tài liệu được ghi chép từ các thành viên khác trong nhóm sẽ được bạn Tuyền tổng hợp lại và thông báo tới các thành viên về các yêu cầu và nhiệm vụ được giao trên lớp. Tiếp đến là bạn Trương Việt Hùng – 202514165, đây là một trong những thành viên rất năng nổ và tự tin nhất nhóm, với sự sáng tạo và nguồn kiến thức phong phú của bản thân thì bạn Hùng đã đóng góp rất nhiều ý tưởng sáng tạo trong công việc làm slide thuyết trình và bổ sung những nội dung cần thiết vào phần nội dung của chủ đề nghiên cứu. Thành viên thứ 4 là bạn Nguyễn Thành Công – 202514010, đây là phụ trách trong việc làm slide thuyết trình của cả nhóm,  và phụ trách tổng hợp dữ liệu và hỗ trợ hoàn thiện bài báo cáo. Ba thành viên còn lại là Phạm Thanh Lâm – 202418502, Vũ Huy Hoàng – 202418466, Đoàn Quang Huy – 202516659, cả ba thành viên này đều có sự đóng góp tích cực trong các buổi thảo luận, phát triển nội dung và hoàn thiện báo cáo để giúp tiến độ và chất lượng của công việc chung được đảm bảo có chất lượng tốt nhất.
+P41 [] Nhóm 1 lựa chọn chủ đề nhằm hiểu rõ cơ chế tác động của tư duy để làm chủ cảm xúc và hành vi, đồng thời gửi tới lớp thông điệp hãy trở thành người làm vườn thông thái, biết "gieo" suy nghĩ tích cực để xây dựng lối sống trách nhiệm và thành công.
+P42 [] 
+P43 [] 
+P44 [] 
+P45 [] Nội dung
+P46 [] PHẦN I: MÔ TẢ NHÓM
+P47 [] 
+P48 [ListParagraph] Khái niệm nhóm:
+P49 [ListParagraph] - Nhóm là tập hợp từ hai hay nhiều cá nhân cùng chung mục tiêu, tương tác
+P50 [ListParagraph] và phụ thuộc lẫn nhau để hoàn thành một nhiệm vụ hoặc dự án chung. 
+P51 [ListParagraph] - Trong môi trường học tập và làm việc, nhóm không chỉ là nơi phân chia công việc mà còn là môi trường để các cá nhân học hỏi, bổ sung điểm yếu cho nhau, phát huy tối đa năng lực tập thể nhằm đạt được hiệu suất cao nhất.
+P52 [ListParagraph] 
+P53 [ListParagraph] Vai trò và hiệu quả của nhóm:
+P54 [ListParagraph] - Tối ưu hóa nguồn lực: Giúp tận dụng thế mạnh, chuyên môn và sự sáng tạo của từng thành viên để giải quyết các vấn đề phức tạp mà cá nhân đơn lẻ khó hoàn thành tốt.
+P55 [ListParagraph] - Nâng cao chất lượng quyết định: Thông qua quá trình thảo luận, phản biện và trao đổi đa chiều, các phương án đưa ra sẽ khách quan, toàn diện và tối ưu hơn.
+P56 [ListParagraph] - Phát triển kỹ năng cá nhân: Thúc đẩy các kỹ năng mềm quan trọng như giao tiếp, lắng nghe, thương lượng, quản lý thời gian và giải quyết xung đột.
+P57 [ListParagraph] - Gắn kết và hỗ trợ: Tạo động lực tinh thần, chia sẻ áp lực công việc và xây dựng mối quan hệ hợp tác bền chặt giữa các thành viên.
+P58 [ListParagraph] 
+P59 [ListParagraph] Thuyết DISC phân tích tính cách các thành viên trong nhóm:
+P60 [] Trước tiên, để có thể quản trị tốt một nhóm gồm nhiều thành viên cần có một người đứng đầu. Vậy cách thức để chọn ra người đứng đầu là gì trong khi các thành viên trong nhóm chưa biết nhiều về nhau trước đó? Nhóm 1 đã sử dụng phương pháp trắc nghiệm tính cách theo thuyết DISC. Cụ thể, mỗi thành viên trong nhóm sẽ được yêu cầu điền vào bảng trắc nghiệm tính cách theo thuyết DISC từ đó thư ký nhóm sẽ tổng hợp lại và dựa vào đó để đánh giá phân tích và tìm ra thành viên làm nhóm trưởng của nhóm, đồng thời hiểu được các thành viên để dễ dàng phân công công việc.
+P61 [] 
+P62 [] 
+P63 [] Sau đây là bảng trắc nghiệm theo tính cách của cả nhóm:
+TABLE64
+Thành viên | Phong cách, chi phối, dẫn dắt (D) | Phong cách tạo ảnh hưởng (I) | Phong cách ổn định, ôn hòa (S) | Phong cách tuân thủ, thực thi (C)
+Đỗ Đức Hoàng | 29,2% | 16,7% | 29,2% | 25%
+Nguyễn Công Tuyền | 33,3% | 33,3% | 25% | 8,3%
+Trương Việt Hùng | 12,5% | 20,8% | 29,2% | 37,5%
+Nguyễn Thành Công | 16,7% | 41,7% | 25% | 16,6%
+Phạm Thanh Lâm | 12,5% | 16,7% | 54,2% | 16,6%
+Vũ Huy Hoàng |       8,3% | 25% | 33,3% | 33,4%
+Đoàn Quang Huy | 16,7% | 33,3% | 33,3% | 16,7%
+P65 [NormalWeb] - Dominance – Người quyền lực: Chỉ đạo, sáng tạo, kiên gan, giỏi giải quyết vấn đề, hướng đến kết quả, tự giác, tự đề cao, thiếu kiên nhẫn, thích kiểm soát, gây ấn tượng đầu tiên mạnh mẽ, biểu đạt nhanh chóng.
+P66 [NormalWeb] - Influence – Người ảnh hưởng: Duyên dáng, tự tin, thuyết phục, nhiệt tình, đầy cảm hứng, lạc quan, có sức thuyết phục, bốc đồng, nhiều cảm xúc, thân thiện và hoạt bát.
+P67 [NormalWeb] - Steadiness – Người trầm tính: Tận tâm, lịch sự, ngoại giao, tiêu chuẩn cao, trưởng thành, kiên nhẫn, chính xác, nói năng chậm rãi, hành động có chủ ý, đi vào chi tiết, tìm hiểu sự thật, hay nghi ngờ.
+P68 [NormalWeb] - Compliance – Người tuân thủ: Hòa nhã, vô tư, giỏi lắng nghe, kiên nhẫn, chân thành, ổn định, thận trọng, thích đi đó đây, giọng điệu đều đều.
+P69 [NormalWeb] Kết luận: 
+P70 [NormalWeb] Dựa vào bảng thống kê nhóm em thấy bạn Đỗ Đức Hoàng có điểm thuộc nhóm Dominance (D) và Steadiness (S) cao vượt trội (29,2%). Tính cách của bạn vừa quyết đoán vừa điềm tĩnh, rất phù hợp để làm nhóm trưởng. Vì vậy bạn được bầu làm nhóm trưởng để dẫn dắt, điều hành nhóm.
+P71 [] 
+P72 [ListParagraph] Mô hình 5P quản trị nguồn nhân lực trong nhóm:
+P73 [] - Khi đã có những hiểu biết cơ bản về các nhóm tính cách của các thành viên trong nhóm thì người nhóm trưởng cần phải biết cách quản trị nhân lực của nhóm. Làm việc nhóm luôn cần phương pháp quản trị tốt, Nhóm 1 đã quyết định chọn ra phương pháp quản trị nguồn nhân lực của nhóm theo mô hình 5P.
+P74 [] - Mô hình 5P được nhóm áp dụng để vận hành và quản lý nguồn lực nội bộ một cách hiệu quả nhằm hướng tới mục tiêu chung:
+P75 [] +  Philosophy (Triết lý): Nhóm đề cao tinh thần “Hợp tác để cùng phát triển”, tôn trọng sự khác biệt về cá tính và năng lực của từng thành viên, coi sự đồng lòng là cốt lõi của mọi thành công.
+P76 [] + Policies (Chính sách): Xây dựng các nguyên tắc làm việc rõ ràng: minh bạch trong phân công nhiệm vụ, đúng hạn về tiến độ, công bằng trong đánh giá đóng góp và cởi mở trong việc góp ý, xây dựng lẫn nhau.
+P77 [] + Programs (Chương trình): Lên kế hoạch chi tiết cho từng giai đoạn của bài tập lớn: từ họp định hướng đề tài, phân chia công việc, tổng hợp nội dung đến rà soát và hoàn thiện báo cáo trước khi nộp.
+P78 [] + Processes (Quy trình): Triển khai công việc theo quy trình chuẩn: Nhóm trưởng phân bổ nhiệm vụ và kiểm soát chung; Thư ký tổng hợp và theo dõi tiến độ; các thành viên chủ động nghiên cứu, thực hiện phần việc được giao và báo cáo kết quả qua các kênh liên lạc chung.
+P79 [] + Practices (Thực tiễn - Bảng phân công nhiệm vụ): Để tối ưu hóa thế mạnh của từng cá nhân, công việc trong bài tập lớn được phân công cụ thể như sau:
+P80 [ListParagraph] Đỗ Đức Hoàng (Nhóm trưởng): Chịu trách nhiệm phân chia công việc, quản lý tiến độ chung, tham gia làm Slide và thuyết trình trước lớp.
+P81 [ListParagraph] Nguyễn Công Tuyền (Thư ký): Tổng hợp thông tin, tham gia thiết kế Slide báo cáo và trực tiếp thuyết trình.
+P82 [ListParagraph] Trương Việt Hùng: Tham gia thiết kế Slide thuyết trình và phụ trách phần trình bày trước lớp.
+P83 [ListParagraph] Nguyễn Thành Công: Hỗ trợ thiết kế Slide và phụ trách việc chuyển Slide (Slide controller) trong suốt quá trình nhóm thuyết trình.
+P84 [ListParagraph] Vũ Huy Hoàng: Tìm kiếm, chuẩn bị nội dung kiến thức chuyên sâu và tham gia thuyết trình.
+P85 [ListParagraph] Phạm Thanh Lâm: Chuẩn bị nội dung, tổng hợp và hoàn thiện file báo cáo Word, đồng thời hỗ trợ trả lời các câu hỏi phản biện.
+P86 [ListParagraph] Đoàn Quang Huy: Chuẩn bị nội dung, đóng góp hoàn thiện file báo cáo Word và hỗ trợ trả lời câu hỏi phản biện. 
+P87 [] 
+P88 [] 
+P89 [] 
+P90 [] 
+P91 [] 
+P92 [] 
+P93 [] 
+P94 [] 
+P95 [] 
+P96 [] 
+P97 [] 
+P98 [] 
+P99 [] 
+P100 [] 
+P101 [] 
+P102 [] 
+P103 [] 
+P104 [] 
+P105 [] 
+P106 [] 
+P107 [] PHẦN II: LẬP KẾ HOẠCH NHÓM
+P108 [] 
+P109 [ListParagraph] Mục tiêu của nhóm: 
+P110 [] Để đảm bảo chất lượng và tiến độ toàn diện cho bài tập lớn học phần Kỹ năng mềm, nhóm đã thiết lập mục tiêu chung dựa trên nguyên tắc SMART:
+P111 [] + S (Specific - Cụ thể): Hoàn thành đồng bộ ba sản phẩm cốt lõi gồm: File báo cáo Word chi tiết, bộ Slide thuyết trình trực quan, sinh động và kịch bản thuyết trình cùng phần phản biện chuẩn bị cho toàn nhóm.
+P112 [] + M (Measurable - Đo lường được): File Word chuẩn định dạng; bộ Slide từ 40-45 trang thiết kế đẹp mắt; 100% thành viên tham gia hoàn thành tốt phần nội dung, kịch bản thuyết trình và đạt điểm số tối ưu từ bài tập lớn.
+P113 [] + A (Achievable - Tính khả thi): Phân công công việc dựa trên năng lực và thế mạnh DISC của từng thành viên (đã phân tích ở Phần I), đảm bảo không ai bị quá tải và mọi phần việc đều có người chịu trách nhiệm chính.
+P114 [] + R (Relevant - Tính thực tế): Bám sát đề tài "Suy nghĩ là hạt giống của cảm xúc, lời nói và hành động", giúp nâng cao tư duy thực chiến và kỹ năng làm việc nhóm hiệu quả cho từng thành viên.
+P115 [] + T (Time-bound - Thời gian hoàn thành): Hoàn thiện nội dung kiến thức về chủ đề thảo luận và thuyết trình trước 15/10/2026, Slide và luyện tập thuyết trình trước ngày 21/10/2026, báo cáo Word trước ngày 26/10/2026,
+P116 [ListParagraph] Kế hoạch cụ thể:
+P117 [] - Trong quá trình thảo luận và trao đổi với nhau, thì nhóm trưởng cùng với các thành viên trong nhóm 1 đã thống nhất phân chia kế hoạch và công việc cụ thể trong bảng kế hoạch như sau: 
+P118 [] 
+P119 [] 
+P120 []  
+TABLE121
+Giai đoạn | Nội dung công việc cụ thể | Mốc thời gian | Thành viên phụ trách chính
+Giai đoạn 1 | - Xây dựng nội dung chi tiết cụ thể bằng cách tìm và nghiên cứu tài liệu chính thống có trên các website và các trang báo, tạp chí chính thống để chắt lọc các kiến thức và ý chính cho chủ đề. | 08/10/2026 – 13/10/2026  | Phạm Thanh LâmVũ Huy HoàngĐoàn Quang Huy 
+Giai đoạn 2 | Thiết kế giao diện Slide thuyết trình một cách trực quan, chuyên nghiệp rõ ràng. | 13/10/2026-18/10/2026 | Đỗ Đức HoàngTrương Việt HùngNguyễn Thành Công Nguyễn Công Tuyền
+Giai đoạn 3 | Tập thuyết trình cùng nhau qua Google Meet, trao đổi về những hạn chế của cả nhóm trong quá trình training để khắc phục và đạt kết quả tốt  | 18/10/2026-20/10/2026 | - Cả nhóm- Thuyết trình: Đỗ Đức Hoàng, Trương Việt Hùng, Nguyễn Thành Công, Vũ Huy Hoàng 
+Giai đoạn 4 | Hoàn thiện Báo cáo Word từ việc tổng hợp nội dung từ quá trình thuyết trình và góp ý. Viết, biên tập và chuẩn hóa định dạng file Word nộp cuối kỳ.  | 21/10/2026-25/10/2026 | Phạm Thanh LâmĐoàn Quang Huy 
+P122 [ListParagraph] 
+P123 [] 
+P124 [] 
+P125 [] 
+P126 [] PHẦN III:  KẾT QUẢ LÀM VIỆC
+P127 [] 
+P128 [ListParagraph] Quá trình đầu làm việc nhóm: 
+P129 [] Các thành viên trong nhóm đều là sinh viên năm ba nên có khá nhiều thời gian trao đổi với nhau về nhiệm vụ cần làm. Nhóm chúng em đã lập ra một group chat trên ứng dụng Zalo để tiện trao đổi thông tin. Ngoài ra, nhóm cũng sử dụng nền tảng Google Meet để thực hiện những buổi họp bàn về công việc.
+P130 [] Các buổi thảo luận của nhóm: 
+P131 [] 1/ Buổi đầu tiên nhằm tạo nhóm và thêm các thành viên vào nhóm, mọi người đơn giản chỉ là giới thiệu, chào hỏi và dần làm quen nhau, tạo bầu không khí thân thiện. Trong buổi trao đổi đó, các thành viên đã thống nhất Đỗ Đức Hoàng sẽ trở thành nhóm trưởng của nhóm.
+P132 [] 2/ Buổi họp nhóm thứ 2 là nhằm thảo luận về đề tài bài tập lớn của nhóm: "Suy nghĩ là hạt giống của cảm xúc, lời nói và hành động", từ đó định hình hướng đi ban đầu và phân chia thời gian chuẩn bị trong 2 tuần cho việc làm slide và nội dung thuyết trình.
+P133 [] 3/ Buổi họp nhóm thứ 3 nhằm thảo luận chi tiết về việc phân công công việc và tổng hợp kiến thức làm slide. Đây là buổi họp quan trọng để đưa ra hướng đi cho việc thực hiện đề tài:.
+P134 [] Nhóm trưởng tiếp thu và thống nhất ý kiến của các thành viên, sau đó nhóm trưởng phân chia công việc cho từng người (Đức Hoàng và Công Tuyền phụ trách điều phối, kết hợp cùng Việt Hùng, Thành Công, Huy Hoàng, Lâm và Quang Huy).
+P135 [] Nhóm trưởng chủ động liên hệ với cá nhân từng thành viên trao đổi về nhiệm vụ được giao và đưa ra hạn deadline cụ thể cho từng phần công việc.
+P136 [] 
+P137 [] 
+P138 [] 
+P139 [] 
+P140 [ListParagraph] Nội dung kịch bản và thông điệp truyền tải của nhóm
+P141 [] - Chủ đề nghiên cứu: "Suy nghĩ là hạt giống của cảm xúc, lời nói và hành động".
+P142 [] - Nội dung kịch bản thực hiện:
+P143 [ListParagraph] Mở đầu và giới thiệu chủ đề
+P144 [ListParagraph] Giả thuyết ba vùng não và tâm trí
+P145 [ListParagraph] Suy nghĩ là dạng năng lượng tâm trí
+P146 [ListParagraph] Mối liên hệ giữa suy nghĩ cảm xúc lời nói và hành động
+P147 [ListParagraph] Ví dụ minh họa cho chủ đề
+P148 [ListParagraph] Cách luyện tập tâm trí và xây dựng tư duy tích cực
+P149 [ListParagraph] Ý nghĩa của chủ đề và liên hệ giá trị sống
+P150 [ListParagraph] Kết luận và tài liệu tham khảo
+P151 [] - Thông điệp truyền tải:  Nhóm muốn gửi tới lớp thông điệp: "Hãy trở thành người làm vườn thông thái cho tâm hồn mình", biết gieo mầm những suy nghĩ tích cực để kiến tạo nên những hành động giá trị và thành công bền vững.
+P152 [ListParagraph] Kết quả làm việc:
+P153 [ListParagraph] - Sau quá trình làm việc chung với nhau nhóm 1 đã hoàn thiện được slide thuyết trình và đã thuyết trình trước cả lớp
+P154 [ListParagraph] - Sau buổi thuyết trình, nhóm 1 đã nhận được sự đánh giá và nhận xét tích cực, đặc biệt là những sự đóng góp ý kiến để nhóm có thể cải thiện hơn từ giảng viên và các bạn sinh viên khác trong lớp.
+P155 [] 
+P156 [] 
+P157 [] 
+P158 [] 
+P159 [] 
+P160 [] 
+P161 [] 
+P162 [] PHẦN IV: ĐÁNH GIÁ HIỆU QUẢ 
+P163 [] 
+P164 [ListParagraph] Kết quả sản phẩm
+P165 [ListParagraph] https://www.canva.com/design/DAHYFjDZCvs/k9HwXUCVj23y8YqG7ifRWQ/edit
+P166 [ListParagraph] Đánh giá các cá nhân 
+P167 [] Bảng đánh giá nhóm: thái độ / trách nhiệm đối với bài tập nhóm của các thành viên
+TABLE168
+MSSV | Họ tên thành viên | Thái độ / Trách nhiệm đối với BTL   | Vai trò trong nhóm | Điểm BTL
+202514814 | Đỗ Đức Hoàng |  |  | 
+202514433 | Nguyễn Công Tuyền |  |  | 
+202514165 | Trương Việt Hùng |  |  | 
+202514010 | Nguyễn Thành Công |  |  | 
+202418502 | Phạm Thanh Lâm |  |  | 
+202418466 | Vũ Huy Hoàng |  |  | 
+202516659 | Đoàn Quang Huy |  |  | 
+P169 [ListParagraph] 
+P170 [] Bảng đánh giá / trao đổi / gửi gắm của từng thành viên tới 7 thành viên còn lại
+TABLE171
+MSSV | Họ tên thành viên | Những điều mình yêu quý / học hỏi từ Bạn | Những mong muốn Bạn sẽ cải thiện
+202514814 | Đỗ Đức Hoàng |  | 
+202514433 | Nguyễn Công Tuyền |  | 
+202514165 | Trương Việt Hùng |  | 
+202514010 | Nguyễn Thành Công |  | 
+202418502 | Phạm Thanh Lâm |  | 
+202418466 | Vũ Huy Hoàng |  | 
+202516659 | Đoàn Quang Huy |  | 
+P172 [] 
+P173 [] 
+P174 [] 
+P175 [] PHẦN V: KẾT LUẬN
+P176 [] Sau quá trình làm việc nhóm cùng nhau trong quỹ thời gian chỉ vỏn vẹn 2 tuần chuẩn bị, chúng em nhận lại được rất nhiều điều đáng quý. Sau những ngày tìm hiểu, hỗ trợ và cùng nhau hoàn thành bài thuyết trình với chủ đề "Suy nghĩ là hạt giống của cảm xúc, lời nói và hành động", nhóm đã nỗ lực hết mình để vượt qua những bỡ ngỡ ban đầu. Hơn thế nữa, qua quá trình làm việc, các thành viên đã thân thiết và thấu hiểu nhau hơn. Điều đáng tiếc nhỏ là do thời gian gấp rút nên việc tổng hợp kiến thức đôi lúc còn lúng túng và gặp chút sự cố kỹ thuật về đường truyền tín hiệu khi thuyết trình. Tuy nhiên, qua đó nhóm đã học hỏi thêm được nhiều kinh nghiệm thực tế quý giá, giúp các thành viên ngày càng gắn kết và tự tin hơn trong chặng đường học tập sắp tới tại HUST.
+P177 [] 
+P178 [] 
+P179 [] 
+P180 [] 
+P181 [] 
+P182 [] 
+P183 [] 
+P184 [] 
+P185 [] 
+P186 [] 
+P187 [] 
+P188 [] 
+P189 [] 
+P190 [] 
+P191 [] 
+P192 [] 
+P193 [] 
+P194 [] 
+P195 [] TÀI LIỆU THAM KHẢO 
+P196 [NormalWeb] [1] Gross, J. J. (1998) Antecedent- and response-focused emotion regulation. JPSP, 74(1), 224–237. 
+P197 [NormalWeb] [2] Summerfield, Labarthe & Strano Tư duy tích cực – Bạn chính là những gì bạn nghĩ! PDF 45 trang. 
+P198 [NormalWeb] [3] Tú Phạm (14/07/2025) Hiểu về giả thuyết ba vùng não để chữa lành tâm trí. Tâm Lý Học. PDF 8 trang và bài viết. 
+P199 [NormalWeb] [4] Beck Institute (2021) Cognitive Model. Tài liệu khóa CBT for Personality Disorders. 
+P200 [NormalWeb] [5] National Health Service Reframing unhelpful thoughts. Every Mind Matters. 
+P201 [NormalWeb] [6] World Health Organization (2020) Doing What Matters in Times of Stress: An Illustrated Guide. Geneva: WHO. 
+P202 [NormalWeb] [7] Cesario, Johnson & Eisthen (2020) Your brain is not an onion with a tiny reptile inside. CDPS, 29(3), 255–260
+P203 [] 
+word/header1.xml Nhóm 1                             Chủ đề: “Suy nghĩ: Hạt giống của Cảm xúc, Lời nói và Hành động”
+word/footer1.xml 14
+word/footer2.xml 1

@@ -1,0 +1,90 @@
+{
+  "mode": "full_finetune",
+  "seed": 42,
+  "baseline_09": {
+    "best_epoch": 14,
+    "val_miou": 0.6911339828968609,
+    "val_iou": [
+      0.9112968635706378,
+      0.7618019756723127,
+      0.5099756151629351,
+      0.8086995190724027,
+      0.7980805733280247,
+      0.26165571652417735,
+      0.7864276169475359
+    ],
+    "val_loss": 0.3730140998228441,
+    "train_eval_miou": 0.9383191863036195,
+    "gap": 0.24718520340675865,
+    "epochs": 24,
+    "stop_reason": "early_stopping",
+    "elapsed_seconds": 16577.450558400014,
+    "trainable_params": 28424007
+  },
+  "low_lr_10": {
+    "best_epoch": 8,
+    "val_miou": 0.6769780289657337,
+    "val_iou": [
+      0.9156623619154827,
+      0.7196286004516568,
+      0.4583362496433129,
+      0.7753936180530859,
+      0.7735860706347246,
+      0.23198574856394968,
+      0.864253553497923
+    ],
+    "val_loss": 0.31370160252635937,
+    "train_eval_miou": 0.8978318311469476,
+    "gap": 0.22085380218121398,
+    "epochs": 18,
+    "stop_reason": "early_stopping",
+    "elapsed_seconds": 14247.268772900105,
+    "trainable_params": 28424007
+  },
+  "delta_val_miou": -0.01415595393112723,
+  "delta_sofa_iou": -0.029669967960227667,
+  "source_hashes": {
+    "base_code": "07cf63a7723be007934d930f60596e3a5ba9f3b21de0f53cfd930da16651502e",
+    "expanded_code": "944b4a41cb25483b0e567b2c7d8902af3abbec82484f5e0d356db80159b239ea",
+    "pretrained": "94f12ec85648629a724d8d93b3820aefad3cac0e2f72a8d2348edc79ddfe23b7",
+    "color_code": "eca8b5cf47627f105fab4a1508e6018a785b9b238f49087f389e9734a8bfa420",
+    "baseline_pretrained": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "official_assets": "cc6bcc954ec75ac7a2414cda35d1ae93c64e1b550c06181eab8cdc9c26b26a3c",
+    "semantic_code": "594cd5748313abafcd178064848523a746855d33f83708aa8f751ecc615be6f5",
+    "low_lr_code": "75cf7b9814b4204846444efe2514e9b336887ba8ae3cb91154d410338abd4241"
+  },
+  "split_hashes": {
+    "train": "5cc165eaf1bb2e88907d4124d3836d455b375317d45d9ed50f5750211af8f6bd",
+    "val": "803f06342bd5799701887b9ef7839831575369643ae5375009f760820579bc16",
+    "test": "029dac945eb5ee1a1546b454670d3bbc4df4b33caec81f47543de80b4f62a70a"
+  },
+  "checkpoint_sha256": "36fcf8f11e7d377ec75e1c79021648968baa125bc8d6232a0f5b53097a227f45",
+  "baseline_checkpoint_sha256": "4f3b47fbffbaf10e19ae2d3935659287a588d6b0b662c7eef8928a84247a29d9",
+  "qualitative_ids": [
+    "2007_000584",
+    "2007_003541",
+    "2007_004476",
+    "2007_004948",
+    "2007_006477",
+    "2007_007250",
+    "2008_000626",
+    "2008_002066"
+  ],
+  "sofa_ids": [
+    "2007_000584",
+    "2008_004321",
+    "2008_004416",
+    "2010_004109",
+    "2011_001412",
+    "2011_003038"
+  ],
+  "validation_replay_matches_history": true,
+  "test_evaluated": false,
+  "recommendations": [
+    "The lower backbone LR did not improve best validation mIoU; retain the initial 09B configuration as the reference.",
+    "Compare sofa precision/recall and the fixed sofa panels; improving one class or reducing the train-val gap alone does not establish an overall gain.",
+    "Stopped after 10 epochs without a significant gain above 0.001. Increasing the epoch limit alone is not the next proposed experiment.",
+    "If needed, test mild scale augmentation (0.8-1.2, preserving aspect ratio and paired masks) as a separate change. Restore the initial configuration if training becomes numerically unstable; keep failed artifacts for analysis.",
+    "Only one seed and 30 validation images, including six sofa images; no statistical significance or test improvement is claimed."
+  ]
+}
