@@ -1,5 +1,10 @@
 # Thử nghiệm 09: ResNet50 + Semantic FPN, pretrained COCO
 
+Chạy mới trên máy khác môi trường lock gốc: xem
+[hướng dẫn chuyển môi trường 09A](../tools/README_09_LOCAL.md).
+Workflow tạo `09_semantic_fpn_coco_local`, giữ nguyên source/lock cũ và chỉ thay
+môi trường trong lock mới. Không tự khởi động train.
+
 Thử nghiệm riêng theo lựa chọn chuyển sang ResNet50 và dùng checkpoint COCO chính
 thức. Không thay đổi code, data, checkpoint hay report của 06/07/08. Không tự khởi
 động train khi import hoặc kiểm tra code.

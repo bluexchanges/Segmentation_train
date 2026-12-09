@@ -1,6 +1,7 @@
 # Local environment and machine-specific files
 /venv/
 /.venv/
+/09_semantic_fpn_coco_local/
 /.codex/
 /.agents/
 /.aws/
