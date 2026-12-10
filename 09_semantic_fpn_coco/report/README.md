@@ -60,41 +60,9 @@ Trong bài này, chúng tôi sử dụng ResNet50 kết hợp với nhánh phân
 
 Bottom-up pathway là đường truyền thuận qua backbone ResNet50. Khi ảnh đi qua các stage, kích thước bản đồ đặc trưng giảm dần, trong khi khả năng biểu diễn nội dung trở nên phong phú hơn. Thay vì chỉ sử dụng đầu ra cuối cùng, FPN lấy đặc trưng từ bốn stage, ký hiệu là **C2–C5**. Nhờ đó, mạng có thể khai thác cả thông tin không gian ở các tầng trước và thông tin ngữ nghĩa ở các tầng sâu.
 
-```mermaid
-block-beta
-    columns 3
-    Input["Input<br/>Ảnh BGR đã chuẩn hóa"] space space
-    space:3
-    Pad["Zero Padding<br/>3 pixel, tích hợp trong Conv 7×7"] space space
-    space:3
-    Stem["Stage 1 · Stem<br/>Conv 7×7 → FrozenBN<br/>ReLU → MaxPool 3×3"] space space
-    space:3
-    S2["Stage 2<br/>1 Conv Block + 2 ID Blocks"] space C2["C2<br/>stride = 4 · 256 kênh"]
-    space:3
-    S3["Stage 3<br/>1 Conv Block + 3 ID Blocks"] space C3["C3<br/>stride = 8 · 512 kênh"]
-    space:3
-    S4["Stage 4<br/>1 Conv Block + 5 ID Blocks"] space C4["C4<br/>stride = 16 · 1024 kênh"]
-    space:3
-    S5["Stage 5<br/>1 Conv Block + 2 ID Blocks"] space C5["C5<br/>stride = 32 · 2048 kênh"]
-
-    Input --> Pad
-    Pad --> Stem
-    Stem --> S2
-    S2 --> S3
-    S3 --> S4
-    S4 --> S5
-    S2 --> C2
-    S3 --> C3
-    S4 --> C4
-    S5 --> C5
-
-    classDef backbone fill:#edf3ff,stroke:#8daee0,color:#182b49
-    classDef features fill:#fff5ce,stroke:#c9a443,color:#45370e
-    classDef padding fill:#f0e8fa,stroke:#9a7cb8,color:#423052
-    class Input,Stem,S2,S3,S4,S5 backbone
-    class Pad padding
-    class C2,C3,C4,C5 features
-```
+<p align="center">
+  <img src="./assets/bottom_up_drawio.png" width="520" alt="Bottom-up pathway của ResNet50: các stage và đầu ra C2–C5" />
+</p>
 
 *Sơ đồ 3. Các thành phần của từng stage trong ResNet50. Stride là tỷ lệ giảm kích thước tích lũy so với input; zero padding được vẽ riêng để dễ theo dõi nhưng nằm trong Conv 7×7.*
 
@@ -106,36 +74,9 @@ Conv Block và Identity Block (ID Block) đều có nhánh chính **Conv 1×1 �
 
 Các đặc trưng hợp nhất được ký hiệu là **M**. Mỗi M tiếp tục truyền xuống mức tiếp theo, đồng thời đi qua tích chập 3×3 để tạo đầu ra **P**. Kết quả là tháp **P2–P5**, cùng có 256 kênh nhưng ở các độ phân giải khác nhau.
 
-```mermaid
-block-beta
-    columns 5
-    C5["C5<br/>2048 kênh"] space M5["M5<br/>256 kênh"] space P5["P5 · 1/32<br/>256 kênh"]
-    space:5
-    C4["C4<br/>1024 kênh"] space M4(("M4 +")) space P4["P4 · 1/16<br/>256 kênh"]
-    space:5
-    C3["C3<br/>512 kênh"] space M3(("M3 +")) space P3["P3 · 1/8<br/>256 kênh"]
-    space:5
-    C2["C2<br/>256 kênh"] space M2(("M2 +")) space P2["P2 · 1/4<br/>256 kênh"]
-
-    C5 -- "Conv 1×1" --> M5
-    M5 -- "Conv 3×3" --> P5
-    M5 -- "Nearest ×2" --> M4
-    C4 -- "Conv 1×1" --> M4
-    M4 -- "Conv 3×3" --> P4
-    M4 -- "Nearest ×2" --> M3
-    C3 -- "Conv 1×1" --> M3
-    M3 -- "Conv 3×3" --> P3
-    M3 -- "Nearest ×2" --> M2
-    C2 -- "Conv 1×1" --> M2
-    M2 -- "Conv 3×3" --> P2
-
-    classDef backbone fill:#edf3ff,stroke:#8daee0,color:#182b49
-    classDef fusion fill:#fff5ce,stroke:#c9a443,color:#45370e
-    classDef output fill:#ffe4e1,stroke:#c66d69,color:#4a2321
-    class C5,C4,C3,C2 backbone
-    class M5,M4,M3,M2 fusion
-    class P5,P4,P3,P2 output
-```
+<p align="center">
+  <img src="./assets/top_down_drawio.png" width="900" alt="Top-down pathway và lateral connections: hợp nhất tại M5–M2 rồi tạo P5–P2" />
+</p>
 
 *Sơ đồ 4. Đi ngang là kết nối đặc trưng từ backbone và tạo đầu ra P; đi dọc là đường top-down. Dấu cộng biểu diễn phép cộng từng phần tử.*
 
@@ -144,12 +85,12 @@ block-beta
 Trong bài toán phân đoạn đồ vật, segmentation head nhận các đặc trưng P2–P5 từ FPN và tạo dự đoán cho từng pixel. Head kết hợp thông tin ở nhiều độ phân giải để xác định các vùng thuộc sáu lớp đồ vật và background, tạo thành mask phân đoạn bảy lớp.
 
 <p align="center">
-  <img src="./assets/semantic_head_paper.png" width="800" alt="Nhánh semantic của Panoptic FPN: bốn mức FPN qua convolution và tăng mẫu về 128 kênh ở tỷ lệ 1/4, cộng lại rồi dự đoán C lớp" />
+  <img src="./assets/semantic_head_drawio.png" width="1100" alt="Nhánh semantic của Panoptic FPN: bốn mức FPN qua convolution và tăng mẫu về 128 kênh ở tỷ lệ 1/4, cộng lại rồi dự đoán C lớp" />
   <br>
   <em>Tổng thể segmentation head: bốn mức FPN được đưa về cùng độ phân giải, hợp nhất rồi tạo dự đoán lớp cho từng pixel. Trong bài này, C = 7.</em>
 </p>
 
-Nguồn hình: Figure 3, [Panoptic Feature Pyramid Networks](https://arxiv.org/abs/1901.02446).
+Hình vẽ lại từ Figure 3, [Panoptic Feature Pyramid Networks](https://arxiv.org/abs/1901.02446), với C = 7 cho bài toán này.
 
 **a) Multi-scale feature processing**
 
@@ -161,44 +102,9 @@ Các nhánh dùng **nội suy bilinear** để tăng độ phân giải sau mỗ
 
 Các đầu ra đã cùng kích thước được **cộng từng phần tử** thành một bản đồ đặc trưng chung. Bước này kết hợp thông tin từ các mức của FPN để phục vụ dự đoán trên toàn ảnh. Kết quả hợp nhất vẫn có 128 kênh ở tỷ lệ 1/4.
 
-```mermaid
-block-beta
-    columns 4
-    P2["P2 · 1/4<br/>256 kênh"] P3["P3 · 1/8<br/>256 kênh"] P4["P4 · 1/16<br/>256 kênh"] P5["P5 · 1/32<br/>256 kênh"]
-    space:4
-    B2["Conv 3×3: 256 → 128<br/>GroupNorm → ReLU<br/>Giữ độ phân giải"] B3["Conv 3×3: 256 → 128<br/>GroupNorm → ReLU<br/>Bilinear ×2"] B41["Conv 3×3: 256 → 128<br/>GroupNorm → ReLU<br/>Bilinear ×2"] B51["Conv 3×3: 256 → 128<br/>GroupNorm → ReLU<br/>Bilinear ×2"]
-    space:4
-    space:2 B42["Conv 3×3: 128 → 128<br/>GroupNorm → ReLU<br/>Bilinear ×2"] B52["Conv 3×3: 128 → 128<br/>GroupNorm → ReLU<br/>Bilinear ×2"]
-    space:4
-    space:3 B53["Conv 3×3: 128 → 128<br/>GroupNorm → ReLU<br/>Bilinear ×2"]
-    space:4
-    E2["128 kênh · 1/4"] E3["128 kênh · 1/4"] E4["128 kênh · 1/4"] E5["128 kênh · 1/4"]
-    space:4
-    Sum["Cộng từng phần tử từ bốn nhánh<br/>128 kênh · tỷ lệ 1/4"]:4
-
-    P2 --> B2
-    B2 --> E2
-    P3 --> B3
-    B3 --> E3
-    P4 --> B41
-    B41 --> B42
-    B42 --> E4
-    P5 --> B51
-    B51 --> B52
-    B52 --> B53
-    B53 --> E5
-    E2 --> Sum
-    E3 --> Sum
-    E4 --> Sum
-    E5 --> Sum
-
-    classDef pyramid fill:#edf3ff,stroke:#8daee0,color:#182b49
-    classDef processing fill:#fff5ce,stroke:#c9a443,color:#45370e
-    classDef aligned fill:#e7f5e8,stroke:#64a36d,color:#23452a
-    class P2,P3,P4,P5 pyramid
-    class B2,B3,B41,B42,B51,B52,B53 processing
-    class E2,E3,E4,E5,Sum aligned
-```
+<p align="center">
+  <img src="./assets/feature_aggregation_drawio.png" width="850" alt="Bốn nhánh semantic đưa đặc trưng về 128 kênh ở tỷ lệ 1/4 rồi cộng từng phần tử" />
+</p>
 
 *Sơ đồ 5. Các khối tích chập và tăng mẫu đưa bốn mức FPN về cùng kích thước trước khi hợp nhất.*
 
@@ -210,25 +116,13 @@ Trong code, vùng padding được cắt bỏ trước khi lấy argmax trực t
 
 Mask đầu ra xác định vùng ảnh thuộc từng lớp đồ vật. Khi hiển thị, mỗi lớp được gán một màu và phủ lên ảnh gốc để quan sát vị trí, hình dạng và đường biên dự đoán. Các vật thể thuộc cùng một lớp mang cùng nhãn trong mask.
 
-```mermaid
-flowchart TB
-    Fused["Đặc trưng hợp nhất<br/>128 kênh · tỷ lệ 1/4"]
-    Fused --> Classifier["Conv 1×1: 128 → C<br/>C = 7 lớp"]
-    Classifier --> Resize["Nội suy bilinear ×4<br/>Khôi phục kích thước input"]
-    Resize --> Softmax["Softmax theo chiều lớp<br/>Xác suất lớp tại từng pixel"]
-    Softmax -->|"Chọn lớp có xác suất cao nhất"| Mask["Mask nhãn<br/>Mỗi pixel mang nhãn 0–6"]
-    Mask --> Display["Output<br/>Mask màu phủ lên ảnh gốc"]
-
-    classDef features fill:#e7f5e8,stroke:#64a36d,color:#23452a
-    classDef prediction fill:#ffe4e1,stroke:#c66d69,color:#4a2321
-    classDef display fill:#f0e8fa,stroke:#9a7cb8,color:#423052
-    class Fused features
-    class Classifier,Resize,Softmax prediction
-    class Mask features
-    class Display display
-```
+<p align="center">
+  <img src="./assets/pixel_prediction_drawio.png" width="450" alt="Conv 1×1, bilinear ×4, softmax, mask nhãn và ảnh kết quả" />
+</p>
 
 *Sơ đồ 6. Tạo mask phân đoạn bảy lớp và hiển thị kết quả trên ảnh gốc.*
+
+Các bản vẽ có thể mở lại bằng draw.io để chỉnh sửa: [Bottom-up](./assets/Bottom%20pathway.drawio.svg), [Top-down](./assets/Top-down%20pathway.drawio.svg), [Semantic head](./assets/Semantic%20Segmentation%20Head.drawio.svg), [Feature aggregation](./assets/Feature%20aggregation.drawio.svg) và [Pixel-wise prediction](./assets/Pixel-wise%20prediction.drawio.svg).
 
 ## V. Results
 
