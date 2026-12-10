@@ -1,0 +1,53 @@
+block-beta
+    columns 4
+    P2["P2<br/>256 kênh · 1/4"] P3["P3<br/>256 kênh · 1/8"] P4["P4<br/>256 kênh · 1/16"] P5["P5<br/>256 kênh · 1/32"]
+    space:4
+    B2["Conv 3×3: 256 → 128<br/>GN → ReLU<br/>Giữ tỷ lệ 1/4"] B3["Conv 3×3: 256 → 128<br/>GN → ReLU<br/>Bilinear ×2 → 1/4"] B41["Conv 3×3: 256 → 128<br/>GN → ReLU<br/>Bilinear ×2 → 1/8"] B51["Conv 3×3: 256 → 128<br/>GN → ReLU<br/>Bilinear ×2 → 1/16"]
+    space:4
+    space:2 B42["Conv 3×3: 128 → 128<br/>GN → ReLU<br/>Bilinear ×2 → 1/4"] B52["Conv 3×3: 128 → 128<br/>GN → ReLU<br/>Bilinear ×2 → 1/8"]
+    space:4
+    space:3 B53["Conv 3×3: 128 → 128<br/>GN → ReLU<br/>Bilinear ×2 → 1/4"]
+    space:4
+    E2["128 kênh · 1/4"] E3["128 kênh · 1/4"] E4["128 kênh · 1/4"] E5["128 kênh · 1/4"]
+    space:4
+    Sum["CỘNG TỪNG PHẦN TỬ<br/>128 × H/4 × W/4"]:4
+    space:4
+    space Classifier["Conv 1×1: 128 → 7<br/>7 × H/4 × W/4"]:2 space
+    space:4
+    space Up["Bilinear ×4<br/>7 × H × W"]:2 space
+    space:4
+    space Crop["Bỏ padding khi đánh giá<br/>7 × h × w"]:2 space
+    space:4
+    space Argmax["Argmax trên 7 kênh<br/>Chọn lớp cho từng pixel"]:2 space
+    space:4
+    space Mask["MASK SEMANTIC · h × w<br/>Nhãn 0–6: background + 6 lớp đồ vật"]:2 space
+
+    P2 --> B2
+    B2 --> E2
+    P3 --> B3
+    B3 --> E3
+    P4 --> B41
+    B41 --> B42
+    B42 --> E4
+    P5 --> B51
+    B51 --> B52
+    B52 --> B53
+    B53 --> E5
+    E2 --> Sum
+    E3 --> Sum
+    E4 --> Sum
+    E5 --> Sum
+    Sum --> Classifier
+    Classifier --> Up
+    Up --> Crop
+    Crop --> Argmax
+    Argmax --> Mask
+
+    classDef pyramid fill:#edf3ff,stroke:#8daee0,color:#182b49
+    classDef processing fill:#fff5ce,stroke:#c9a443,color:#45370e
+    classDef aligned fill:#e7f5e8,stroke:#64a36d,color:#23452a
+    classDef output fill:#ffe4e1,stroke:#c66d69,color:#4a2321
+    class P2,P3,P4,P5 pyramid
+    class B2,B3,B41,B42,B51,B52,B53 processing
+    class E2,E3,E4,E5,Sum aligned
+    class Classifier,Up,Crop,Argmax,Mask output

@@ -1,0 +1,15 @@
+flowchart TB
+    Fused["Đặc trưng hợp nhất<br/>128 kênh · tỷ lệ 1/4"]
+    Fused --> Classifier["Conv 1×1: 128 → C<br/>C = 7 lớp"]
+    Classifier --> Resize["Nội suy bilinear ×4<br/>Khôi phục kích thước input"]
+    Resize --> Softmax["Softmax theo chiều lớp<br/>Xác suất lớp tại từng pixel"]
+    Softmax -->|"Chọn lớp có xác suất cao nhất"| Mask["Mask nhãn<br/>Mỗi pixel mang nhãn 0–6"]
+    Mask --> Display["Output<br/>Mask màu phủ lên ảnh gốc"]
+
+    classDef features fill:#e7f5e8,stroke:#64a36d,color:#23452a
+    classDef prediction fill:#ffe4e1,stroke:#c66d69,color:#4a2321
+    classDef display fill:#f0e8fa,stroke:#9a7cb8,color:#423052
+    class Fused features
+    class Classifier,Resize,Softmax prediction
+    class Mask features
+    class Display display

@@ -1,0 +1,33 @@
+block-beta
+    columns 3
+    Input["Input<br/>Ảnh RGB"] space space
+    space:3
+    Pad["Zero Padding<br/>3 pixel, tích hợp trong Conv 7×7"] space space
+    space:3
+    Stem["Stage 1 · Stem<br/>Conv 7×7 → FrozenBN<br/>ReLU → MaxPool 3×3"] space space
+    space:3
+    S2["Stage 2<br/>1 Conv Block + 2 ID Blocks"] space C2["C2<br/>stride = 4 · 256 kênh"]
+    space:3
+    S3["Stage 3<br/>1 Conv Block + 3 ID Blocks"] space C3["C3<br/>stride = 8 · 512 kênh"]
+    space:3
+    S4["Stage 4<br/>1 Conv Block + 5 ID Blocks"] space C4["C4<br/>stride = 16 · 1024 kênh"]
+    space:3
+    S5["Stage 5<br/>1 Conv Block + 2 ID Blocks"] space C5["C5<br/>stride = 32 · 2048 kênh"]
+
+    Input --> Pad
+    Pad --> Stem
+    Stem --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S2 --> C2
+    S3 --> C3
+    S4 --> C4
+    S5 --> C5
+
+    classDef backbone fill:#edf3ff,stroke:#8daee0,color:#182b49
+    classDef features fill:#fff5ce,stroke:#c9a443,color:#45370e
+    classDef padding fill:#f0e8fa,stroke:#9a7cb8,color:#423052
+    class Input,Stem,S2,S3,S4,S5 backbone
+    class Pad padding
+    class C2,C3,C4,C5 features

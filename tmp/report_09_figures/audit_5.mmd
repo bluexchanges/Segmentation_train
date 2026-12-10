@@ -1,0 +1,36 @@
+block-beta
+    columns 4
+    P2["P2 · 1/4<br/>256 kênh"] P3["P3 · 1/8<br/>256 kênh"] P4["P4 · 1/16<br/>256 kênh"] P5["P5 · 1/32<br/>256 kênh"]
+    space:4
+    B2["Conv 3×3: 256 → 128<br/>GroupNorm → ReLU<br/>Giữ độ phân giải"] B3["Conv 3×3: 256 → 128<br/>GroupNorm → ReLU<br/>Bilinear ×2"] B41["Conv 3×3: 256 → 128<br/>GroupNorm → ReLU<br/>Bilinear ×2"] B51["Conv 3×3: 256 → 128<br/>GroupNorm → ReLU<br/>Bilinear ×2"]
+    space:4
+    space:2 B42["Conv 3×3: 128 → 128<br/>GroupNorm → ReLU<br/>Bilinear ×2"] B52["Conv 3×3: 128 → 128<br/>GroupNorm → ReLU<br/>Bilinear ×2"]
+    space:4
+    space:3 B53["Conv 3×3: 128 → 128<br/>GroupNorm → ReLU<br/>Bilinear ×2"]
+    space:4
+    E2["128 kênh · 1/4"] E3["128 kênh · 1/4"] E4["128 kênh · 1/4"] E5["128 kênh · 1/4"]
+    space:4
+    Sum["Cộng từng phần tử từ bốn nhánh<br/>128 kênh · tỷ lệ 1/4"]:4
+
+    P2 --> B2
+    B2 --> E2
+    P3 --> B3
+    B3 --> E3
+    P4 --> B41
+    B41 --> B42
+    B42 --> E4
+    P5 --> B51
+    B51 --> B52
+    B52 --> B53
+    B53 --> E5
+    E2 --> Sum
+    E3 --> Sum
+    E4 --> Sum
+    E5 --> Sum
+
+    classDef pyramid fill:#edf3ff,stroke:#8daee0,color:#182b49
+    classDef processing fill:#fff5ce,stroke:#c9a443,color:#45370e
+    classDef aligned fill:#e7f5e8,stroke:#64a36d,color:#23452a
+    class P2,P3,P4,P5 pyramid
+    class B2,B3,B41,B42,B51,B52,B53 processing
+    class E2,E3,E4,E5,Sum aligned
